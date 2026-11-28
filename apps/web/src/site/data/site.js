@@ -159,17 +159,18 @@ export const schoolPillars = [
 	},
 ];
 
+// level: cấp học (hiện chữ nhỏ, xanh dương đậm); name: tên trường (hiện chữ lớn, đổi màu theo bảng màu thương hiệu)
 export const partnerSchools = [
-	'Mầm non Cô Giang',
-	'Mầm non Nguyễn Thái Bình',
-	'Mầm non 30/4',
-	'Mầm non Tuổi Hoa',
-	'Mầm non Hướng Dương',
-	'Mầm non Rạng Đông 10',
-	'Mầm non Mặt Trời Bé Con',
-	'Mầm non Sao Mai',
-	'Mầm non Anh Việt Mỹ',
-	'Tiểu học Anh Việt Mỹ',
+	{ level: 'Mầm non', name: 'Cô Giang' },
+	{ level: 'Mầm non', name: 'Nguyễn Thái Bình' },
+	{ level: 'Mầm non', name: '30/4' },
+	{ level: 'Mầm non', name: 'Tuổi Hoa' },
+	{ level: 'Mầm non', name: 'Hướng Dương' },
+	{ level: 'Mầm non', name: 'Rạng Đông 10' },
+	{ level: 'Mầm non', name: 'Mặt Trời Bé Con' },
+	{ level: 'Mầm non', name: 'Sao Mai' },
+	{ level: 'Mầm non', name: 'Anh Việt Mỹ' },
+	{ level: 'Tiểu học', name: 'Anh Việt Mỹ' },
 ];
 
 // Chương trình theo độ tuổi (phần "Chọn lớp theo độ tuổi" trên trang chủ): mỗi nhóm một ô kính màu.

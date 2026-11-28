@@ -6,6 +6,7 @@ import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
 import { partnerSchools, schoolLevels, schoolPillars } from '../data/site.js';
 
+const NAME_COLORS = ['var(--zz-blue)', 'var(--zz-green)', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-lime)'];
 const PILLAR_ICONS = [BookOpen, Smile, Trophy, Palette];
 
 // Hợp đồng ngoại khoá với nhà trường: 4 cấp học → 4 điểm mạnh → các trường đang hợp tác → nút liên hệ.
@@ -42,7 +43,12 @@ export default function SchoolPartners() {
 			<Reveal className="zz-school__partners">
 				<span className="zz-school__cap">Quý trường đang hợp tác cùng ZikZak</span>
 				<ul>
-					{partnerSchools.map((name) => <li key={name}>{name}</li>)}
+					{partnerSchools.map((school, i) => (
+						<li key={`${school.level}-${school.name}`} style={{ '--nc': NAME_COLORS[i % NAME_COLORS.length] }}>
+							<span className="zz-sch__level">{school.level}</span>
+							<strong className="zz-sch__name">{school.name}</strong>
+						</li>
+					))}
 					<li className="is-more">và nhiều trường khác…</li>
 				</ul>
 			</Reveal>
