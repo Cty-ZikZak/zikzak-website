@@ -10,10 +10,13 @@ import { partnerSchools, schoolLevels, schoolPillars } from '../data/site.js';
 export default function SchoolPartners() {
 	return (
 		<div className="zz-school">
-			<div className="zz-school__levels">
+			<div className="zz-school__levels" role="list">
+				<svg className="zz-school__path" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true">
+					<polyline points="125,75 375,119 625,75 875,119" fill="none" vector-effect="non-scaling-stroke" />
+				</svg>
 				{schoolLevels.map((level, i) => (
-					<Reveal key={level.id} delay={i * 70} className="zz-level2 zz-lg" style={{ '--c': level.color }}>
-						<MascotOrb src={level.mascot} color={level.color} size={92} />
+					<Reveal key={level.id} delay={i * 90} className="zz-level2" style={{ '--c': level.color }} role="listitem">
+						<MascotOrb src={level.mascot} color={level.color} size={150} float delay={i * 0.6} />
 						<span className="zz-level2__name">{level.name}</span>
 					</Reveal>
 				))}
