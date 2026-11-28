@@ -1471,7 +1471,7 @@ a.zz-tile:hover {
 	--lg-r: 36px;
 	position: relative;
 	display: flex;
-	align-items: flex-end;
+	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
 	overflow: hidden;
@@ -1542,126 +1542,259 @@ a.zz-tile:hover {
 	margin: 0 -6px -10px 0;
 }
 
-/* con số lớn */
-.zz-why__stat {
+/* 01 — tem "1 chủ đề mới mỗi tuần" + bốn tuần nối nhau */
+.zz-why__weeks {
 	display: flex;
 	align-items: center;
-	gap: 12px;
+	gap: 18px;
 	margin-top: 6px;
 }
 
-.zz-why__stat strong {
-	font-family: var(--zz-display);
-	font-weight: 800;
-	font-size: clamp(56px, 6.4vw, 88px);
-	line-height: 0.9;
-	letter-spacing: -0.06em;
-}
-
-.zz-why__stat span {
-	font-family: var(--zz-display);
-	font-weight: 800;
-	font-size: 18px;
-	line-height: 1.1;
-	letter-spacing: -0.02em;
-}
-
-/* tám chấm = tám bé trong lớp */
-.zz-why__kids {
-	display: flex;
-	gap: 6px;
-	margin-top: 2px;
-}
-
-.zz-why__kids i {
-	width: 20px;
-	height: 20px;
-	border-radius: 50%;
-	background: radial-gradient(circle at 32% 28%, #fff 0%, var(--zz-yellow) 60%);
-	box-shadow: 0 3px 6px -2px rgb(10 20 120 / 50%);
-	animation: zz-kid-pop 2.4s ease-in-out infinite;
-	animation-delay: calc(var(--i, 0) * 0.12s);
-}
-
-.zz-why__kids i:nth-child(1) { --i: 0; }
-.zz-why__kids i:nth-child(2) { --i: 1; }
-.zz-why__kids i:nth-child(3) { --i: 2; }
-.zz-why__kids i:nth-child(4) { --i: 3; }
-.zz-why__kids i:nth-child(5) { --i: 4; }
-.zz-why__kids i:nth-child(6) { --i: 5; }
-.zz-why__kids i:nth-child(7) { --i: 6; }
-.zz-why__kids i:nth-child(8) { --i: 7; }
-
-@keyframes zz-kid-pop {
-	0%, 60%, 100% { transform: translateY(0); }
-	30% { transform: translateY(-6px); }
-}
-
-/* nhãn chất liệu */
-.zz-why__chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin: 4px 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.zz-why__chips li {
-	padding: 7px 14px;
-	font-family: var(--zz-display);
-	font-weight: 800;
-	font-size: 15px;
-	letter-spacing: -0.02em;
-	color: var(--zz-indigo);
-	border-radius: 999px;
-	background: rgb(255 255 255 / 82%);
-	box-shadow: inset 0 1px 1px rgb(255 255 255 / 100%), 0 6px 12px -8px rgb(10 20 120 / 45%);
-	transform: rotate(calc((var(--k) - 2.5) * 1.6deg));
-}
-
-/* ba bậc lộ trình, nối nhau bằng đường zikzak chấm */
-.zz-why__steps {
-	position: relative;
-	display: flex;
-	align-items: flex-end;
-	gap: clamp(26px, 4vw, 54px);
-	margin: 6px 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.zz-why__steps li {
-	position: relative;
+.zz-why__stamp {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 6px;
-}
-
-.zz-why__steps i {
-	display: block;
-	width: calc(30px + var(--k) * 14px);
-	height: calc(30px + var(--k) * 14px);
+	justify-content: center;
+	flex: none;
+	width: 112px;
+	height: 112px;
+	color: var(--zz-indigo);
 	border-radius: 50%;
-	background: radial-gradient(circle at 32% 28%, #fff 0%, var(--zz-blue) 55%, var(--zz-indigo) 100%);
-	box-shadow: 0 8px 14px -6px rgb(10 20 120 / 55%);
+	background: #fff;
+	box-shadow: 0 0 0 4px var(--zz-indigo), 0 14px 22px -10px rgb(10 20 120 / 55%);
+	transform: rotate(-8deg);
 }
 
-.zz-why__steps li:not(:last-child)::after {
+.zz-why__stamp small {
+	font-family: var(--zz-display);
+	font-weight: 800;
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: 0.02em;
+}
+
+.zz-why__stamp strong {
+	font-family: var(--zz-display);
+	font-weight: 800;
+	font-size: 56px;
+	line-height: 0.95;
+	letter-spacing: -0.06em;
+}
+
+.zz-why__weeks ol {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-why__weeks li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 14px 5px 6px;
+	white-space: nowrap;
+	font-family: var(--zz-display);
+	font-weight: 800;
+	font-size: 14px;
+	color: var(--zz-indigo);
+	border-radius: 999px;
+	background: rgb(255 255 255 / 82%);
+	box-shadow: 0 6px 10px -6px rgb(10 20 120 / 45%);
+	margin-left: calc(var(--k) * 10px);
+}
+
+.zz-why__weeks li i {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--w);
+	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 70%);
+}
+
+/* 02 — "6 đến 10 bé mỗi lớp": hai số trong hai bong bóng trắng + hàng khuôn mặt các bé */
+.zz-why__range {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 4px;
+}
+
+.zz-why__range b {
+	display: grid;
+	place-items: center;
+	min-width: 64px;
+	height: 64px;
+	padding: 0 8px;
+	font-family: var(--zz-display);
+	font-weight: 800;
+	font-size: 38px;
+	letter-spacing: -0.05em;
+	color: var(--zz-indigo);
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 10px 16px -8px rgb(10 20 120 / 60%);
+}
+
+.zz-why__range em {
+	font-family: var(--zz-display);
+	font-style: normal;
+	font-weight: 800;
+	font-size: 16px;
+}
+
+.zz-why__range span {
+	margin-left: 4px;
+	font-family: var(--zz-display);
+	font-weight: 800;
+	font-size: 18px;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+}
+
+.zz-why__kids {
+	display: flex;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.zz-why__kids i {
+	position: relative;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 32% 26%, #fff 0%, var(--f) 55%);
+	box-shadow: 0 4px 8px -3px rgb(10 20 120 / 55%), inset 0 0 0 2px rgb(255 255 255 / 55%);
+	animation: zz-kid-pop 2.4s ease-in-out infinite;
+	animation-delay: calc(var(--i) * 0.12s);
+}
+
+/* hai mắt + miệng cười */
+.zz-why__kids i::before {
 	content: "";
 	position: absolute;
-	left: calc(100% + 4px);
-	top: calc(15px + var(--k) * 7px);
-	width: clamp(18px, 3.4vw, 46px);
-	border-top: 3px dotted var(--zz-indigo);
+	left: 8px;
+	top: 10px;
+	width: 4px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--zz-indigo);
+	box-shadow: 10px 0 0 var(--zz-indigo);
 }
 
-.zz-why__steps span {
+.zz-why__kids i::after {
+	content: "";
+	position: absolute;
+	left: 9px;
+	top: 16px;
+	width: 12px;
+	height: 6px;
+	border-bottom: 2.5px solid var(--zz-indigo);
+	border-radius: 0 0 12px 12px;
+}
+
+@keyframes zz-kid-pop {
+	0%, 60%, 100% { transform: translateY(0); }
+	30% { transform: translateY(-7px); }
+}
+
+/* 03 — đám bong bóng chất liệu */
+.zz-why__bubbles {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	max-width: 330px;
+	margin: 6px 0 0;
+	padding: 0 0 0 10px;
+	list-style: none;
+}
+
+.zz-why__bubbles li {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: var(--s);
+	height: var(--s);
+	margin: 0 -10px -8px 0;
+	padding: 6px;
+	text-align: center;
+	font-family: var(--zz-display);
+	font-weight: 800;
+	font-size: 14px;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	color: var(--zz-indigo);
+	border-radius: 50%;
+	background: radial-gradient(circle at 30% 24%, rgb(255 255 255 / 85%) 0%, rgb(255 255 255 / 0%) 34%), var(--b);
+	box-shadow:
+		inset 0 0 0 2px rgb(255 255 255 / 70%),
+		inset -8px -10px 18px rgb(10 20 120 / 22%),
+		0 12px 18px -8px rgb(10 20 120 / 50%);
+	animation: zz-bubble-float 3.6s ease-in-out infinite;
+	animation-delay: calc(var(--k) * -0.6s);
+}
+
+.zz-why__bubbles li.is-light {
+	color: #fff;
+}
+
+.zz-why__bubbles li:nth-child(even) {
+	margin-top: 14px;
+}
+
+@keyframes zz-bubble-float {
+	0%, 100% { translate: 0 0; }
+	50% { translate: 0 -7px; }
+}
+
+/* 04 — bậc thang lộ trình, ngôi sao ở đỉnh */
+.zz-why__stairs {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+	margin: 30px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-why__stairs li {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	width: clamp(86px, 9vw, 118px);
+	height: calc(44px + var(--k) * 34px);
+	padding-bottom: 8px;
 	font-family: var(--zz-display);
 	font-weight: 800;
 	font-size: 15px;
 	letter-spacing: -0.02em;
+	color: #fff;
+	border-radius: 18px 18px 8px 8px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--zz-blue) calc(55% + var(--k) * 22%), #fff) 0%, color-mix(in srgb, var(--zz-indigo) calc(var(--k) * 40% + 20%), var(--zz-blue)) 100%);
+	box-shadow: inset 0 1px 1px rgb(255 255 255 / 80%), 0 12px 18px -10px rgb(10 20 120 / 60%);
+}
+
+.zz-why__stairs li svg {
+	position: absolute;
+	left: 50%;
+	top: -22px;
+	width: 34px;
+	height: 34px;
+	translate: -50% 0;
+	fill: var(--zz-yellow);
+	color: var(--zz-indigo);
+	stroke-width: 1.6;
+	filter: drop-shadow(0 4px 4px rgb(10 20 120 / 40%));
+	animation: zz-star-spin 3.2s ease-in-out infinite;
+}
+
+@keyframes zz-star-spin {
+	0%, 100% { rotate: -10deg; scale: 1; }
+	50% { rotate: 10deg; scale: 1.15; }
 }
 
 @media (max-width: 900px) {
@@ -1678,12 +1811,36 @@ a.zz-tile:hover {
 }
 
 @media (max-width: 520px) {
+	/* điện thoại: nhân vật thu nhỏ, đặt ở góc trên bên phải để không đè lên hình minh hoạ */
 	.zz-why .zz-mascot {
-		--size: 96px !important;
-		margin-right: -10px;
+		--size: 84px !important;
+		position: absolute;
+		top: 16px;
+		right: 12px;
+		margin: 0;
+	}
+
+	.zz-why__main > h3,
+	.zz-why__main > p {
+		padding-right: 92px;
+	}
+
+	.zz-why__stamp {
+		width: 96px;
+		height: 96px;
+	}
+
+	.zz-why__stamp strong {
+		font-size: 46px;
+	}
+
+	.zz-why__range span {
+		white-space: nowrap;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.zz-why__kids i { animation: none; }
+	.zz-why__kids i,
+	.zz-why__bubbles li,
+	.zz-why__stairs li svg { animation: none; }
 }
