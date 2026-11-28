@@ -39,7 +39,7 @@ export default function WhyZikZak() {
 						</ol>
 					</div>
 				</div>
-				<MascotOrb src={mascots.kidBrush} color={brandColors.yellow} size={150} float />
+				<MascotOrb src={mascots.painter} color={brandColors.cyan} size={190} float />
 			</Reveal>
 
 			<Reveal delay={90} className="zz-why__tile zz-why__tile--b zz-why__tile--dark zz-lg" style={{ '--c': brandColors.blue }}>
@@ -54,7 +54,7 @@ export default function WhyZikZak() {
 						{KID_COLORS.map((c, i) => <i key={i} style={{ '--f': c, '--i': i }} />)}
 					</div>
 				</div>
-				<MascotOrb src={mascots.teacher} color={brandColors.cyan} size={150} float delay={0.5} />
+				<MascotOrb src={mascots.teacher} color={brandColors.cyan} size={160} float delay={0.5} />
 			</Reveal>
 
 			<Reveal delay={180} className="zz-why__tile zz-why__tile--c zz-lg" style={{ '--c': brandColors.green }}>
@@ -74,7 +74,7 @@ export default function WhyZikZak() {
 						))}
 					</ul>
 				</div>
-				<MascotOrb src={mascots.craft} color={brandColors.yellow} size={150} float delay={1} />
+				<MascotOrb src={mascots.digital} color={brandColors.yellow} size={190} float delay={1} />
 			</Reveal>
 
 			<Reveal delay={270} className="zz-why__tile zz-why__tile--d zz-lg" style={{ '--c': brandColors.cyan }}>
@@ -91,7 +91,7 @@ export default function WhyZikZak() {
 						))}
 					</ol>
 				</div>
-				<MascotOrb src={mascots.digital} color={brandColors.green} size={150} float delay={1.5} />
+				<MascotOrb src={mascots.sketch} color={brandColors.green} size={190} float delay={1.5} />
 			</Reveal>
 		</div>
 	);
