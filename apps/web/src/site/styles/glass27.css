@@ -1920,6 +1920,7 @@ a.zz-tile:hover {
 	justify-self: center;
 	width: min(100%, 400px);
 	aspect-ratio: 1 / 1.15;
+	container-type: inline-size; /* 1cqw = 1% bề rộng khung ảnh */
 }
 
 /* ô tròn màu: nằm độc lập phía sau, "thở" nhẹ */
@@ -1937,41 +1938,51 @@ a.zz-tile:hover {
 	transform-origin: 50% 60%;
 }
 
+/* các chấm tròn nhỏ: mỗi chấm một cỡ, phình to thu nhỏ và đổi màu theo bảng màu thương hiệu */
 .zz-voice__dot {
 	position: absolute;
+	width: var(--d);
+	aspect-ratio: 1;
 	border-radius: 50%;
-	background: var(--vc);
+	background: var(--zz-yellow);
 	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 60%);
 }
 
-.zz-voice__dot--a { left: -2%; top: 22%; width: 11%; aspect-ratio: 1; }
-.zz-voice__dot--b { right: -3%; top: 46%; width: 7%; aspect-ratio: 1; }
+.zz-voice__dot--a { --d: 12cqw; left: -3cqw; top: 20cqw; }
+.zz-voice__dot--b { --d: 6cqw; right: -2cqw; top: 46cqw; }
+.zz-voice__dot--c { --d: 9cqw; right: 6cqw; top: 6cqw; }
+.zz-voice__dot--d { --d: 5cqw; left: 6cqw; bottom: 12cqw; }
+.zz-voice__dot--e { --d: 8cqw; right: -4cqw; bottom: 22cqw; }
 
-/* người: tách khỏi ô tròn — đầu và vai nhô ra ngoài, nửa dưới được cắt theo đáy ô tròn */
+/* Người: khung rộng hơn ô ảnh (thêm chỗ phía trên cho đầu, phía dưới cho thân) để lắc lư không bị cắt;
+   nửa trên hiện đầy đủ, nửa dưới chỉ hiện trong ô tròn; mép dưới của ảnh luôn nằm dưới đáy ô tròn nên không lộ. */
 .zz-voice__person {
 	position: absolute;
-	inset: 0;
+	left: -10cqw;
+	top: -20cqw;
+	width: 120cqw;
+	height: 145cqw;
 	-webkit-mask:
-		linear-gradient(#000 0 0) 0 0 / 100% 60% no-repeat,
-		radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%) 50% 100% / 90% 78.3% no-repeat;
+		linear-gradient(#000 0 0) 0 0 / 100% 62.07% no-repeat,
+		radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%) 50% 81.82% / 75% 62.07% no-repeat;
 	mask:
-		linear-gradient(#000 0 0) 0 0 / 100% 60% no-repeat,
-		radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%) 50% 100% / 90% 78.3% no-repeat;
+		linear-gradient(#000 0 0) 0 0 / 100% 62.07% no-repeat,
+		radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%) 50% 81.82% / 75% 62.07% no-repeat;
 }
 
 .zz-voice__person img {
 	position: absolute;
-	left: 0;
+	left: 10cqw;
 	bottom: 0;
 	display: block;
-	width: 100%;
+	width: 100cqw;
 	height: auto;
 	transform-origin: 50% 100%;
 	/* viền sáng tím nhạt mảnh: tóc tối không chìm vào nền xanh đậm */
 	filter: drop-shadow(0 0 2px rgb(196 188 255 / 95%)) drop-shadow(0 0 10px rgb(150 140 255 / 55%)) drop-shadow(0 18px 20px rgb(0 0 40 / 30%));
 }
 
-/* chuyển động độc lập: người lắc lư nhẹ, ô tròn thở và hai chấm trôi */
+/* chuyển động độc lập: người lắc nhẹ, ô tròn thở, các chấm trôi - phình - đổi màu */
 .zz-voice--rest .zz-voice__person img,
 .zz-voice--enter .zz-voice__person img {
 	animation: zz-person-sway 4.6s ease-in-out infinite;
@@ -1982,29 +1993,46 @@ a.zz-tile:hover {
 	animation: zz-disc-breathe 5.4s ease-in-out infinite;
 }
 
-.zz-voice--rest .zz-voice__dot--a,
-.zz-voice--enter .zz-voice__dot--a {
-	animation: zz-dot-float 3.4s ease-in-out infinite;
+.zz-voice--rest .zz-voice__dot,
+.zz-voice--enter .zz-voice__dot {
+	animation:
+		zz-dot-float var(--fl, 3.6s) ease-in-out var(--dl, 0s) infinite,
+		zz-dot-size var(--sz, 2.8s) ease-in-out var(--dl, 0s) infinite,
+		zz-dot-hue var(--hu, 7s) linear var(--dl, 0s) infinite;
 }
 
-.zz-voice--rest .zz-voice__dot--b,
-.zz-voice--enter .zz-voice__dot--b {
-	animation: zz-dot-float 4.2s ease-in-out -1.2s infinite;
-}
+.zz-voice__dot--a { --fl: 3.4s; --sz: 2.6s; --hu: 6s; --dl: 0s; }
+.zz-voice__dot--b { --fl: 4.2s; --sz: 3.2s; --hu: 8s; --dl: -1.4s; }
+.zz-voice__dot--c { --fl: 3.0s; --sz: 2.2s; --hu: 5.2s; --dl: -2.2s; }
+.zz-voice__dot--d { --fl: 4.8s; --sz: 3.6s; --hu: 7.4s; --dl: -0.8s; }
+.zz-voice__dot--e { --fl: 3.8s; --sz: 2.9s; --hu: 6.6s; --dl: -3s; }
 
 @keyframes zz-person-sway {
-	0%, 100% { rotate: -1.6deg; translate: 0 0; scale: 1; }
-	50% { rotate: 1.6deg; translate: 0 -8px; scale: 1.025; }
+	0%, 100% { rotate: -1.4deg; translate: 0 0; scale: 1; }
+	50% { rotate: 1.4deg; translate: 0 -3cqw; scale: 1.02; }
 }
 
 @keyframes zz-disc-breathe {
 	0%, 100% { scale: 1; rotate: 0deg; }
-	50% { scale: 1.045; rotate: 6deg; }
+	50% { scale: 1.04; rotate: 6deg; }
 }
 
 @keyframes zz-dot-float {
 	0%, 100% { translate: 0 0; }
-	50% { translate: 0 -16px; }
+	50% { translate: 0 -4cqw; }
+}
+
+@keyframes zz-dot-size {
+	0%, 100% { scale: 0.55; }
+	50% { scale: 1.25; }
+}
+
+@keyframes zz-dot-hue {
+	0%, 100% { background-color: #ffe600; }
+	20% { background-color: #00e1ff; }
+	40% { background-color: #00e070; }
+	60% { background-color: #b8f03c; }
+	80% { background-color: #ffffff; }
 }
 
 .zz-voice__text {
