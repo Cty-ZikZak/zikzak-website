@@ -1857,18 +1857,62 @@ a.zz-tile:hover {
 	margin-top: clamp(20px, 3vw, 36px);
 }
 
+.zz-voices__stage {
+	position: relative;
+	display: grid;
+	width: 100%;
+	max-width: 1060px;
+	overflow: clip visible;
+}
+
 .zz-voice {
+	grid-area: 1 / 1;
 	display: grid;
 	grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
 	align-items: center;
 	gap: clamp(24px, 5vw, 72px);
 	width: 100%;
 	max-width: 1060px;
-	animation: zz-voice-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* trượt sang trái: bản cũ đi ra bên trái, bản mới từ bên phải vào */
+/* bản mới vào sau khi bản cũ đã đi gần hết, để hai lời cảm nghĩ không chồng lên nhau */
+.zz-voice--enter {
+	animation: zz-voice-in 0.8s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.zz-voice--leave {
+	pointer-events: none;
+	animation: zz-voice-out 0.5s cubic-bezier(0.55, 0, 0.8, 0.4) both;
 }
 
 @keyframes zz-voice-in {
-	from { opacity: 0; translate: 0 18px; }
+	from { opacity: 0; translate: 90px 0; }
+}
+
+@keyframes zz-voice-out {
+	to { opacity: 0; translate: -90px 0; }
+}
+
+/* ảnh bồng bềnh nhẹ + mảng màu xoay chậm */
+.zz-voice--rest .zz-voice__photo img,
+.zz-voice--enter .zz-voice__photo img {
+	animation: zz-voice-bob 4.2s ease-in-out infinite;
+}
+
+.zz-voice--rest .zz-voice__blob,
+.zz-voice--enter .zz-voice__blob {
+	animation: zz-voice-blob 9s ease-in-out infinite alternate;
+}
+
+@keyframes zz-voice-bob {
+	0%, 100% { translate: 0 0; }
+	50% { translate: 0 -10px; }
+}
+
+@keyframes zz-voice-blob {
+	from { rotate: -12deg; scale: 1; }
+	to { rotate: 4deg; scale: 1.05; }
 }
 
 .zz-voice__photo {
@@ -1954,13 +1998,14 @@ a.zz-tile:hover {
 }
 
 .zz-voices__pick button {
+	position: relative;
 	width: 62px;
 	height: 62px;
 	padding: 0;
 	cursor: pointer;
 	border: 3px solid transparent;
 	border-radius: 50%;
-	overflow: hidden;
+	overflow: visible;
 	background: var(--vc);
 	opacity: 0.6;
 	transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.5), opacity 0.25s ease, border-color 0.25s ease;
@@ -1971,6 +2016,31 @@ a.zz-tile:hover {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	border-radius: 50%;
+}
+
+/* vòng tiến độ quanh ảnh đang chọn: chạy hết vòng thì sang bạn kế tiếp */
+.zz-voices__ring {
+	position: absolute;
+	inset: -9px;
+	width: calc(100% + 18px);
+	height: calc(100% + 18px);
+	rotate: -90deg;
+	pointer-events: none;
+}
+
+.zz-voices__ring circle {
+	fill: none;
+	stroke: var(--vc);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-dasharray: 100;
+	stroke-dashoffset: 100;
+	animation: zz-ring var(--d) linear forwards;
+}
+
+@keyframes zz-ring {
+	to { stroke-dashoffset: 0; }
 }
 
 .zz-voices__pick button:hover {
@@ -1999,5 +2069,7 @@ a.zz-tile:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.zz-voice { animation: none; }
+	.zz-voice,
+	.zz-voice__photo img,
+	.zz-voice__blob { animation: none !important; }
 }
