@@ -143,7 +143,7 @@ export const schoolPillars = [
 		title: 'Giáo viên chuyên nghiệp',
 		color: brandColors.yellow,
 		iconColor: 'var(--zz-indigo)',
-		text: 'Thân thiện và am hiểu tâm lý từng lứa tuổi.',
+		text: 'Nhiều năm kinh nghiệm, chuyên môn bài bản, thân thiện và am hiểu tâm lý từng lứa tuổi.',
 	},
 	{
 		title: 'Đào tạo đội tuyển',
