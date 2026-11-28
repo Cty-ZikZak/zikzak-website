@@ -6,8 +6,8 @@ import { nb } from '../lib/text.js';
 const COLORS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', 'var(--zz-lime)'];
 const colorOf = (i) => COLORS[i % COLORS.length];
 
-// Thời gian giữ lại mỗi học viên: đủ để đọc hết lời cảm nghĩ (khoảng 3,5 giây + 45 ms mỗi ký tự).
-const dwell = (item) => Math.max(7000, 3500 + item.quote.length * 45);
+// Thời gian giữ lại mỗi học viên: đủ để lướt đọc lời cảm nghĩ (khoảng 2 giây + 25 ms mỗi ký tự, tối thiểu 5 giây).
+const dwell = (item) => Math.max(5000, 2000 + item.quote.length * 25);
 
 function Voice({ item, color, phase }) {
 	return (
