@@ -1862,7 +1862,7 @@ a.zz-tile:hover {
 	display: grid;
 	width: 100%;
 	max-width: 1060px;
-	overflow: clip visible;
+	/* không cắt: vệ tinh bay ra ngoài mép vẫn hiện đủ hình tròn */
 }
 
 .zz-voice {
@@ -2189,4 +2189,19 @@ a.zz-tile:hover {
 	.zz-voice__sx,
 	.zz-voice__sy,
 	.zz-voice__sy i { animation: none !important; }
+}
+
+/* Dải nền xanh đậm có hình tròn trang trí: hình tròn đè lên cả hai mép gấp khúc, không bị cắt ngang theo mép dải */
+.zz-band--dark {
+	isolation: isolate;
+	overflow-x: clip; /* chỉ cắt hai bên trái/phải trang, không cắt theo chiều dọc */
+}
+
+.zz-band--dark .zz-band__decor {
+	z-index: 1;
+	overflow: visible;
+}
+
+.zz-band--dark .zz-band__inner {
+	z-index: 2;
 }
