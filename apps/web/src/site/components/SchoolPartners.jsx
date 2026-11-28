@@ -12,7 +12,7 @@ export default function SchoolPartners() {
 		<div className="zz-school">
 			<div className="zz-school__levels" role="list">
 				<svg className="zz-school__path" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true">
-					<polyline points="125,75 375,119 625,75 875,119" fill="none" vector-effect="non-scaling-stroke" />
+					<polyline points="125,75 375,119 625,75 875,119" fill="none" vectorEffect="non-scaling-stroke" />
 				</svg>
 				{schoolLevels.map((level, i) => (
 					<Reveal key={level.id} delay={i * 90} className="zz-level2" style={{ '--c': level.color }} role="listitem">
