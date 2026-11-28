@@ -1399,3 +1399,31 @@ a.zz-tile:hover {
 		margin-top: 0;
 	}
 }
+
+/* Nhân vật ở phần cấp học: bồng bềnh nhanh và nhún nhảy hơn (cả bong bóng lẫn nhân vật) */
+.zz-level2 .zz-mascot {
+	animation: zz-school-bob 2.1s ease-in-out infinite;
+	animation-delay: var(--delay, 0s);
+}
+
+.zz-level2 .zz-mascot__img {
+	animation: zz-school-sway 1.5s ease-in-out infinite;
+	animation-delay: calc(var(--delay, 0s) * 0.7);
+}
+
+@keyframes zz-school-bob {
+	0%, 100% { translate: 0 0; }
+	50% { translate: 0 -18px; }
+}
+
+@keyframes zz-school-sway {
+	0%, 100% { transform: translate(-50%, 0) rotate(-3deg); }
+	50% { transform: translate(-50%, -7px) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-level2 .zz-mascot,
+	.zz-level2 .zz-mascot__img {
+		animation: none;
+	}
+}
