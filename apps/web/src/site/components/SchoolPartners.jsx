@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen, Palette, Smile, Trophy } from 'lucide-react';
 import MascotOrb from './MascotOrb.jsx';
 import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
 import { partnerSchools, schoolLevels, schoolPillars } from '../data/site.js';
+
+const PILLAR_ICONS = [BookOpen, Smile, Trophy, Palette];
 
 // Hợp đồng ngoại khoá với nhà trường: 4 cấp học → 4 điểm mạnh → các trường đang hợp tác → nút liên hệ.
 export default function SchoolPartners() {
@@ -22,15 +24,20 @@ export default function SchoolPartners() {
 				))}
 			</div>
 
-			<Reveal className="zz-school__pillars zz-lg">
-				{schoolPillars.map((pillar, i) => (
-					<div key={pillar.title} className="zz-pillar">
-						<span className="zz-pillar__no">{i + 1}</span>
-						<h3>{pillar.title}</h3>
-						<p>{nb(pillar.text)}</p>
-					</div>
-				))}
-			</Reveal>
+			<div className="zz-school__pillars">
+				{schoolPillars.map((pillar, i) => {
+					const Icon = PILLAR_ICONS[i];
+
+					return (
+						<Reveal key={pillar.title} delay={i * 90} className="zz-pillar zz-lg" style={{ '--c': pillar.color, '--ic': pillar.iconColor }}>
+							<span className="zz-pillar__ghost" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+							<span className="zz-pillar__icon" aria-hidden="true"><Icon /></span>
+							<h3>{pillar.title}</h3>
+							<p>{nb(pillar.text)}</p>
+						</Reveal>
+					);
+				})}
+			</div>
 
 			<Reveal className="zz-school__partners">
 				<span className="zz-school__cap">Quý trường đang hợp tác cùng ZikZak</span>
