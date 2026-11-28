@@ -1925,6 +1925,7 @@ a.zz-tile:hover {
 
 /* ô tròn màu: nằm độc lập phía sau, "thở" nhẹ */
 .zz-voice__disc {
+	z-index: 0;
 	position: absolute;
 	left: 5%;
 	bottom: 0;
@@ -1940,6 +1941,7 @@ a.zz-tile:hover {
 
 /* các chấm tròn nhỏ: mỗi chấm một cỡ, phình to thu nhỏ và đổi màu theo bảng màu thương hiệu */
 .zz-voice__dot {
+	z-index: 1;
 	position: absolute;
 	width: var(--d);
 	aspect-ratio: 1;
@@ -1948,15 +1950,17 @@ a.zz-tile:hover {
 	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 60%);
 }
 
-.zz-voice__dot--a { --d: 12cqw; left: -3cqw; top: 20cqw; }
-.zz-voice__dot--b { --d: 6cqw; right: -2cqw; top: 46cqw; }
-.zz-voice__dot--c { --d: 9cqw; right: 6cqw; top: 6cqw; }
-.zz-voice__dot--d { --d: 5cqw; left: 6cqw; bottom: 12cqw; }
-.zz-voice__dot--e { --d: 8cqw; right: -4cqw; bottom: 22cqw; }
+.zz-voice__dot--a { --d: 11cqw; --dx: 3cqw; --dy: -4cqw; left: -6cqw; top: 10cqw; }
+.zz-voice__dot--b { --d: 6cqw; --dx: -3cqw; --dy: 5cqw; right: -7cqw; top: 40cqw; }
+.zz-voice__dot--c { --d: 8cqw; --dx: -4cqw; --dy: 3cqw; right: 15cqw; top: -5cqw; }
+.zz-voice__dot--d { --d: 5cqw; --dx: 4cqw; --dy: -3cqw; left: 16cqw; bottom: -4cqw; }
+.zz-voice__dot--e { --d: 9cqw; --dx: 2cqw; --dy: -5cqw; right: 1cqw; bottom: 19cqw; }
+.zz-voice__dot--f { --d: 7cqw; --dx: -3cqw; --dy: -3cqw; left: -10cqw; top: 58cqw; }
 
 /* Người: khung rộng hơn ô ảnh (thêm chỗ phía trên cho đầu, phía dưới cho thân) để lắc lư không bị cắt;
    nửa trên hiện đầy đủ, nửa dưới chỉ hiện trong ô tròn; mép dưới của ảnh luôn nằm dưới đáy ô tròn nên không lộ. */
 .zz-voice__person {
+	z-index: 2;
 	position: absolute;
 	left: -10cqw;
 	top: -20cqw;
@@ -2006,6 +2010,64 @@ a.zz-tile:hover {
 .zz-voice__dot--c { --fl: 3.0s; --sz: 2.2s; --hu: 5.2s; --dl: -2.2s; }
 .zz-voice__dot--d { --fl: 4.8s; --sz: 3.6s; --hu: 7.4s; --dl: -0.8s; }
 .zz-voice__dot--e { --fl: 3.8s; --sz: 2.9s; --hu: 6.6s; --dl: -3s; }
+.zz-voice__dot--f { --fl: 5.2s; --sz: 3.4s; --hu: 7s; --dl: -1.9s; }
+
+/* vệ tinh: vài chấm tròn quay quanh ô tròn lớn như vệ tinh quanh hành tinh;
+   nửa vòng đi phía trước người (chồng lên người), nửa vòng đi phía sau */
+.zz-voice__orbit {
+	position: absolute;
+	left: 50cqw;
+	top: 70cqw; /* tâm ô tròn lớn */
+	width: 0;
+	height: 0;
+	rotate: var(--tilt, 0deg);
+	animation: zz-orbit-z var(--T, 8s) steps(1, end) var(--od, 0s) infinite;
+}
+
+.zz-voice__sx,
+.zz-voice__sy {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+}
+
+.zz-voice__sx { animation: zz-orbit-x var(--T, 8s) ease-in-out var(--od, 0s) infinite; }
+.zz-voice__sy { animation: zz-orbit-y var(--T, 8s) ease-in-out var(--od, 0s) infinite; }
+
+.zz-voice__sy i {
+	position: absolute;
+	left: calc(var(--sd, 7cqw) / -2);
+	top: calc(var(--sd, 7cqw) / -2);
+	width: var(--sd, 7cqw);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--zz-yellow);
+	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 65%), 0 8px 12px -4px rgb(0 0 40 / 45%);
+	animation: zz-dot-hue var(--hu, 6s) linear var(--od, 0s) infinite;
+}
+
+.zz-voice__orbit--1 { --a: 60cqw; --b: 17cqw; --tilt: -18deg; --T: 8s; --sd: 8cqw; --hu: 6s; --od: 0s; }
+.zz-voice__orbit--2 { --a: 52cqw; --b: 12cqw; --tilt: 26deg; --T: 11s; --sd: 5.5cqw; --hu: 7.4s; --od: -4s; }
+.zz-voice__orbit--3 { --a: 68cqw; --b: 22cqw; --tilt: -4deg; --T: 14s; --sd: 10cqw; --hu: 8.6s; --od: -9s; }
+
+@keyframes zz-orbit-x {
+	0%, 100% { translate: calc(var(--a) * -1) 0; }
+	50% { translate: var(--a) 0; }
+}
+
+@keyframes zz-orbit-y {
+	0%, 50%, 100% { translate: 0 0; }
+	25% { translate: 0 var(--b); }
+	75% { translate: 0 calc(var(--b) * -1); }
+}
+
+/* nửa vòng đầu (đi sang phải, phía dưới) ở phía trước người; nửa vòng sau ở phía sau */
+@keyframes zz-orbit-z {
+	0% { z-index: 4; }
+	50% { z-index: 1; }
+}
 
 @keyframes zz-person-sway {
 	0%, 100% { rotate: -1.4deg; translate: 0 0; scale: 1; }
@@ -2019,7 +2081,7 @@ a.zz-tile:hover {
 
 @keyframes zz-dot-float {
 	0%, 100% { translate: 0 0; }
-	50% { translate: 0 -4cqw; }
+	50% { translate: var(--dx, 0) var(--dy, -4cqw); }
 }
 
 @keyframes zz-dot-size {
@@ -2164,5 +2226,9 @@ a.zz-tile:hover {
 	.zz-voice,
 	.zz-voice__person img,
 	.zz-voice__disc,
-	.zz-voice__dot { animation: none !important; }
+	.zz-voice__dot,
+	.zz-voice__orbit,
+	.zz-voice__sx,
+	.zz-voice__sy,
+	.zz-voice__sy i { animation: none !important; }
 }
