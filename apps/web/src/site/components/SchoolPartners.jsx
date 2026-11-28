@@ -33,7 +33,7 @@ export default function SchoolPartners() {
 			</Reveal>
 
 			<Reveal className="zz-school__partners">
-				<span className="zz-school__cap">Đang hợp tác cùng ZikZak</span>
+				<span className="zz-school__cap">Quý trường đang hợp tác cùng ZikZak</span>
 				<ul>
 					{partnerSchools.map((name) => <li key={name}>{name}</li>)}
 					<li className="is-more">và nhiều trường khác…</li>
