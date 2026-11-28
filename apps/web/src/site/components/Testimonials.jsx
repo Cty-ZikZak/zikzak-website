@@ -16,7 +16,7 @@ export default function Testimonials() {
 			<div className="zz-voice" key={active.name} style={{ '--vc': color }}>
 				<div className="zz-voice__photo">
 					<span className="zz-voice__blob" aria-hidden="true" />
-					<img src={active.photo} alt={active.name} width="360" height="360" />
+					<img src={active.photo} alt={active.name} width="700" height="698" />
 				</div>
 				<figure className="zz-voice__text">
 					<span className="zz-voice__mark" aria-hidden="true">“</span>
