@@ -10,6 +10,7 @@ import MascotOrb from '../components/MascotOrb.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Band from '../components/Band.jsx';
 import ProgramChain from '../components/ProgramChain.jsx';
+import WhyZikZak from '../components/WhyZikZak.jsx';
 import SchoolPartners from '../components/SchoolPartners.jsx';
 import AgePicker from '../components/AgePicker.jsx';
 import Testimonials from '../components/Testimonials.jsx';
@@ -18,13 +19,6 @@ import Faq from '../components/Faq.jsx';
 import { ContactBlock } from './RegisterPage.jsx';
 import { nb } from '../lib/text.js';
 import { achievements, brandColors, contact, faqs, mascots, programs } from '../data/site.js';
-
-const REASONS = [
-	{ title: 'Kích thích tưởng tượng', text: 'Bài vẽ theo chủ đề mới mỗi tuần — học viên được tự do kể câu chuyện của riêng mình.', color: brandColors.yellow },
-	{ title: 'Lớp nhỏ, kèm sát', text: 'Lớp thiếu nhi offline 6 – 10 bé, chia theo độ tuổi. Giáo viên góp ý cho từng bạn.', color: brandColors.blue },
-	{ title: 'Nhiều chất liệu', text: 'Sáp màu, màu nước, màu poster, chì, thủ công, iPad… học không bao giờ nhàm chán.', color: brandColors.green },
-	{ title: 'Thấy rõ tiến bộ', text: 'Lộ trình Starter → Junior → Master; lớp online gửi báo cáo tiến độ cho cha mẹ.', color: brandColors.cyan },
-];
 
 function Hero() {
 	return (
@@ -99,15 +93,7 @@ export default function HomePage() {
 			<section className="zz-section">
 				<div className="zz-container">
 					<SectionHead eyebrow="Vì sao chọn ZikZak" title={<>Giáo dục sáng tạo, kiến thức <span className="zz-scribble" style={{ '--sc': 'var(--zz-green)' }}>thực chất</span></>} />
-					<div className="zz-features">
-						{REASONS.map((reason, i) => (
-							<Reveal key={reason.title} className="zz-feature zz-glass" delay={i * 80}>
-								<Orb color={reason.color} label={String(i + 1)} />
-								<h3>{reason.title}</h3>
-								<p>{nb(reason.text)}</p>
-							</Reveal>
-						))}
-					</div>
+					<WhyZikZak />
 				</div>
 			</section>
 
