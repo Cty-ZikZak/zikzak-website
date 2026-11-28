@@ -14,8 +14,7 @@ function Voice({ item, color, phase }) {
 		<div className={`zz-voice zz-voice--${phase}`} style={{ '--vc': color }} aria-hidden={phase === 'leave' ? 'true' : undefined}>
 			<div className="zz-voice__photo">
 				<span className="zz-voice__disc" aria-hidden="true" />
-				{['a', 'b', 'c', 'd', 'e', 'f'].map((k) => <span key={k} className={`zz-voice__dot zz-voice__dot--${k}`} aria-hidden="true" />)}
-				{['1', '2', '3'].map((k) => (
+				{['1', '2'].map((k) => (
 					<span key={k} className={`zz-voice__orbit zz-voice__orbit--${k}`} aria-hidden="true">
 						<span className="zz-voice__sx"><span className="zz-voice__sy"><i /></span></span>
 					</span>
