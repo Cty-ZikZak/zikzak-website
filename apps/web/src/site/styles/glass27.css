@@ -1378,10 +1378,12 @@ a.zz-tile:hover {
 	line-height: 1.05;
 	letter-spacing: -0.04em;
 	color: #fff;
-	/* chữ trắng: viền và bóng xanh đậm để vẫn đọc rõ trên nền sáng */
-	-webkit-text-stroke: 0.035em var(--zz-indigo);
-	paint-order: stroke fill;
-	text-shadow: 0.05em 0.08em 0 var(--zz-indigo);
+	/* chữ trắng, bóng đổ khối đặc màu xanh dương đậm (không viền) để đọc rõ trên nền sáng */
+	text-shadow:
+		0.010em 0.012em 0 var(--zz-indigo),
+		0.020em 0.024em 0 var(--zz-indigo),
+		0.030em 0.036em 0 var(--zz-indigo),
+		0.040em 0.048em 0 var(--zz-indigo);
 }
 
 .zz-school__partners li.is-more {
