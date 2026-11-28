@@ -14,7 +14,7 @@ function Voice({ item, color, phase }) {
 		<div className={`zz-voice zz-voice--${phase}`} style={{ '--vc': color }} aria-hidden={phase === 'leave' ? 'true' : undefined}>
 			<div className="zz-voice__photo">
 				<span className="zz-voice__blob" aria-hidden="true" />
-				<img src={item.photo} alt={phase === 'leave' ? '' : item.name} width="700" height="698" />
+				<img src={item.photo} alt={phase === 'leave' ? '' : item.name} width="800" height="800" />
 			</div>
 			<figure className="zz-voice__text">
 				<span className="zz-voice__mark" aria-hidden="true">“</span>
