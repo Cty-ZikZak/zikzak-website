@@ -1,42 +1,48 @@
-import React, { useRef } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import Orb from './Orb.jsx';
+import React, { useState } from 'react';
 import { testimonials } from '../data/site.js';
+import { nb } from '../lib/text.js';
 
-const COLORS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
+const COLORS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', 'var(--zz-lime)', 'var(--zz-blue)'];
 
+// Cảm nghĩ học viên: ảnh chân dung lớn, tràn khỏi khung, chữ nằm thẳng trên nền (không đóng khung);
+// bấm ảnh nhỏ bên dưới để đổi người.
 export default function Testimonials() {
-	const trackRef = useRef(null);
-
-	const scroll = (direction) => {
-		const track = trackRef.current;
-		const card = track?.firstElementChild;
-
-		if (track && card) {
-			track.scrollBy({ left: direction * (card.getBoundingClientRect().width + 20), behavior: 'smooth' });
-		}
-	};
+	const [index, setIndex] = useState(0);
+	const active = testimonials[index];
+	const color = COLORS[index % COLORS.length];
 
 	return (
-		<div className="zz-quotes">
-			<div className="zz-quotes__track" ref={trackRef} tabIndex={0} aria-label="Cảm nhận của học viên">
-				{testimonials.map((item, i) => (
-					<figure key={item.name} className="zz-quote">
-						<span className="zz-quote__mark" aria-hidden="true">“</span>
-						<blockquote>{item.quote}</blockquote>
-						<figcaption>
-							<Orb size={64} color={COLORS[i % COLORS.length]} image={item.photo} alt={item.name} />
-							<span>
-								<strong>{item.name}</strong>
-								<small>Học viên · đỗ {item.school}</small>
-							</span>
-						</figcaption>
-					</figure>
-				))}
+		<div className="zz-voices">
+			<div className="zz-voice" key={active.name} style={{ '--vc': color }}>
+				<div className="zz-voice__photo">
+					<span className="zz-voice__blob" aria-hidden="true" />
+					<img src={active.photo} alt={active.name} width="360" height="360" />
+				</div>
+				<figure className="zz-voice__text">
+					<span className="zz-voice__mark" aria-hidden="true">“</span>
+					<blockquote>{nb(active.quote)}</blockquote>
+					<figcaption>
+						<strong>{active.name}</strong>
+						<span>Đỗ {active.school}</span>
+					</figcaption>
+				</figure>
 			</div>
-			<div className="zz-quotes__nav">
-				<button type="button" className="zz-lightbox__btn zz-glass" aria-label="Cảm nhận trước" onClick={() => scroll(-1)}><ChevronLeft /></button>
-				<button type="button" className="zz-lightbox__btn zz-glass" aria-label="Cảm nhận tiếp theo" onClick={() => scroll(1)}><ChevronRight /></button>
+
+			<div className="zz-voices__pick" role="tablist" aria-label="Chọn học viên">
+				{testimonials.map((item, i) => (
+					<button
+						key={item.name}
+						type="button"
+						role="tab"
+						aria-selected={i === index}
+						aria-label={item.name}
+						className={i === index ? 'is-on' : ''}
+						style={{ '--vc': COLORS[i % COLORS.length] }}
+						onClick={() => setIndex(i)}
+					>
+						<img src={item.photo} alt="" loading="lazy" width="72" height="72" />
+					</button>
+				))}
 			</div>
 		</div>
 	);

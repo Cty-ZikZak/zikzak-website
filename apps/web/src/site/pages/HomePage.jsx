@@ -101,14 +101,9 @@ export default function HomePage() {
 				<div className="zz-container">
 					<SectionHead
 						eyebrow="Học viên nói gì"
-						title="Từ lớp vẽ ZikZak đến giảng đường đại học"
-						lead="Những học viên luyện thi tại ZikZak đã đỗ vào các trường mỹ thuật, kiến trúc mơ ước."
+						title="Cùng ZikZak chinh phục giảng đường đại học"
+						lead="Những học viên của ZikZak đã đỗ vào các trường đại học danh tiếng."
 					/>
-					<div className="zz-schools">
-						<span>ĐH Mỹ thuật TP.HCM</span>
-						<span>ĐH Kiến trúc TP.HCM</span>
-						<span>ĐH Văn Lang</span>
-					</div>
 					<Testimonials />
 				</div>
 			</Band>
