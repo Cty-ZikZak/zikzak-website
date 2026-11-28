@@ -1918,29 +1918,93 @@ a.zz-tile:hover {
 .zz-voice__photo {
 	position: relative;
 	justify-self: center;
-	width: min(100%, 420px);
-	aspect-ratio: 1;
+	width: min(100%, 400px);
+	aspect-ratio: 1 / 1.15;
 }
 
-/* mảng màu loang phía sau, lệch ra ngoài: ảnh "bước ra" khỏi nền */
-.zz-voice__blob {
+/* ô tròn màu: nằm độc lập phía sau, "thở" nhẹ */
+.zz-voice__disc {
 	position: absolute;
-	inset: -6% -10% -4% 8%;
-	background: var(--vc);
-	border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
-	rotate: -8deg;
-	opacity: 0.95;
+	left: 5%;
+	bottom: 0;
+	width: 90%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 30% 24%, rgb(255 255 255 / 65%) 0%, rgb(255 255 255 / 0%) 34%),
+		var(--vc);
+	box-shadow: inset 0 0 0 3px rgb(255 255 255 / 55%), 0 30px 50px -22px rgb(0 0 40 / 65%);
+	transform-origin: 50% 60%;
 }
 
-.zz-voice__photo img {
-	position: relative;
+.zz-voice__dot {
+	position: absolute;
+	border-radius: 50%;
+	background: var(--vc);
+	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 60%);
+}
+
+.zz-voice__dot--a { left: -2%; top: 22%; width: 11%; aspect-ratio: 1; }
+.zz-voice__dot--b { right: -3%; top: 46%; width: 7%; aspect-ratio: 1; }
+
+/* người: tách khỏi ô tròn — đầu và vai nhô ra ngoài, nửa dưới được cắt theo đáy ô tròn */
+.zz-voice__person {
+	position: absolute;
+	inset: 0;
+	-webkit-mask:
+		linear-gradient(#000 0 0) 0 0 / 100% 60% no-repeat,
+		radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%) 50% 100% / 90% 78.3% no-repeat;
+	mask:
+		linear-gradient(#000 0 0) 0 0 / 100% 60% no-repeat,
+		radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%) 50% 100% / 90% 78.3% no-repeat;
+}
+
+.zz-voice__person img {
+	position: absolute;
+	left: 0;
+	bottom: 0;
 	display: block;
 	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	border-radius: 50% 50% 46% 54% / 54% 46% 54% 46%;
-	box-shadow: 0 30px 50px -22px rgb(0 0 40 / 70%);
-	scale: 1.04;
+	height: auto;
+	transform-origin: 50% 100%;
+	/* viền sáng tím nhạt mảnh: tóc tối không chìm vào nền xanh đậm */
+	filter: drop-shadow(0 0 2px rgb(196 188 255 / 95%)) drop-shadow(0 0 10px rgb(150 140 255 / 55%)) drop-shadow(0 18px 20px rgb(0 0 40 / 30%));
+}
+
+/* chuyển động độc lập: người lắc lư nhẹ, ô tròn thở và hai chấm trôi */
+.zz-voice--rest .zz-voice__person img,
+.zz-voice--enter .zz-voice__person img {
+	animation: zz-person-sway 4.6s ease-in-out infinite;
+}
+
+.zz-voice--rest .zz-voice__disc,
+.zz-voice--enter .zz-voice__disc {
+	animation: zz-disc-breathe 5.4s ease-in-out infinite;
+}
+
+.zz-voice--rest .zz-voice__dot--a,
+.zz-voice--enter .zz-voice__dot--a {
+	animation: zz-dot-float 3.4s ease-in-out infinite;
+}
+
+.zz-voice--rest .zz-voice__dot--b,
+.zz-voice--enter .zz-voice__dot--b {
+	animation: zz-dot-float 4.2s ease-in-out -1.2s infinite;
+}
+
+@keyframes zz-person-sway {
+	0%, 100% { rotate: -1.6deg; translate: 0 0; scale: 1; }
+	50% { rotate: 1.6deg; translate: 0 -8px; scale: 1.025; }
+}
+
+@keyframes zz-disc-breathe {
+	0%, 100% { scale: 1; rotate: 0deg; }
+	50% { scale: 1.045; rotate: 6deg; }
+}
+
+@keyframes zz-dot-float {
+	0%, 100% { translate: 0 0; }
+	50% { translate: 0 -16px; }
 }
 
 .zz-voice__text {
@@ -2060,7 +2124,7 @@ a.zz-tile:hover {
 	}
 
 	.zz-voice__photo {
-		width: min(78%, 320px);
+		width: min(74%, 300px);
 	}
 
 	.zz-voice__text {
@@ -2070,6 +2134,7 @@ a.zz-tile:hover {
 
 @media (prefers-reduced-motion: reduce) {
 	.zz-voice,
-	.zz-voice__photo img,
-	.zz-voice__blob { animation: none !important; }
+	.zz-voice__person img,
+	.zz-voice__disc,
+	.zz-voice__dot { animation: none !important; }
 }
