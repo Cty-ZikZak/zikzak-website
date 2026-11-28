@@ -41,7 +41,7 @@ export default function SchoolPartners() {
 			</div>
 
 			<Reveal className="zz-school__partners">
-				<span className="zz-school__cap">Quý trường đang hợp tác cùng ZikZak</span>
+				<span className="zz-school__cap">Quý trường hợp tác cùng ZikZak</span>
 				<ul>
 					{partnerSchools.map((school, i) => (
 						<li key={`${school.level}-${school.name}`} style={{ '--nc': NAME_COLORS[i % NAME_COLORS.length] }}>
