@@ -2228,13 +2228,13 @@ a.zz-tile:hover {
 
 /* Dải nền xanh đậm của phần học viên: cắt trên và dưới bằng răng cưa zikzak lớn, rõ nét */
 .zz-band--dark {
-	--edge: 34px;
+	--edge: 18px;
 }
 
 .zz-band--dark::before,
 .zz-band--dark::after {
-	-webkit-mask-size: 64px 100%;
-	mask-size: 64px 100%;
+	-webkit-mask-size: 32px 100%;
+	mask-size: 32px 100%;
 }
 
 /* Điện thoại: các hình tròn trang trí to hơn, đặt sát mép để nhìn rõ mà không đè lên chữ */
