@@ -1878,7 +1878,9 @@ a.zz-tile:hover {
 /* Chuyển bạn kế tiếp (tuần tự, KHÔNG bao giờ chồng nhau: bạn cũ đi hẳn rồi bạn mới mới vào): cả cụm (ô tròn + người + vệ tinh) trượt sang trái RỜI ĐI có đà, bạn mới trượt từ phải vào,
    hơi vọt quá rồi đằm lại (lò xo). Chữ đi sau cụm ảnh một nhịp (quán tính), không biến mất đột ngột. */
 .zz-voice--off {
-	display: none;
+	/* vẫn chiếm chỗ trong khung (cả sáu bạn xếp chồng trong cùng một ô lưới) nên chiều cao khung luôn bằng bạn cao nhất → trang không bao giờ co giãn, không giật */
+	visibility: hidden;
+	pointer-events: none;
 }
 
 .zz-voice--leave {
