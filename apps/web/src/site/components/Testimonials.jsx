@@ -36,11 +36,10 @@ function Voice({ item, color, phase }) {
 }
 
 // Cảm nghĩ học viên: tự trượt sang trái theo vòng lặp vô tận; mỗi bạn dừng đủ lâu để đọc hết.
-// Rê chuột / chạm vào thì tạm dừng; bấm ảnh nhỏ bên dưới để chọn người.
+// Luôn tự chạy (kể cả khi rê chuột); bấm ảnh nhỏ bên dưới để chọn người.
 export default function Testimonials() {
 	const [index, setIndex] = useState(0);
 	const [prev, setPrev] = useState(null);
-	const [paused, setPaused] = useState(false);
 	const [visible, setVisible] = useState(true);
 	const [still] = useState(() => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches));
 	const rootRef = useRef(null);
@@ -66,7 +65,7 @@ export default function Testimonials() {
 
 	// Hết giờ giữ → sang bạn kế tiếp
 	useEffect(() => {
-		if (still || paused || !visible || n < 2) return undefined;
+		if (still || !visible || n < 2) return undefined;
 
 		const timer = setTimeout(() => {
 			setPrev(index);
@@ -74,7 +73,7 @@ export default function Testimonials() {
 		}, dwell(active));
 
 		return () => clearTimeout(timer);
-	}, [index, paused, visible, still, n, active]);
+	}, [index, visible, still, n, active]);
 
 	// Gỡ bản cũ sau khi hiệu ứng trượt đi xong
 	useEffect(() => {
@@ -89,10 +88,6 @@ export default function Testimonials() {
 		<div
 			ref={rootRef}
 			className="zz-voices"
-			onPointerEnter={(e) => { if (e.pointerType === 'mouse') setPaused(true); }}
-			onPointerLeave={() => setPaused(false)}
-			onFocusCapture={() => setPaused(true)}
-			onBlurCapture={() => setPaused(false)}
 		>
 			<div className="zz-voices__stage" aria-live="polite">
 				{prev !== null ? <Voice key={`leave-${prev}-${index}`} item={testimonials[prev]} color={colorOf(prev)} phase="leave" /> : null}
@@ -115,12 +110,12 @@ export default function Testimonials() {
 						{i === index && !still ? (
 							<svg className="zz-voices__ring" viewBox="0 0 44 44" aria-hidden="true">
 								<circle
-									key={`${index}-${paused}`}
+									key={index}
 									cx="22"
 									cy="22"
 									r="20"
 									pathLength="100"
-									style={{ '--d': `${dwell(active)}ms`, animationPlayState: paused ? 'paused' : 'running' }}
+									style={{ '--d': `${dwell(active)}ms` }}
 								/>
 							</svg>
 						) : null}
