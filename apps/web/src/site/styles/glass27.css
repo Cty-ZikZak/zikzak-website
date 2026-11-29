@@ -2233,41 +2233,6 @@ a.zz-tile:hover {
 }
 
 
-/* Điện thoại: các hình tròn trang trí to hơn, đặt sát mép để nhìn rõ mà không đè lên chữ */
-@media (max-width: 700px) {
-	.zz-band--dark .zz-band__decor .zz-orb:nth-child(1) {
-		--size: 160px !important;
-		left: -84px !important;
-		top: -76px !important;
-		opacity: 1;
-	}
-
-	.zz-band--dark .zz-band__decor .zz-orb:nth-child(2) {
-		--size: 150px !important;
-		right: -64px !important;
-		top: -86px !important;
-		opacity: 1;
-	}
-
-	.zz-band--dark .zz-band__decor .zz-orb:nth-child(3) {
-		--size: 200px !important;
-		right: -90px !important;
-		bottom: -96px !important;
-		opacity: 1;
-	}
-
-	/* hình tròn thứ tư (xanh chanh) phủ răng cưa phía dưới bên trái */
-	.zz-band--dark .zz-band__decor::before {
-		content: "";
-		position: absolute;
-		left: -70px;
-		bottom: -84px;
-		width: 170px;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: radial-gradient(circle at 30% 26%, rgb(255 255 255 / 70%) 0%, rgb(255 255 255 / 0%) 28%), var(--zz-lime);
-	}
-}
 
 /* hình tròn trang trí đặc hoàn toàn: không để lộ họa tiết răng cưa phía sau xuyên qua */
 .zz-band--dark .zz-band__decor .zz-orb {
@@ -2301,4 +2266,58 @@ a.zz-tile:hover {
 .zz-band__teeth--bottom {
 	top: 100%;
 	transform: scaleY(-1);
+}
+
+/* Hình tròn trang trí nằm TRONG dải nền xanh đậm: không chạm, không đè lên hai mép răng cưa */
+.zz-band--dark {
+	z-index: auto;
+	clip-path: none;
+}
+
+.zz-band--dark .zz-band__decor {
+	overflow: hidden;
+	z-index: 0;
+}
+
+.zz-band--dark .zz-band__inner {
+	z-index: 1;
+}
+
+.zz-band--dark .zz-band__decor .zz-orb:nth-child(1) {
+	--size: clamp(96px, 12vw, 190px) !important;
+	left: 3% !important;
+	top: 11% !important;
+}
+
+.zz-band--dark .zz-band__decor .zz-orb:nth-child(2) {
+	--size: clamp(70px, 8vw, 130px) !important;
+	right: 4% !important;
+	top: 9% !important;
+}
+
+.zz-band--dark .zz-band__decor .zz-orb:nth-child(3) {
+	--size: clamp(110px, 13vw, 210px) !important;
+	right: 3% !important;
+	bottom: 10% !important;
+}
+
+@media (max-width: 700px) {
+	/* điện thoại: hình tròn nhỏ, nằm ở các khoảng trống phía trên và phía dưới nội dung, không đè lên chữ */
+	.zz-band--dark .zz-band__decor .zz-orb:nth-child(1) {
+		--size: 76px !important;
+		left: -18px !important;
+		top: 26px !important;
+	}
+
+	.zz-band--dark .zz-band__decor .zz-orb:nth-child(2) {
+		--size: 58px !important;
+		right: -14px !important;
+		top: 48px !important;
+	}
+
+	.zz-band--dark .zz-band__decor .zz-orb:nth-child(3) {
+		--size: 42px !important;
+		right: 22px !important;
+		bottom: 6px !important;
+	}
 }
