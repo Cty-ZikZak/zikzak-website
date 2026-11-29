@@ -2231,11 +2231,6 @@ a.zz-tile:hover {
 	--edge: 18px;
 }
 
-.zz-band--dark::before,
-.zz-band--dark::after {
-	-webkit-mask-size: 32px 100%;
-	mask-size: 32px 100%;
-}
 
 /* Điện thoại: các hình tròn trang trí to hơn, đặt sát mép để nhìn rõ mà không đè lên chữ */
 @media (max-width: 700px) {
@@ -2276,4 +2271,12 @@ a.zz-tile:hover {
 /* hình tròn trang trí đặc hoàn toàn: không để lộ họa tiết răng cưa phía sau xuyên qua */
 .zz-band--dark .zz-band__decor .zz-orb {
 	opacity: 1;
+}
+
+/* Răng cưa ở mép trên/dưới của mọi dải màu: vẽ bằng gradient hình nón (không dùng mặt nạ SVG) nên hiện đúng trên Safari/iPhone */
+.zz-band::before,
+.zz-band::after {
+	-webkit-mask: none;
+	mask: none;
+	background: conic-gradient(from 135deg at 50% 0, var(--band-bg) 0 90deg, transparent 90deg) 0 0 / calc(var(--edge) * 2) 100% repeat-x;
 }
