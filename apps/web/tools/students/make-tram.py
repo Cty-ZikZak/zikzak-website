@@ -4,7 +4,7 @@ from PIL import Image
 from rembg import remove, new_session
 import make as M
 from scipy import ndimage as ndi
-im=Image.open('/tmp/claude-0/-home-user-zikzak-website/2c8ca93e-8a7c-52dd-b073-d705624c3fe4/images/12.jpg').convert('RGB')
+im=Image.open('/tmp/claude-0/-home-user-zikzak-website/2c8ca93e-8a7c-52dd-b073-d705624c3fe4/images/13.jpg').convert('RGB')
 m=np.array(remove(im,session=new_session('birefnet-portrait'),only_mask=True).convert('L')).astype(float)/255
 b=m>0.5
 lab,n=ndi.label(b); sizes=ndi.sum(b,lab,range(1,n+1)); b=lab==(1+int(np.argmax(sizes)))
@@ -16,7 +16,7 @@ a=np.clip((ndi.gaussian_filter(b.astype(float),1.3)-0.15)/0.7,0,1)
 cut=im.convert('RGBA'); cut.putalpha(Image.fromarray((a*255).astype('uint8')))
 bb=cut.getchannel('A').point(lambda v:255 if v>20 else 0).getbbox(); cut=cut.crop(bb)
 cw,ch=cut.size
-cut=cut.crop((0,0,cw,int(min(ch,0.95*cw))))   # chỉ lấy đầu và phần vai trên
+cut=cut.crop((0,0,cw,int(min(ch,1.12*cw))))   # chỉ lấy đầu và phần vai trên
 rgb=cut.convert('RGB'); al=cut.getchannel('A')
 tone=M.duotone(rgb,al).convert('RGBA'); tone.putalpha(al)
 W,H=800,900; w,h=tone.size; sc=min(W/w,H/h)
