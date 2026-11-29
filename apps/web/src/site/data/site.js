@@ -235,6 +235,12 @@ export const testimonials = [
 		photo: asset('students/van-kiet.webp'),
 		quote: 'Lớp vẽ ở đây WOW nha! Không chỉ là nơi chinh phục ước mơ đậu vào trường Mỹ thuật mà còn là một trải nghiệm đáng nhớ. Không khí học tập ở lớp lúc nào cũng thoải mái, thầy vui vẻ và có nhiều năng lượng tích cực để truyền cho học trò. … Mãi iêu ❤',
 	},
+	{
+		name: 'Nguyễn Khánh Ngọc Trâm',
+		school: 'Đại học Mỹ thuật TP.HCM',
+		photo: asset('students/khanh-ngoc-tram.webp'),
+		quote: 'Mình học vẽ ở ZikZak từ hồi lớp 6, giờ lên đại học rồi mà cứ có bài khó là lại chạy về bám thầy :))), nhờ thầy “làm giùm” xíu hehe. Lớp vừa có tâm vừa có tầm, còn mình thì có bài là có mặt! 😆',
+	},
 ];
 
 // Câu hỏi thường gặp — chỉ ghi những thông tin ZikZak đã công bố.

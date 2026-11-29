@@ -28,7 +28,7 @@ function Voice({ item, color, phase }) {
 				<blockquote>{nb(item.quote)}</blockquote>
 				<figcaption>
 					<strong>{item.name}</strong>
-					<span>Đỗ {item.school}</span>
+					<span>{item.school}</span>
 				</figcaption>
 			</figure>
 		</div>
