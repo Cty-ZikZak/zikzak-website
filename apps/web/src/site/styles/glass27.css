@@ -2247,9 +2247,9 @@ a.zz-tile:hover {
 	}
 
 	.zz-band--dark .zz-band__decor .zz-orb:nth-child(2) {
-		--size: 140px !important;
-		right: -70px !important;
-		top: 430px !important;
+		--size: 150px !important;
+		right: -64px !important;
+		top: -86px !important;
 		opacity: 1;
 	}
 
@@ -2258,6 +2258,18 @@ a.zz-tile:hover {
 		right: -90px !important;
 		bottom: -96px !important;
 		opacity: 1;
+	}
+
+	/* hình tròn thứ tư (xanh chanh) phủ răng cưa phía dưới bên trái */
+	.zz-band--dark .zz-band__decor::before {
+		content: "";
+		position: absolute;
+		left: -70px;
+		bottom: -84px;
+		width: 170px;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(circle at 30% 26%, rgb(255 255 255 / 70%) 0%, rgb(255 255 255 / 0%) 28%), var(--zz-lime);
 	}
 }
 
