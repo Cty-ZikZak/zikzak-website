@@ -1,10 +1,11 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import SiteLayout from '../components/SiteLayout.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import LeadForm from '../components/LeadForm.jsx';
 import Orb from '../components/Orb.jsx';
+import Reveal from '../components/Reveal.jsx';
 import { ZaloIcon } from '../components/icons.jsx';
 import { contact, interestOptions } from '../data/site.js';
 
@@ -38,15 +39,29 @@ export function ContactBlock({ defaultInterest = '' }) {
 				</div>
 			</div>
 			<LeadForm defaultInterest={defaultInterest} />
-			<div className="zz-map">
-				<iframe
-					title={`Bản đồ ${contact.address}`}
-					src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&hl=vi&z=16&output=embed`}
-					loading="lazy"
-					referrerPolicy="no-referrer-when-downgrade"
-					allowFullScreen
-				/>
-			</div>
+			<Reveal className="zz-map">
+				<span className="zz-map__orb zz-map__orb--a" aria-hidden="true" />
+				<span className="zz-map__orb zz-map__orb--b" aria-hidden="true" />
+				<span className="zz-map__orb zz-map__orb--c" aria-hidden="true" />
+				<div className="zz-map__frame">
+					<iframe
+						title={`Bản đồ ${contact.address}`}
+						src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&hl=vi&z=16&output=embed`}
+						loading="lazy"
+						referrerPolicy="no-referrer-when-downgrade"
+						allowFullScreen
+					/>
+					<span className="zz-map__ripple" aria-hidden="true"><i /><i /><i /></span>
+					<div className="zz-map__card zz-lg">
+						<Orb color="var(--zz-yellow)"><MapPin /></Orb>
+						<span>
+							<small>ZikZak Art</small>
+							<strong>{contact.address}</strong>
+						</span>
+						<a className="zz-btn zz-btn--primary zz-btn--small" href={contact.mapUrl} target="_blank" rel="noreferrer">Chỉ đường <ArrowRight /></a>
+					</div>
+				</div>
+			</Reveal>
 		</div>
 	);
 }
