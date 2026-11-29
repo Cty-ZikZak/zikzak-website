@@ -11,7 +11,7 @@ const dwell = (item) => Math.max(5000, 2000 + item.quote.length * 25);
 
 function Voice({ item, color, phase }) {
 	return (
-		<div className={`zz-voice zz-voice--${phase}`} style={{ '--vc': color }} aria-hidden={phase === 'leave' ? 'true' : undefined}>
+		<div className={`zz-voice zz-voice--${phase}`} style={{ '--vc': color }} aria-hidden={phase === 'leave' || phase === 'off' ? 'true' : undefined}>
 			<div className="zz-voice__photo">
 				<span className="zz-voice__disc" aria-hidden="true" />
 				{['1', '2'].map((k) => (
@@ -20,7 +20,7 @@ function Voice({ item, color, phase }) {
 					</span>
 				))}
 				<span className="zz-voice__person">
-					<img src={item.photo} alt={phase === 'leave' ? '' : item.name} width="800" height="900" />
+					<img src={item.photo} alt={phase === 'leave' || phase === 'off' ? '' : item.name} width="800" height="900" />
 				</span>
 			</div>
 			<figure className="zz-voice__text">
@@ -89,9 +89,13 @@ export default function Testimonials() {
 			ref={rootRef}
 			className="zz-voices"
 		>
+			{/* Mỗi bạn là một phần tử cố định (không gắn/gỡ lại khi đổi) nên chuyển động của người, ô tròn và vệ tinh không bị khởi động lại → không nháy */}
 			<div className="zz-voices__stage" aria-live="polite">
-				{prev !== null ? <Voice key={`leave-${prev}-${index}`} item={testimonials[prev]} color={colorOf(prev)} phase="leave" /> : null}
-				<Voice key={`enter-${index}`} item={active} color={colorOf(index)} phase={prev !== null ? 'enter' : 'rest'} />
+				{testimonials.map((item, i) => {
+					const phase = i === index ? (prev !== null ? 'enter' : 'rest') : i === prev ? 'leave' : 'off';
+
+					return <Voice key={item.name} item={item} color={colorOf(i)} phase={phase} />;
+				})}
 			</div>
 
 			<div className="zz-voices__pick" role="tablist" aria-label="Chọn học viên">

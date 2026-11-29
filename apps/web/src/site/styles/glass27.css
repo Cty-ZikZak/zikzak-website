@@ -1877,6 +1877,10 @@ a.zz-tile:hover {
 
 /* Chuyển bạn kế tiếp (tuần tự, KHÔNG bao giờ chồng nhau: bạn cũ đi hẳn rồi bạn mới mới vào): cả cụm (ô tròn + người + vệ tinh) trượt sang trái RỜI ĐI có đà, bạn mới trượt từ phải vào,
    hơi vọt quá rồi đằm lại (lò xo). Chữ đi sau cụm ảnh một nhịp (quán tính), không biến mất đột ngột. */
+.zz-voice--off {
+	display: none;
+}
+
 .zz-voice--leave {
 	pointer-events: none;
 	z-index: 0;
@@ -1991,12 +1995,14 @@ a.zz-tile:hover {
 
 /* chuyển động độc lập: người lắc nhẹ, ô tròn thở */
 .zz-voice--rest .zz-voice__person img,
-.zz-voice--enter .zz-voice__person img {
+.zz-voice--enter .zz-voice__person img,
+.zz-voice--leave .zz-voice__person img {
 	animation: zz-person-sway 4.6s ease-in-out infinite;
 }
 
 .zz-voice--rest .zz-voice__disc,
-.zz-voice--enter .zz-voice__disc {
+.zz-voice--enter .zz-voice__disc,
+.zz-voice--leave .zz-voice__disc {
 	animation: zz-disc-breathe 5.4s ease-in-out infinite;
 }
 
