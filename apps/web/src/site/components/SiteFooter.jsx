@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Orb from './Orb.jsx';
 import { FacebookIcon, TikTokIcon, ZaloIcon } from './icons.jsx';
+import AnimatedLogo from './AnimatedLogo.jsx';
 import { contact, programs } from '../data/site.js';
 
 export default function SiteFooter() {
@@ -10,11 +11,9 @@ export default function SiteFooter() {
 			<div className="zz-container">
 				<div className="zz-footer__panel zz-glass">
 					<div className="zz-footer__brand">
-						<img src={contact.logo} alt="ZikZak" width="100" height="64" loading="lazy" />
-						<p>
-							Nơi ươm mầm và phát triển khả năng mỹ thuật cho học viên ở mọi lứa tuổi — nơi sự sáng tạo
-							luôn được tôn vinh.
-						</p>
+						<div className="zz-footer__logo-anim">
+							<AnimatedLogo />
+						</div>
 						<div className="zz-socials">
 							<Orb as="a" href={contact.facebook} target="_blank" rel="noreferrer" color="var(--zz-blue)" aria-label="Facebook ZikZak">
 								<FacebookIcon />
@@ -49,10 +48,8 @@ export default function SiteFooter() {
 					</div>
 				</div>
 
-				<img className="zz-footer__logo" src={contact.logoArt} alt="ZikZak Art" width="560" height="317" loading="lazy" />
-
 				<div className="zz-footer__bottom">
-					<span>© {new Date().getFullYear()} {contact.company}</span>
+					<span>© {contact.company}</span>
 					<span>Shine your way · Slay your mind</span>
 				</div>
 			</div>

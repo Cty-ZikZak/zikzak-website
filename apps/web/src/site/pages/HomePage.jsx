@@ -14,7 +14,6 @@ import WhyZikZak from '../components/WhyZikZak.jsx';
 import SchoolPartners from '../components/SchoolPartners.jsx';
 import AgePicker from '../components/AgePicker.jsx';
 import Testimonials from '../components/Testimonials.jsx';
-import ThemeSong from '../components/ThemeSong.jsx';
 import Faq from '../components/Faq.jsx';
 import { ContactBlock } from './RegisterPage.jsx';
 import { nb } from '../lib/text.js';
@@ -105,34 +104,6 @@ export default function HomePage() {
 						lead="Những học viên của ZikZak đã đỗ vào các trường đại học danh tiếng."
 					/>
 					<Testimonials />
-				</div>
-			</Band>
-
-			<section className="zz-section">
-				<div className="zz-container">
-					<SectionHead eyebrow="Thành tích" title="Học viên nhí ZikZak toả sáng" />
-					<div className="zz-news">
-						{achievements.map((item, i) => (
-							<Reveal key={item.title} className="zz-news__item zz-glass" delay={i * 80}>
-								<img src={item.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.removeAttribute('src'); }} />
-								<p>{item.title}</p>
-							</Reveal>
-						))}
-					</div>
-				</div>
-			</section>
-
-			<Band color="var(--zz-green)">
-				<div className="zz-container zz-song">
-					<SectionHead
-						align="left"
-						eyebrow="Ca khúc chủ đề"
-						title={<>Shine your way <span className="zz-scribble">Slay your mind</span></>}
-						lead="Ca khúc của ZikZak với giai điệu hiện đại, trẻ trung và thông điệp “Toả sáng bản lĩnh – Làm chủ tư duy”: lời cam kết đồng hành trên con đường chinh phục đam mê, khám phá thế giới đầy màu sắc cùng các bạn học viên."
-					/>
-					<Reveal>
-						<ThemeSong videoId={contact.themeSongYoutubeId} />
-					</Reveal>
 				</div>
 			</Band>
 
