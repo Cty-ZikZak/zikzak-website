@@ -2190,6 +2190,8 @@ a.zz-tile:hover {
 
 /* Dải nền xanh đậm có hình tròn trang trí: hình tròn đè lên cả hai mép gấp khúc, không bị cắt ngang theo mép dải */
 .zz-band--dark {
+	/* cả dải (nội dung + hình tròn tràn ra ngoài) nằm TRÊN các phần liền kề, nên mép răng cưa và hình tròn không bị phần bên cạnh phủ lên */
+	z-index: 3;
 	isolation: isolate;
 	overflow-x: clip; /* chỉ cắt hai bên trái/phải trang, không cắt theo chiều dọc */
 }
@@ -2218,9 +2220,9 @@ a.zz-tile:hover {
 	height: 0.22em;
 }
 
-/* "Đại Học" màu xanh lơ (cả nét gạch); gạch dưới ZikZak vẫn vàng */
+/* "Đại Học" chữ trắng, nét gạch xanh lơ; gạch dưới ZikZak vẫn vàng */
 .zz-title .zz-scribble--cyan {
-	color: var(--zz-cyan);
+	color: #fff;
 	--sc: var(--zz-cyan);
 }
 
@@ -2257,4 +2259,9 @@ a.zz-tile:hover {
 		bottom: -96px !important;
 		opacity: 1;
 	}
+}
+
+/* hình tròn trang trí đặc hoàn toàn: không để lộ họa tiết răng cưa phía sau xuyên qua */
+.zz-band--dark .zz-band__decor .zz-orb {
+	opacity: 1;
 }
