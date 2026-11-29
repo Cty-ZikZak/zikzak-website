@@ -79,7 +79,7 @@ export default function Testimonials() {
 	useEffect(() => {
 		if (prev === null) return undefined;
 
-		const t = setTimeout(() => setPrev(null), 1300);
+		const t = setTimeout(() => setPrev(null), 1900);
 
 		return () => clearTimeout(t);
 	}, [prev, index]);

@@ -97,7 +97,7 @@ export default function HomePage() {
 				</div>
 			</section>
 
-			<Band dark decor>
+			<Band dark>
 				<div className="zz-container">
 					<SectionHead
 						eyebrow="Học viên nói gì"

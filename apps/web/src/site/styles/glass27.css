@@ -1875,23 +1875,47 @@ a.zz-tile:hover {
 	max-width: 1060px;
 }
 
-/* trượt sang trái: bản cũ đi ra bên trái, bản mới từ bên phải vào */
-/* bản mới vào sau khi bản cũ đã đi gần hết, để hai lời cảm nghĩ không chồng lên nhau */
-.zz-voice--enter {
-	animation: zz-voice-in 0.8s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
+/* Chuyển bạn kế tiếp: cả cụm (ô tròn + người + vệ tinh) trượt sang trái RỜI ĐI có đà, bạn mới trượt từ phải vào,
+   hơi vọt quá rồi đằm lại (lò xo). Chữ đi sau cụm ảnh một nhịp (quán tính), không biến mất đột ngột. */
 .zz-voice--leave {
 	pointer-events: none;
-	animation: zz-voice-out 0.5s cubic-bezier(0.55, 0, 0.8, 0.4) both;
+	z-index: 0;
 }
 
-@keyframes zz-voice-in {
-	from { opacity: 0; translate: 90px 0; }
+.zz-voice--enter .zz-voice__photo {
+	animation: zz-photo-in 1.15s cubic-bezier(0.2, 1.25, 0.35, 1) 0.3s both;
 }
 
-@keyframes zz-voice-out {
-	to { opacity: 0; translate: -90px 0; }
+.zz-voice--enter .zz-voice__text {
+	animation: zz-text-in 1.0s cubic-bezier(0.2, 1.15, 0.35, 1) 0.46s both;
+}
+
+.zz-voice--leave .zz-voice__photo {
+	animation: zz-photo-out 0.95s cubic-bezier(0.55, -0.35, 0.8, 0.5) 0.1s both;
+}
+
+.zz-voice--leave .zz-voice__text {
+	animation: zz-text-out 0.75s cubic-bezier(0.5, -0.2, 0.8, 0.5) both;
+}
+
+@keyframes zz-photo-in {
+	from { translate: 70vw 0; rotate: 10deg; opacity: 0; }
+	30% { opacity: 1; }
+}
+
+@keyframes zz-text-in {
+	from { translate: 60vw 0; opacity: 0; }
+	25% { opacity: 1; }
+}
+
+@keyframes zz-photo-out {
+	35% { opacity: 1; }
+	to { translate: -75vw 0; rotate: -12deg; opacity: 0; }
+}
+
+@keyframes zz-text-out {
+	40% { opacity: 1; }
+	to { translate: -65vw 0; opacity: 0; }
 }
 
 /* ảnh bồng bềnh nhẹ + mảng màu xoay chậm */
