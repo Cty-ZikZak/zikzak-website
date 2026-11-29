@@ -1932,10 +1932,8 @@ a.zz-tile:hover {
 	width: 90%;
 	aspect-ratio: 1;
 	border-radius: 50%;
-	background:
-		radial-gradient(circle at 30% 24%, rgb(255 255 255 / 65%) 0%, rgb(255 255 255 / 0%) 34%),
-		var(--vc);
-	box-shadow: inset 0 0 0 3px rgb(255 255 255 / 55%), 0 30px 50px -22px rgb(0 0 40 / 65%);
+	/* mảng màu trơn, phẳng: không bóng, không viền, không điểm sáng */
+	background: var(--vc);
 	transform-origin: 50% 60%;
 }
 
@@ -2011,7 +2009,6 @@ a.zz-tile:hover {
 	aspect-ratio: 1;
 	border-radius: 50%;
 	background: var(--zz-yellow);
-	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 65%), 0 8px 12px -4px rgb(0 0 40 / 45%);
 	animation: zz-dot-hue var(--hu, 6s) linear var(--od, 0s) infinite;
 }
 
