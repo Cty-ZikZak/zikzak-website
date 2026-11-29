@@ -101,7 +101,7 @@ export default function HomePage() {
 				<div className="zz-container">
 					<SectionHead
 						eyebrow="Học viên nói gì"
-						title={<>Cùng <span className="zz-scribble">ZikZak</span> chinh phục giảng đường <span className="zz-scribble">Đại Học</span></>}
+						title={<>Cùng <span className="zz-scribble">ZikZak</span> chinh phục giảng đường <span className="zz-scribble zz-scribble--low">Đại Học</span></>}
 						lead="Những học viên của ZikZak đã đỗ vào các trường đại học danh tiếng."
 					/>
 					<Testimonials />

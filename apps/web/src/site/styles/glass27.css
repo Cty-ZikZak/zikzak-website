@@ -2202,3 +2202,13 @@ a.zz-tile:hover {
 .zz-band--dark .zz-band__inner {
 	z-index: 2;
 }
+
+/* Gạch zikzak dưới "Đại Học": hạ thấp xuống dưới hai dấu nặng (ạ, ọ) để không đè lên dấu */
+.zz-title .zz-scribble--low {
+	padding-bottom: 0.1em;
+}
+
+.zz-title .zz-scribble--low::after {
+	bottom: -0.16em;
+	height: 0.22em;
+}
