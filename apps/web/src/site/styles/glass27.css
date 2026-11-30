@@ -2624,46 +2624,35 @@ a.zz-tile:hover {
 	/* Menu gọn, nằm bên phải ngay dưới nút ba gạch (không còn tràn hết chiều ngang) */
 	.zz-mobile-nav.zz-lg {
 		display: block;
-		position: relative;
-		width: min(300px, 100%);
-		max-width: none;
-		margin: 10px 0 0 auto;
+		/* nằm đè lên trang, không chiếm chỗ trong bố cục (tránh khoảng trống lớn đầu trang khi menu đóng) */
+		position: absolute;
+		top: 100%;
+		right: max(var(--zz-gutter, 16px), calc((100% - var(--zz-max, 1200px)) / 2));
+		width: min(300px, calc(100% - 2 * var(--zz-gutter, 16px)));
+		margin: 10px 0 0;
 		padding: 10px;
 		max-height: calc(100dvh - 120px);
-		overflow: visible;
-		transform-origin: calc(100% - 30px) -34px; /* tâm nút ba gạch */
+		--lg-r: 22px;
 		visibility: hidden;
 		pointer-events: none;
-		opacity: 0;
-		transform: scale(0.08);
+		/* bắt đầu là một chấm tròn đúng tại tâm nút ba gạch */
+		clip-path: circle(0 at calc(100% - 32px) -42px);
 		transition:
-			transform 0.38s cubic-bezier(0.5, 0, 0.75, 0.4),
-			opacity 0.25s ease 0.1s,
+			clip-path 0.4s cubic-bezier(0.5, 0, 0.75, 0.4),
 			visibility 0s linear 0.42s;
 	}
 
-	/* mở: khối nước nảy ra từ nút như một bong bóng, vọt quá rồi đằm lại */
+	/* mở: hình tròn nảy rộng ra từ nút, vọt quá rồi đằm lại, lộ dần khối menu */
 	.zz-mobile-nav.zz-lg.is-open {
 		visibility: visible;
 		pointer-events: auto;
-		opacity: 1;
-		transform: none;
+		clip-path: circle(160% at calc(100% - 32px) -42px);
 		transition:
-			transform 0.85s cubic-bezier(0.2, 1.7, 0.35, 1),
-			opacity 0.15s ease,
+			clip-path 0.9s cubic-bezier(0.2, 1.25, 0.3, 1),
 			visibility 0s;
-		animation: zz-nav-blob 1s ease-out;
 		overflow-x: hidden;
 		overflow-y: auto;
 		overscroll-behavior: contain; /* cuộn trong menu không kéo trang theo */
-		will-change: transform; /* giữ menu ở lớp riêng, cuộn trang không phải vẽ lại */
-	}
-
-	@keyframes zz-nav-blob {
-		0% { border-radius: 60% 40% 56% 44% / 46% 58% 42% 54%; }
-		35% { border-radius: 38px 64px 34px 54px; }
-		65% { border-radius: 46px 30px 52px 36px; }
-		100% { border-radius: 28px; }
 	}
 
 	/* kính lỏng trong suốt: gần như không phủ trắng, chỉ làm mờ nhẹ + tăng sắc để cảnh phía sau vẫn thấy rõ */
