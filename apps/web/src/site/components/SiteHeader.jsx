@@ -6,7 +6,6 @@ import { nav } from '../data/site.js';
 
 export default function SiteHeader() {
 	const [isOpen, setIsOpen] = useState(false);
-	const [glass, setGlass] = useState(false);
 	const location = useLocation();
 	const navRef = useRef(null);
 
@@ -14,15 +13,10 @@ export default function SiteHeader() {
 		setIsOpen(false);
 	}, [location.pathname]);
 
-	// làm mờ nền chỉ bật khi menu đã mở xong (đang chuyển động thì tắt để không giật); chạm ra ngoài thì rút menu lại
+	// chạm ra ngoài menu thì rút menu lại
 	useEffect(() => {
-		if (!isOpen) {
-			setGlass(false);
+		if (!isOpen) return undefined;
 
-			return undefined;
-		}
-
-		const t = setTimeout(() => setGlass(true), 1000);
 		const onOutside = (e) => {
 			if (navRef.current?.contains(e.target) || e.target.closest?.('.zz-burger')) return;
 
@@ -32,7 +26,6 @@ export default function SiteHeader() {
 		document.addEventListener('pointerdown', onOutside);
 
 		return () => {
-			clearTimeout(t);
 			document.removeEventListener('pointerdown', onOutside);
 		};
 	}, [isOpen]);
@@ -97,7 +90,7 @@ export default function SiteHeader() {
 				</button>
 			</div>
 
-			<nav id="zz-mobile-nav" ref={navRef} className={`zz-mobile-nav zz-lg${isOpen ? ' is-open' : ''}${glass ? ' is-glass' : ''}`} aria-hidden={!isOpen} aria-label="Điều hướng">
+			<nav id="zz-mobile-nav" ref={navRef} className={`zz-mobile-nav zz-lg${isOpen ? ' is-open' : ''}`} aria-hidden={!isOpen} aria-label="Điều hướng">
 				{nav.map((item) => (item.children ? (
 					<React.Fragment key={item.label}>
 						<div className="zz-mobile-nav__group" style={{ '--i': k += 1 }}>{item.label}</div>
