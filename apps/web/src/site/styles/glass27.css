@@ -2807,37 +2807,38 @@ a.zz-tile:hover {
 	height: 38%;
 	border-radius: 50% 50% 60% 60% / 80% 80% 40% 40%;
 	background: linear-gradient(180deg, rgb(255 255 255 / 85%) 0%, rgb(255 255 255 / 10%) 100%);
-	opacity: 0.8;
+	opacity: 0.6;
 	pointer-events: none;
 }
 
-/* ba sọc màu bên trong */
+/* ba chấm màu bên trong (nằm trên lớp phản chiếu nên không bị mờ) */
 .zz-burger__bars {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
-	z-index: -1;
+	z-index: 1;
 }
 
 .zz-burger__bars i {
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 24px;
-	height: 5px;
-	margin: -2.5px 0 0 -12px;
-	border-radius: 5px;
-	box-shadow: 0 1px 2px rgb(26 0 200 / 25%), inset 0 1px 1px rgb(255 255 255 / 70%);
-	transition: transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.2s ease;
+	width: 10px;
+	height: 10px;
+	margin: -5px 0 0 -5px;
+	border-radius: 10px;
+	box-shadow: 0 0 0 1.5px rgb(255 255 255 / 90%), 0 2px 5px rgb(26 0 200 / 40%);
+	transition: transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1), width 0.4s cubic-bezier(0.2, 1.6, 0.4, 1), height 0.4s ease, margin 0.4s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.2s ease;
 }
 
-.zz-burger__bars i:nth-child(1) { background: #ffe600; transform: translateY(-8px); }
-.zz-burger__bars i:nth-child(2) { background: #00e1ff; transform: translateY(0); }
-.zz-burger__bars i:nth-child(3) { background: #7fb2ff; transform: translateY(8px); }
+.zz-burger__bars i:nth-child(1) { background: #ffdd00; transform: translateX(-13px); }
+.zz-burger__bars i:nth-child(2) { background: #00cfff; transform: translateX(0); }
+.zz-burger__bars i:nth-child(3) { background: #2f7bff; transform: translateX(13px); }
 
-.zz-burger[aria-expanded="true"] .zz-burger__bars i:nth-child(1) { transform: translateY(0) rotate(45deg); }
-.zz-burger[aria-expanded="true"] .zz-burger__bars i:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.zz-burger[aria-expanded="true"] .zz-burger__bars i:nth-child(3) { transform: translateY(0) rotate(-45deg); }
+/* mở: hai chấm ngoài kéo dài thành dấu X, chấm giữa thu lại */
+.zz-burger[aria-expanded="true"] .zz-burger__bars i:nth-child(1) { width: 24px; height: 6px; margin: -3px 0 0 -12px; transform: rotate(45deg); box-shadow: 0 1px 3px rgb(26 0 200 / 35%); }
+.zz-burger[aria-expanded="true"] .zz-burger__bars i:nth-child(2) { opacity: 0; transform: scale(0); }
+.zz-burger[aria-expanded="true"] .zz-burger__bars i:nth-child(3) { width: 24px; height: 6px; margin: -3px 0 0 -12px; transform: rotate(-45deg); box-shadow: 0 1px 3px rgb(26 0 200 / 35%); }
 
 .zz-header__bar .zz-burger:active {
 	transform: scale(0.88);
