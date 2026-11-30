@@ -2618,3 +2618,165 @@ a.zz-tile:hover {
 		min-width: 0;
 	}
 }
+
+/* ======================================================================
+   MENU ĐIỆN THOẠI "BONG BÓNG NƯỚC": mở ra từ nút ba gạch như một giọt nước phình to có độ nảy,
+   mép bo tròn gợn sóng, các mục nổi lên lần lượt như bong bóng, vài bong bóng nhỏ bay lên; đóng lại thì co về nút.
+   ====================================================================== */
+
+@media (max-width: 1240px) {
+	.zz-mobile-nav.zz-lg {
+		display: block;
+		position: relative;
+		transform-origin: calc(100% - 36px) -34px; /* tâm của nút ba gạch */
+		visibility: hidden;
+		pointer-events: none;
+		opacity: 0;
+		clip-path: circle(0 at calc(100% - 36px) -34px);
+		transform: scale(0.82);
+		transition:
+			clip-path 0.42s cubic-bezier(0.5, 0, 0.75, 0.4),
+			transform 0.42s cubic-bezier(0.5, 0, 0.75, 0.4),
+			opacity 0.3s ease 0.08s,
+			visibility 0s linear 0.45s;
+		overflow: hidden;
+	}
+
+	.zz-mobile-nav.zz-lg.is-open {
+		visibility: visible;
+		pointer-events: auto;
+		opacity: 1;
+		clip-path: circle(170% at calc(100% - 36px) -34px);
+		transform: scale(1);
+		transition:
+			clip-path 0.95s cubic-bezier(0.2, 1.15, 0.3, 1),
+			transform 0.9s cubic-bezier(0.2, 1.3, 0.3, 1),
+			opacity 0.2s ease,
+			visibility 0s;
+		animation: zz-nav-blob 1.15s ease-out both;
+		overflow-y: auto;
+	}
+
+	/* khối nước hơi méo rồi tròn lại */
+	@keyframes zz-nav-blob {
+		0% { border-radius: 60% 40% 56% 44% / 46% 58% 42% 54%; }
+		35% { border-radius: 38px 70px 34px 58px; }
+		65% { border-radius: 52px 30px 60px 36px; }
+		100% { border-radius: 30px; }
+	}
+
+	/* các mục: nảy lên như bong bóng, lần lượt */
+	.zz-mobile-nav > a,
+	.zz-mobile-nav > .zz-mobile-nav__group {
+		opacity: 0;
+		transform: translateY(22px) scale(0.6);
+		transform-origin: 20% 50%;
+		transition: opacity 0.2s ease, transform 0.2s ease;
+	}
+
+	.zz-mobile-nav.is-open > a,
+	.zz-mobile-nav.is-open > .zz-mobile-nav__group {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 0.35s ease calc(0.18s + var(--i, 0) * 0.045s),
+			transform 0.75s cubic-bezier(0.2, 1.5, 0.35, 1) calc(0.18s + var(--i, 0) * 0.045s);
+	}
+
+	/* viên bong bóng nhỏ trôi lên trong khối nước */
+	.zz-mobile-nav__bubble {
+		position: absolute;
+		z-index: 0;
+		bottom: -30px;
+		width: 22px;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		pointer-events: none;
+		background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 95%) 0%, rgb(255 255 255 / 0%) 34%), rgb(0 225 255 / 38%);
+		box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 80%);
+		opacity: 0;
+	}
+
+	.zz-mobile-nav__bubble:nth-of-type(1) { left: 12%; width: 18px; }
+	.zz-mobile-nav__bubble:nth-of-type(2) { left: 46%; width: 28px; }
+	.zz-mobile-nav__bubble:nth-of-type(3) { left: 80%; width: 14px; }
+
+	.zz-mobile-nav.is-open .zz-mobile-nav__bubble {
+		animation: zz-bubble-up 2.2s cubic-bezier(0.3, 0.6, 0.4, 1) 0.15s both;
+	}
+
+	.zz-mobile-nav.is-open .zz-mobile-nav__bubble:nth-of-type(2) { animation-duration: 2.8s; animation-delay: 0.3s; }
+	.zz-mobile-nav.is-open .zz-mobile-nav__bubble:nth-of-type(3) { animation-duration: 1.9s; animation-delay: 0.45s; }
+
+	@keyframes zz-bubble-up {
+		0% { translate: 0 0; scale: 0.4; opacity: 0; }
+		15% { opacity: 1; }
+		100% { translate: 12px -360px; scale: 1.15; opacity: 0; }
+	}
+
+	/* nút ba gạch: hai biểu tượng xoay đổi chỗ + vòng sóng lan ra như giọt nước chạm mặt nước */
+	.zz-burger {
+		position: relative;
+		overflow: visible;
+	}
+
+	.zz-burger svg {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		transition: transform 0.55s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.25s ease;
+	}
+
+	.zz-burger .zz-burger__x {
+		opacity: 0;
+		transform: rotate(-90deg) scale(0.3);
+	}
+
+	.zz-burger[aria-expanded="true"] .zz-burger__menu {
+		opacity: 0;
+		transform: rotate(90deg) scale(0.3);
+	}
+
+	.zz-burger[aria-expanded="true"] .zz-burger__x {
+		opacity: 1;
+		transform: none;
+	}
+
+	.zz-burger__ring {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		border: 2px solid rgb(255 255 255 / 90%);
+		pointer-events: none;
+		opacity: 0;
+	}
+
+	.zz-burger[aria-expanded="true"] .zz-burger__ring {
+		animation: zz-burger-ring 1s ease-out both;
+	}
+
+	@keyframes zz-burger-ring {
+		0% { scale: 1; opacity: 0.9; }
+		100% { scale: 2.1; opacity: 0; }
+	}
+
+	.zz-burger:active {
+		transform: scale(0.9);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-mobile-nav.zz-lg,
+	.zz-mobile-nav.zz-lg.is-open,
+	.zz-mobile-nav > a,
+	.zz-mobile-nav > .zz-mobile-nav__group {
+		transition-duration: 0.01s !important;
+		transition-delay: 0s !important;
+		animation: none !important;
+	}
+
+	.zz-mobile-nav__bubble,
+	.zz-burger__ring {
+		display: none;
+	}
+}

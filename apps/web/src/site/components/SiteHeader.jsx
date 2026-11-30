@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import Logo from './Logo.jsx';
@@ -7,10 +7,23 @@ import { nav } from '../data/site.js';
 export default function SiteHeader() {
 	const [isOpen, setIsOpen] = useState(false);
 	const location = useLocation();
+	const navRef = useRef(null);
 
 	useEffect(() => {
 		setIsOpen(false);
 	}, [location.pathname]);
+
+	// menu đóng: không cho focus/bấm vào các mục bên trong (thuộc tính inert)
+	useEffect(() => {
+		const el = navRef.current;
+
+		if (!el) return;
+
+		if (isOpen) el.removeAttribute('inert');
+		else el.setAttribute('inert', '');
+	}, [isOpen]);
+
+	let k = 0; // thứ tự để các mục nổi lên lần lượt
 
 	return (
 		<header className="zz-header">
@@ -54,26 +67,32 @@ export default function SiteHeader() {
 					aria-label={isOpen ? 'Đóng menu' : 'Mở menu'}
 					onClick={() => setIsOpen((value) => !value)}
 				>
-					{isOpen ? <X /> : <Menu />}
+					<Menu className="zz-burger__menu" />
+					<X className="zz-burger__x" />
+					<span className="zz-burger__ring" aria-hidden="true" />
 				</button>
 			</div>
 
-			<nav id="zz-mobile-nav" className="zz-mobile-nav zz-lg" hidden={!isOpen} aria-label="Điều hướng">
+			<nav id="zz-mobile-nav" ref={navRef} className={`zz-mobile-nav zz-lg${isOpen ? ' is-open' : ''}`} aria-hidden={!isOpen} aria-label="Điều hướng">
+				{/* bong bóng nổi lên trong khối nước khi menu mở */}
+				<i className="zz-mobile-nav__bubble" aria-hidden="true" />
+				<i className="zz-mobile-nav__bubble" aria-hidden="true" />
+				<i className="zz-mobile-nav__bubble" aria-hidden="true" />
 				{nav.map((item) => (item.children ? (
 					<React.Fragment key={item.label}>
-						<div className="zz-mobile-nav__group">{item.label}</div>
+						<div className="zz-mobile-nav__group" style={{ '--i': k += 1 }}>{item.label}</div>
 						{item.children.map((child) => (
-							<NavLink key={child.href} to={child.href} className="zz-mobile-nav__child">
+							<NavLink key={child.href} to={child.href} className="zz-mobile-nav__child" style={{ '--i': k += 1 }}>
 								{child.label}
 							</NavLink>
 						))}
 					</React.Fragment>
 				) : (
-					<NavLink key={item.href} to={item.href} end>
+					<NavLink key={item.href} to={item.href} end style={{ '--i': k += 1 }}>
 						{item.label}
 					</NavLink>
 				)))}
-				<Link to="/dang-ky" className="zz-btn zz-btn--primary">Học thử miễn phí 1 buổi</Link>
+				<Link to="/dang-ky" className="zz-btn zz-btn--primary" style={{ '--i': k += 1 }}>Học thử miễn phí 1 buổi</Link>
 			</nav>
 		</header>
 	);
