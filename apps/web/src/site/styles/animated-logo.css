@@ -1,0 +1,18 @@
+/* Logo ZikZak chuyển động (SVG vector) — đi kèm components/AnimatedLogo.jsx */
+
+.zzl {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible; /* hình tròn phóng to không bị cắt ở mép */
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation; /* chạm vào logo là tương tác, cuộn trang vẫn bình thường */
+	shape-rendering: geometricPrecision;
+}
+
+.zzl:focus {
+	outline: none;
+}
