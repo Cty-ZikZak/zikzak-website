@@ -162,18 +162,19 @@ export const schoolPillars = [
 
 // level: cấp học (hiện chữ nhỏ, xanh dương đậm); name: tên trường (hiện chữ lớn, đổi màu theo bảng màu thương hiệu)
 export const partnerSchools = [
-	{ level: 'Mầm non', name: 'Cô Giang' },
-	{ level: 'Mầm non', name: 'Nguyễn Thái Bình' },
-	{ level: 'Mầm non', name: '30/4' },
-	{ level: 'Mầm non', name: 'Tuổi Hoa' },
-	{ level: 'Mầm non', name: 'Hướng Dương' },
-	{ level: 'Mầm non', name: 'Rạng Đông 10' },
-	{ level: 'Mầm non', name: 'Rạng Đông 14' },
-	{ level: 'Mầm non', name: 'Mặt Trời Bé Con' },
-	{ level: 'Mầm non', name: 'Sao Mai' },
-	{ level: 'Mầm non', name: 'Anh Việt Mỹ' },
-	{ level: 'Mầm non', name: 'Maika' },
-	{ level: 'Tiểu học', name: 'Anh Việt Mỹ' },
+	{ level: 'Mầm non', name: 'Cô Giang', district: 'Quận 1' },
+	{ level: 'Mầm non', name: 'Nguyễn Thái Bình', district: 'Quận 1' },
+	{ level: 'Mầm non', name: '30/4', district: 'Quận 1' },
+	{ level: 'Mầm non', name: 'Tuổi Hoa', district: 'Nhà Bè' },
+	{ level: 'Mầm non', name: 'Hướng Dương', district: 'Nhà Bè' },
+	{ level: 'Mầm non', name: 'Rạng Đông 9', district: 'Quận 6' },
+	{ level: 'Mầm non', name: 'Rạng Đông 10', district: 'Quận 6' },
+	{ level: 'Mầm non', name: 'Rạng Đông 14', district: 'Quận 6' },
+	{ level: 'Mầm non', name: 'Mặt Trời Bé Con', district: 'Quận 7' },
+	{ level: 'Mầm non', name: 'Sao Mai', district: 'Quận 8' },
+	{ level: 'Mầm non', name: 'Anh Việt Mỹ', district: 'Quận 4' },
+	{ level: 'Mầm non', name: 'Maika', district: 'Quận 7' },
+	{ level: 'Tiểu học', name: 'Anh Việt Mỹ', district: 'Quận 4' },
 ];
 
 // Chương trình theo độ tuổi (phần "Chọn lớp theo độ tuổi" trên trang chủ): mỗi nhóm một ô kính màu.

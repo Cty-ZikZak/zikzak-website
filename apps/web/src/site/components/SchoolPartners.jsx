@@ -47,6 +47,7 @@ export default function SchoolPartners() {
 						<li key={`${school.level}-${school.name}`}>
 							<span className="zz-sch__level">{school.level}</span>
 							<strong className="zz-sch__name">{school.name}</strong>
+							<span className="zz-sch__district">{school.district}</span>
 						</li>
 					))}
 					<li className="is-more">và nhiều trường khác…</li>

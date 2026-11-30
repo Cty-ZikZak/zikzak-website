@@ -1381,6 +1381,16 @@ a.zz-tile:hover {
 	color: var(--zz-indigo);
 }
 
+.zz-sch__district {
+	margin-top: 3px;
+	font-family: var(--zz-display);
+	font-weight: 700;
+	font-size: 14px;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	color: var(--zz-indigo);
+}
+
 .zz-school__partners li.is-more {
 	align-self: flex-end;
 	font-family: var(--zz-display);
