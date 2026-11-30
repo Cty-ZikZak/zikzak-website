@@ -2621,53 +2621,79 @@ a.zz-tile:hover {
    ====================================================================== */
 
 @media (max-width: 1240px) {
+	/* Menu gọn, nằm bên phải ngay dưới nút ba gạch (không còn tràn hết chiều ngang) */
 	.zz-mobile-nav.zz-lg {
 		display: block;
 		position: relative;
-		transform-origin: calc(100% - 36px) -34px; /* tâm của nút ba gạch */
+		width: min(300px, 100%);
+		max-width: none;
+		margin: 10px 0 0 auto;
+		padding: 10px;
+		max-height: calc(100dvh - 120px);
+		overflow: visible;
+		transform-origin: calc(100% - 30px) -34px; /* tâm nút ba gạch */
 		visibility: hidden;
 		pointer-events: none;
 		opacity: 0;
-		clip-path: circle(0 at calc(100% - 36px) -34px);
-		transform: scale(0.82);
+		transform: scale(0.08);
 		transition:
-			clip-path 0.42s cubic-bezier(0.5, 0, 0.75, 0.4),
-			transform 0.42s cubic-bezier(0.5, 0, 0.75, 0.4),
-			opacity 0.3s ease 0.08s,
-			visibility 0s linear 0.45s;
-		overflow: hidden;
+			transform 0.38s cubic-bezier(0.5, 0, 0.75, 0.4),
+			opacity 0.25s ease 0.1s,
+			visibility 0s linear 0.42s;
 	}
 
+	/* mở: khối nước nảy ra từ nút như một bong bóng, vọt quá rồi đằm lại */
 	.zz-mobile-nav.zz-lg.is-open {
 		visibility: visible;
 		pointer-events: auto;
 		opacity: 1;
-		clip-path: circle(170% at calc(100% - 36px) -34px);
 		transform: scale(1);
 		transition:
-			clip-path 0.95s cubic-bezier(0.2, 1.15, 0.3, 1),
-			transform 0.9s cubic-bezier(0.2, 1.3, 0.3, 1),
-			opacity 0.2s ease,
+			transform 0.85s cubic-bezier(0.2, 1.7, 0.35, 1),
+			opacity 0.15s ease,
 			visibility 0s;
-		animation: zz-nav-blob 1.15s ease-out both;
+		animation: zz-nav-blob 1s ease-out both;
 		overflow-y: auto;
 	}
 
-	/* khối nước hơi méo rồi tròn lại */
 	@keyframes zz-nav-blob {
 		0% { border-radius: 60% 40% 56% 44% / 46% 58% 42% 54%; }
-		35% { border-radius: 38px 70px 34px 58px; }
-		65% { border-radius: 52px 30px 60px 36px; }
-		100% { border-radius: 30px; }
+		35% { border-radius: 38px 64px 34px 54px; }
+		65% { border-radius: 46px 30px 52px 36px; }
+		100% { border-radius: 28px; }
 	}
 
-	/* các mục: nảy lên như bong bóng, lần lượt */
+	/* gọn lại các mục cho vừa khối nhỏ */
+	.zz-mobile-nav a {
+		padding: 9px 12px;
+		font-size: 15px;
+		border-radius: 999px;
+	}
+
+	.zz-mobile-nav__group {
+		padding: 8px 12px 2px;
+		font-size: 11px;
+	}
+
+	.zz-mobile-nav__group + a,
+	.zz-mobile-nav__group ~ .zz-mobile-nav__child {
+		padding-left: 18px;
+	}
+
+	.zz-mobile-nav .zz-btn {
+		margin-top: 6px;
+		min-height: 44px;
+		padding: 10px 16px;
+		font-size: 15px;
+	}
+
+	/* mỗi mục là một bong bóng nảy ra từ phía nút ba gạch (góc phải trên), lần lượt */
 	.zz-mobile-nav > a,
 	.zz-mobile-nav > .zz-mobile-nav__group {
 		opacity: 0;
-		transform: translateY(22px) scale(0.6);
-		transform-origin: 20% 50%;
-		transition: opacity 0.2s ease, transform 0.2s ease;
+		transform: translate(40px, -46px) scale(0.2);
+		transform-origin: 100% 0;
+		transition: opacity 0.15s ease, transform 0.15s ease;
 	}
 
 	.zz-mobile-nav.is-open > a,
@@ -2675,8 +2701,8 @@ a.zz-tile:hover {
 		opacity: 1;
 		transform: none;
 		transition:
-			opacity 0.35s ease calc(0.18s + var(--i, 0) * 0.045s),
-			transform 0.75s cubic-bezier(0.2, 1.5, 0.35, 1) calc(0.18s + var(--i, 0) * 0.045s);
+			opacity 0.25s ease calc(0.14s + var(--i, 0) * 0.05s),
+			transform 0.8s cubic-bezier(0.2, 1.8, 0.35, 1) calc(0.14s + var(--i, 0) * 0.05s);
 	}
 
 	/* viên bong bóng nhỏ trôi lên trong khối nước */
@@ -2707,7 +2733,7 @@ a.zz-tile:hover {
 	@keyframes zz-bubble-up {
 		0% { translate: 0 0; scale: 0.4; opacity: 0; }
 		15% { opacity: 1; }
-		100% { translate: 12px -360px; scale: 1.15; opacity: 0; }
+		100% { translate: 8px -300px; scale: 1.15; opacity: 0; }
 	}
 
 	/* nút ba gạch: hai biểu tượng xoay đổi chỗ + vòng sóng lan ra như giọt nước chạm mặt nước */
