@@ -1379,7 +1379,7 @@ a.zz-tile:hover {
 	letter-spacing: -0.04em;
 	color: var(--nc);
 	/* viền sáng mảnh phía dưới để chữ nổi nhẹ khỏi nền, không dùng bóng xanh đậm */
-	text-shadow: 0 0.04em 0 rgb(255 255 255 / 75%);
+	text-shadow: 0 0.04em 0 var(--ns, rgb(255 255 255 / 75%)), 0 0.08em 0 var(--ns, transparent);
 }
 
 .zz-school__partners li.is-more {

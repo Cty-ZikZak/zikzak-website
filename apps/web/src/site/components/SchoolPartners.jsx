@@ -7,7 +7,12 @@ import { nb } from '../lib/text.js';
 import { partnerSchools, schoolLevels, schoolPillars } from '../data/site.js';
 
 // Màu tên trường: các sắc thương hiệu đã làm đậm vừa đủ để đọc rõ trên nền xanh ngọc nhạt (xanh dương sáng, xanh lá, xanh ngọc đậm), không dùng xanh tím đậm của chữ cấp học
-const NAME_COLORS = ['#E0301E', '#B5179E', '#E8590C', '#6D28D9'];
+// Màu thương hiệu: chàm, xanh dương, vàng (vàng có viền chàm để đọc rõ trên nền xanh lơ)
+const NAME_COLORS = [
+	{ c: '#1A00C8', s: 'rgb(255 255 255 / 70%)' },
+	{ c: '#0A5CF5', s: 'rgb(255 255 255 / 70%)' },
+	{ c: '#FFE600', s: '#1A00C8' },
+];
 const PILLAR_ICONS = [BookOpen, Smile, Trophy, Palette];
 
 // Hợp đồng ngoại khoá với nhà trường: 4 cấp học → 4 điểm mạnh → các trường đang hợp tác → nút liên hệ.
@@ -45,7 +50,7 @@ export default function SchoolPartners() {
 				<span className="zz-school__cap">Quý trường hợp tác cùng ZikZak</span>
 				<ul>
 					{partnerSchools.map((school, i) => (
-						<li key={`${school.level}-${school.name}`} style={{ '--nc': NAME_COLORS[i % NAME_COLORS.length] }}>
+						<li key={`${school.level}-${school.name}`} style={{ '--nc': NAME_COLORS[i % NAME_COLORS.length].c, '--ns': NAME_COLORS[i % NAME_COLORS.length].s }}>
 							<span className="zz-sch__level">{school.level}</span>
 							<strong className="zz-sch__name">{school.name}</strong>
 						</li>
