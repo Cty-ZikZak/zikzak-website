@@ -14,10 +14,10 @@ const BLOBS = [
 	{ c: '#00E070', s: '28vmax', top: '30%', left: '38%', d: '40s', x: '4vmax', y: '5vmax' },
 ];
 
-const SITE_NAME = 'ZikZak — Mỹ thuật các lứa tuổi';
+const SITE_NAME = 'ZikZak Art';
 
 export default function SiteLayout({ title, description, children }) {
-	const fullTitle = title ? `${title} | ZikZak` : SITE_NAME;
+	const fullTitle = title ? `${title} | ZikZak Art` : SITE_NAME;
 
 	return (
 		<div className="zz">
@@ -28,6 +28,9 @@ export default function SiteLayout({ title, description, children }) {
 				<meta property="og:title" content={fullTitle} />
 				{description ? <meta property="og:description" content={description} /> : null}
 				<meta name="theme-color" content="#1A00C8" />
+				<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+				<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 			</Helmet>
 
 			<div className="zz-backdrop" aria-hidden="true">
