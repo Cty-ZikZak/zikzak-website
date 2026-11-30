@@ -1377,13 +1377,9 @@ a.zz-tile:hover {
 	font-size: clamp(24px, 2.6vw, 34px);
 	line-height: 1.05;
 	letter-spacing: -0.04em;
-	color: #fff;
-	/* chữ trắng, bóng đổ khối đặc màu xanh dương đậm (không viền) để đọc rõ trên nền sáng */
-	text-shadow:
-		0.010em 0.012em 0 var(--zz-indigo),
-		0.020em 0.024em 0 var(--zz-indigo),
-		0.030em 0.036em 0 var(--zz-indigo),
-		0.040em 0.048em 0 var(--zz-indigo);
+	color: var(--nc);
+	/* viền sáng mảnh phía dưới để chữ nổi nhẹ khỏi nền, không dùng bóng xanh đậm */
+	text-shadow: 0 0.04em 0 rgb(255 255 255 / 75%);
 }
 
 .zz-school__partners li.is-more {
@@ -2779,4 +2775,18 @@ a.zz-tile:hover {
 	.zz-burger__ring {
 		display: none;
 	}
+}
+
+/* Chữ "thực chất" trong tiêu đề "Vì sao chọn ZikZak": to hơn, gạch zikzak xa chữ hơn */
+.zz-title .zz-scribble--big {
+	display: inline-block;
+	padding-bottom: 0.14em;
+	font-size: 1.34em;
+	line-height: 1;
+	letter-spacing: -0.04em;
+}
+
+.zz-title .zz-scribble--big::after {
+	bottom: -0.2em;
+	height: 0.26em;
 }
