@@ -6,7 +6,8 @@ import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
 import { partnerSchools, schoolLevels, schoolPillars } from '../data/site.js';
 
-const NAME_COLORS = ['var(--zz-blue)', 'var(--zz-green)', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-lime)'];
+// Màu tên trường: các sắc thương hiệu đã làm đậm vừa đủ để đọc rõ trên nền xanh ngọc nhạt (xanh dương sáng, xanh lá, xanh ngọc đậm), không dùng xanh tím đậm của chữ cấp học
+const NAME_COLORS = ['#0A5CF5', '#00A859', '#0090B8'];
 const PILLAR_ICONS = [BookOpen, Smile, Trophy, Palette];
 
 // Hợp đồng ngoại khoá với nhà trường: 4 cấp học → 4 điểm mạnh → các trường đang hợp tác → nút liên hệ.

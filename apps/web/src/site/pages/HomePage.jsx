@@ -91,7 +91,7 @@ export default function HomePage() {
 
 			<section className="zz-section">
 				<div className="zz-container">
-					<SectionHead eyebrow="Vì sao chọn ZikZak" title={<>Giáo dục sáng tạo, kiến thức <span className="zz-scribble" style={{ '--sc': 'var(--zz-green)' }}>thực chất</span></>} />
+					<SectionHead eyebrow="Vì sao chọn ZikZak" title={<>Giáo dục sáng tạo, kiến thức <span className="zz-scribble zz-scribble--big" style={{ '--sc': 'var(--zz-green)' }}>thực chất</span></>} />
 					<WhyZikZak />
 				</div>
 			</section>
