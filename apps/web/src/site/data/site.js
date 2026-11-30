@@ -26,7 +26,8 @@ export const contact = {
 	zalo: 'https://zalo.me/0522552289',
 	email: 'cskh@zikzakart.com',
 	address: '174 Tân Mỹ, Tân Thuận Tây, Quận 7, TP.HCM',
-	mapUrl: 'https://www.google.com/maps/search/?api=1&query=174+T%C3%A2n+M%E1%BB%B9%2C+T%C3%A2n+Thu%E1%BA%ADn+T%C3%A2y%2C+Qu%E1%BA%ADn+7%2C+TP.HCM',
+	mapUrl: 'https://www.google.com/maps/place/ZikZak+Art+%7C+L%E1%BB%9Bp+V%E1%BA%BD+%7C+Ti%E1%BA%BFng+Anh+%7C+To%C3%A1n/@10.747782,106.7188714,19z/data=!3m1!4b1!4m6!3m5!1s0x317525102709b863:0x45591388ad90850e!8m2!3d10.7477807!4d106.7195151!16s%2Fg%2F11lmjfrqqh',
+	mapEmbed: 'https://www.google.com/maps?q=10.7477807,106.7195151&z=18&hl=vi&output=embed', // ghim đúng toạ độ ZikZak Art (ổn định hơn tìm theo tên)
 	facebook: 'https://www.facebook.com/ZikZakArt',
 	tiktok: 'https://tiktok.com/',
 	logo: asset('logo.webp'),

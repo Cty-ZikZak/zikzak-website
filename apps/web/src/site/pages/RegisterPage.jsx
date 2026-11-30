@@ -46,7 +46,7 @@ export function ContactBlock({ defaultInterest = '' }) {
 				<div className="zz-map__frame">
 					<iframe
 						title={`Bản đồ ${contact.address}`}
-						src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&hl=vi&z=16&output=embed`}
+						src={contact.mapEmbed}
 						loading="lazy"
 						referrerPolicy="no-referrer-when-downgrade"
 						allowFullScreen
