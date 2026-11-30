@@ -322,6 +322,8 @@ export default function InfoTicker({ items = announcements }) {
 		/* Cuộn ngang: Magic Mouse / bàn di chuột (nhiều sự kiện nhỏ liên tục + quán tính) VÀ chuột có bánh xe nghiêng /
 		   nút cuộn ngang (mỗi nấc một sự kiện lớn, có thể tính theo "dòng" như Firefox). Mỗi cú vuốt = đúng MỘT bước. */
 		let wLast = 0;
+		let wAmp = 0;
+		let wTrough = Infinity;
 		let wAcc = 0;
 		let wDir = 0;
 		let wUsed = false;
@@ -349,9 +351,20 @@ export default function InfoTicker({ items = announcements }) {
 			const gap = now - wLast;
 			const notch = Math.abs(dx) >= 80 && gap >= 45; // một nấc rời rạc (chuột bánh xe nghiêng), không phải dòng sự kiện liên tục của bàn di chuột
 
-			if (gap > 140 || dir !== wDir || notch) { // cú vuốt / nấc mới
+			// làm mượt lực vuốt; sau khi đã tính một bước, theo dõi "đáy" của quán tính — lực tăng trở lại từ đáy = cú vuốt MỚI nối ngay đuôi cú trước
+			wAmp = wAmp * 0.55 + Math.abs(dx) * 0.45;
+
+			if (wUsed) {
+				wTrough = Math.min(wTrough, wAmp);
+			}
+
+			const rebound = wUsed && now - wStepAt > 250 && wAmp >= 14 && wAmp > wTrough * 1.7 + 8;
+
+			if (gap > 140 || dir !== wDir || notch || rebound) { // cú vuốt / nấc mới
 				wAcc = 0;
 				wUsed = false;
+				wTrough = Infinity;
+				if (gap > 140 || notch) wAmp = Math.abs(dx);
 			}
 
 			wLast = now;
