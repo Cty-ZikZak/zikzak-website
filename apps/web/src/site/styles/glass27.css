@@ -1368,7 +1368,8 @@ a.zz-tile:hover {
 	font-size: 15px;
 	line-height: 1;
 	letter-spacing: -0.01em;
-	color: var(--zz-indigo);
+	color: #fff;
+	text-shadow: 0 1px 1px rgb(10 70 200 / 70%), 0 2px 5px rgb(26 0 200 / 45%), 0 0 10px rgb(26 0 200 / 25%); /* bóng nhẹ cho chữ nổi khỏi nền */
 }
 
 .zz-sch__name {
@@ -1377,9 +1378,7 @@ a.zz-tile:hover {
 	font-size: clamp(24px, 2.6vw, 34px);
 	line-height: 1.05;
 	letter-spacing: -0.04em;
-	color: var(--nc);
-	/* viền sáng mảnh phía dưới để chữ nổi nhẹ khỏi nền, không dùng bóng xanh đậm */
-	text-shadow: 0 0.04em 0 var(--ns, rgb(255 255 255 / 75%)), 0 0.08em 0 var(--ns, transparent);
+	color: var(--zz-indigo);
 }
 
 .zz-school__partners li.is-more {
