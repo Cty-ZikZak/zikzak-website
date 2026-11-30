@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import Logo from './Logo.jsx';
 import { nav } from '../data/site.js';
 
@@ -84,8 +84,7 @@ export default function SiteHeader() {
 					aria-label={isOpen ? 'Đóng menu' : 'Mở menu'}
 					onClick={() => setIsOpen((value) => !value)}
 				>
-					<Menu className="zz-burger__menu" />
-					<X className="zz-burger__x" />
+					<span className="zz-burger__bars" aria-hidden="true"><i /><i /><i /></span>
 					<span className="zz-burger__ring" aria-hidden="true" />
 				</button>
 			</div>
