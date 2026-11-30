@@ -114,7 +114,6 @@ export default function InfoTicker({ items = announcements }) {
 		let active = 0;
 		let holdT = 0;
 		let mv = null;
-		let pending = null;
 		let paused = false;
 		let onScreen = true;
 		let last = 0;
@@ -153,22 +152,29 @@ export default function InfoTicker({ items = announcements }) {
 			};
 		};
 
-		const goTo = (g) => {
+		// Mọi điều hướng đều tính theo CHỈ SỐ bản tin (0..n-1), không theo toạ độ tuyệt đối, nên không bao giờ sai hướng/đi vòng dài
+		// kể cả khi lệnh đến giữa lúc đang chuyển cảnh (lệnh được xếp hàng và chạy ngay khi chuyển cảnh xong).
+		let pendKey = null;
+		const aimKey = () => (pendKey !== null ? pendKey : mv ? mv.toKey : active);
+
+		const goKey = (key) => {
+			holdT = 0;
+
 			if (mv) {
-				pending = g;
+				pendKey = key === mv.toKey ? null : key;
 				return;
 			}
 
-			holdT = 0;
-			startMove(g);
+			pendKey = null;
+			const cur = Math.round(t);
+			let d = (((key - active) % n) + n) % n;
+			if (d > n / 2) d -= n;
+			if (d !== 0) startMove(cur + d);
 		};
 
-		goRef.current = (key) => {
-			const cur = Math.round(t);
-			let d = (((key - cur) % n) + n) % n;
-			if (d > n / 2) d -= n;
-			goTo(cur + d);
-		};
+		const goTo = (g) => goKey(((g % n) + n) % n);
+
+		goRef.current = (key) => goKey(key);
 
 		const render = () => {
 			const lefts = new Array(total);
@@ -248,10 +254,10 @@ export default function InfoTicker({ items = announcements }) {
 					holdT = 0;
 					setCurrent(active);
 
-					if (pending !== null) {
-						const g = pending;
-						pending = null;
-						startMove(Math.round(t) + (g - Math.round(t)));
+					if (pendKey !== null) {
+						const k = pendKey;
+						pendKey = null;
+						if (k !== active) goKey(k);
 					}
 				}
 			} else {
@@ -291,7 +297,7 @@ export default function InfoTicker({ items = announcements }) {
 
 		const step = (dir) => {
 			swiped = true;
-			goTo(Math.round(t) + dir);
+			goKey((aimKey() + dir + n) % n);
 		};
 
 		const onDown = (e2) => {
@@ -313,42 +319,59 @@ export default function InfoTicker({ items = announcements }) {
 			}
 		};
 
-		// Magic Mouse / bàn di chuột: một cú vuốt ngang = một bước; phần quán tính của cú vuốt không kích thêm bước nào
-		let wheelAcc = 0;
-		let wheelLock = false;
-		let wheelTimer = 0;
+		/* Cuộn ngang: Magic Mouse / bàn di chuột (nhiều sự kiện nhỏ liên tục + quán tính) VÀ chuột có bánh xe nghiêng /
+		   nút cuộn ngang (mỗi nấc một sự kiện lớn, có thể tính theo "dòng" như Firefox). Mỗi cú vuốt = đúng MỘT bước. */
+		let wLast = 0;
+		let wAcc = 0;
+		let wDir = 0;
+		let wUsed = false;
+		let wStepAt = 0;
 
 		const onWheel = (e2) => {
-			const dx = e2.deltaX || (e2.shiftKey ? e2.deltaY : 0);
+			let dx = e2.deltaX;
+			let dy = e2.deltaY;
 
-			const gesture = wheelTimer !== 0 && (wheelLock || wheelAcc !== 0); // đang giữa một cú vuốt ngang
-			const horizontal = Math.abs(e2.deltaX) > Math.abs(e2.deltaY) * 0.6 || e2.shiftKey;
+			if (e2.shiftKey && !dx) { dx = dy; dy = 0; } // Shift + bánh xe dọc = cuộn ngang
+			if (!dx) return; // cuộn dọc: để trang cuộn bình thường
 
-			if (!gesture && (!dx || !horizontal)) return; // lăn dọc: để trang cuộn bình thường
+			if (!e2.shiftKey && Math.abs(dx) < Math.abs(dy) * 0.6) return; // chủ yếu là dọc
 
-			// chặn cả cử chỉ "vuốt sang phải = quay lại trang trước" của trình duyệt trên Mac
+			// chuẩn hoá về điểm ảnh (deltaMode: 0 = px, 1 = dòng, 2 = trang)
+			const unit = e2.deltaMode === 1 ? 32 : e2.deltaMode === 2 ? window.innerWidth : 1;
+			dx *= unit;
+
+			// chặn luôn cử chỉ "vuốt ngang = quay lại trang trước" của trình duyệt
 			e2.preventDefault();
 
-			if (!dx) return;
-			clearTimeout(wheelTimer);
-			wheelTimer = setTimeout(() => { wheelLock = false; wheelAcc = 0; wheelTimer = 0; }, 220); // hết cú vuốt (kể cả quán tính) mới nhận cú tiếp theo
+			const now = performance.now();
+			const dir = dx > 0 ? 1 : -1;
 
-			if (wheelLock) return;
+			const gap = now - wLast;
+			const notch = Math.abs(dx) >= 80 && gap >= 45; // một nấc rời rạc (chuột bánh xe nghiêng), không phải dòng sự kiện liên tục của bàn di chuột
 
-			wheelAcc += dx;
-
-			if (Math.abs(wheelAcc) > 30) {
-				wheelLock = true;
-				if (mv) {
-					active = mv.p > 0.5 ? mv.toKey : mv.fromKey;
-					e.fill(0);
-					e[active] = 1;
-					mv = null;
-					pending = null;
-				}
-				step(wheelAcc > 0 ? 1 : -1);
-				wheelAcc = 0;
+			if (gap > 140 || dir !== wDir || notch) { // cú vuốt / nấc mới
+				wAcc = 0;
+				wUsed = false;
 			}
+
+			wLast = now;
+			wDir = dir;
+
+			if (wUsed) return; // phần còn lại (quán tính) của cú vuốt đã dùng
+
+			wAcc += dx;
+
+			if (Math.abs(wAcc) >= 36 && now - wStepAt > 90) {
+				wStepAt = now;
+				wUsed = true;
+				wAcc = 0;
+				step(dir);
+			}
+		};
+
+		const onKey = (e2) => {
+			if (e2.key === 'ArrowRight') { e2.preventDefault(); step(1); }
+			else if (e2.key === 'ArrowLeft') { e2.preventDefault(); step(-1); }
 		};
 
 		const onClick = (e2) => {
@@ -364,7 +387,7 @@ export default function InfoTicker({ items = announcements }) {
 
 			const gi = Number(li.dataset.gi);
 			const key = gi % n;
-			const target = mv ? mv.toKey : active;
+			const target = aimKey();
 
 			// bản tin đang mở: bấm để vào trang chi tiết; hình tròn: chạy ra giữa và phóng lớn
 			if (key === target && e[key] > 0.6) return;
@@ -381,7 +404,7 @@ export default function InfoTicker({ items = announcements }) {
 
 			if (li) {
 				const gi = Number(li.dataset.gi);
-				if (gi % n !== (mv ? mv.toKey : active)) goTo(gi);
+				if (gi % n !== aimKey()) goKey(gi % n);
 			}
 		};
 		const onFocusOut = () => { paused = false; };
@@ -398,6 +421,7 @@ export default function InfoTicker({ items = announcements }) {
 		window.addEventListener('pointercancel', onUp);
 		view.addEventListener('click', onClick, true);
 		view.addEventListener('wheel', onWheel, { passive: false });
+		view.addEventListener('keydown', onKey);
 		view.addEventListener('pointerenter', onEnter);
 		view.addEventListener('pointerleave', onLeave);
 		view.addEventListener('focusin', onFocusIn);
@@ -415,7 +439,7 @@ export default function InfoTicker({ items = announcements }) {
 			window.removeEventListener('pointercancel', onUp);
 			view.removeEventListener('click', onClick, true);
 			view.removeEventListener('wheel', onWheel);
-			clearTimeout(wheelTimer);
+			view.removeEventListener('keydown', onKey);
 			view.removeEventListener('pointerenter', onEnter);
 			view.removeEventListener('pointerleave', onLeave);
 			view.removeEventListener('focusin', onFocusIn);
