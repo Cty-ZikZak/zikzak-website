@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { testimonials } from '../data/site.js';
 import { nb } from '../lib/text.js';
+import useSwipeStep from '../lib/useSwipeStep.js';
 
 // Bốn màu nhấn sáng (không dùng xanh dương vì chìm vào nền xanh đậm), lặp lại theo thứ tự học viên.
 const COLORS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', 'var(--zz-lime)'];
@@ -20,7 +21,7 @@ function Voice({ item, color, phase }) {
 					</span>
 				))}
 				<span className="zz-voice__person">
-					<img src={item.photo} alt={phase === 'leave' || phase === 'off' ? '' : item.name} width="800" height="900" />
+					<img src={item.photo} alt={phase === 'leave' || phase === 'off' ? '' : item.name} width="800" height="900" draggable={false} />
 				</span>
 			</div>
 			<figure className="zz-voice__text">
@@ -46,11 +47,29 @@ export default function Testimonials() {
 	const n = testimonials.length;
 	const active = testimonials[index];
 
-	const go = (next) => {
-		if (next === index) return;
+	const [dir, setDir] = useState(1); // hướng chuyển: 1 = tiến (bạn mới vào từ phải), -1 = lùi (vào từ trái)
+	const stageRef = useRef(null);
+	const pendRef = useRef([]); // hàng đợi lệnh đến giữa lúc đang chuyển cảnh: chạy lần lượt khi xong (không bao giờ chồng nhau)
+
+	const request = (it) => {
+		if (prev !== null) {
+			if (it.to !== undefined) pendRef.current = [it]; // chọn thẳng một bạn: thay cho các lệnh đang chờ
+			else if (pendRef.current.length < 4) pendRef.current.push(it);
+			return;
+		}
+
+		const to = it.to !== undefined ? it.to : (((index + it.d) % n) + n) % n;
+
+		if (to === index) return;
+		setDir(it.d !== undefined ? it.d : to > index ? 1 : -1);
 		setPrev(index);
-		setIndex(next);
+		setIndex(to);
 	};
+
+	const go = (next) => request({ to: next, d: next > index ? 1 : -1 });
+
+	// vuốt / kéo / cuộn ngang: sang trái → bạn kế tiếp, sang phải → bạn vừa qua
+	useSwipeStep(stageRef, (d) => request({ d }), n > 1);
 
 	useEffect(() => {
 		const node = rootRef.current;
@@ -68,6 +87,7 @@ export default function Testimonials() {
 		if (still || !visible || n < 2) return undefined;
 
 		const timer = setTimeout(() => {
+			setDir(1);
 			setPrev(index);
 			setIndex((index + 1) % n);
 		}, dwell(active));
@@ -79,10 +99,21 @@ export default function Testimonials() {
 	useEffect(() => {
 		if (prev === null) return undefined;
 
-		const t = setTimeout(() => setPrev(null), 2600);
+		const t = setTimeout(() => {
+			const it = pendRef.current.shift();
+			const to = it ? (it.to !== undefined ? it.to : (((index + it.d) % n) + n) % n) : null;
+
+			if (to !== null && to !== index) {
+				setDir(it.d !== undefined ? it.d : to > index ? 1 : -1);
+				setPrev(index);
+				setIndex(to);
+			} else {
+				setPrev(null);
+			}
+		}, 2600);
 
 		return () => clearTimeout(t);
-	}, [prev, index]);
+	}, [prev, index, n]);
 
 	return (
 		<div
@@ -90,7 +121,7 @@ export default function Testimonials() {
 			className="zz-voices"
 		>
 			{/* Mỗi bạn là một phần tử cố định (không gắn/gỡ lại khi đổi) nên chuyển động của người, ô tròn và vệ tinh không bị khởi động lại → không nháy */}
-			<div className="zz-voices__stage" aria-live="polite">
+			<div className="zz-voices__stage" aria-live="polite" ref={stageRef} style={{ '--sx': dir }}>
 				{testimonials.map((item, i) => {
 					const phase = i === index ? (prev !== null ? 'enter' : 'rest') : i === prev ? 'leave' : 'off';
 

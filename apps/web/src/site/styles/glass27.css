@@ -1858,6 +1858,9 @@ a.zz-tile:hover {
 }
 
 .zz-voices__stage {
+	user-select: none;
+	-webkit-user-select: none;
+	touch-action: pan-y; /* cuộn dọc trang vẫn mượt, vuốt ngang để đổi bạn */
 	position: relative;
 	display: grid;
 	width: 100%;
@@ -1905,22 +1908,22 @@ a.zz-tile:hover {
 }
 
 @keyframes zz-photo-in {
-	from { translate: 70vw 0; rotate: 10deg; opacity: 0; }
+	from { translate: calc(var(--sx, 1) * 70vw) 0; rotate: calc(var(--sx, 1) * 10deg); opacity: 0; }
 	30% { opacity: 1; }
 }
 
 @keyframes zz-text-in {
-	from { translate: 60vw 0; opacity: 0; }
+	from { translate: calc(var(--sx, 1) * 60vw) 0; opacity: 0; }
 	25% { opacity: 1; }
 }
 
 @keyframes zz-photo-out {
 	35% { opacity: 1; }
-	to { translate: -75vw 0; rotate: -12deg; opacity: 0; }
+	to { translate: calc(var(--sx, 1) * -75vw) 0; rotate: calc(var(--sx, 1) * -12deg); opacity: 0; }
 }
 
 @keyframes zz-text-out {
-	to { translate: -56px 0; opacity: 0; }
+	to { translate: calc(var(--sx, 1) * -56px) 0; opacity: 0; }
 }
 
 /* ảnh bồng bềnh nhẹ + mảng màu xoay chậm */
