@@ -2626,7 +2626,8 @@ a.zz-tile:hover {
 		/* nằm đè lên trang, không chiếm chỗ trong bố cục (tránh khoảng trống lớn đầu trang khi menu đóng) */
 		position: absolute;
 		top: 100%;
-		right: max(var(--zz-gutter, 16px), calc((100% - var(--zz-max, 1200px)) / 2));
+		left: auto;
+		right: var(--zz-gutter, 16px); /* thanh menu luôn chiếm hết bề ngang dưới 1240px nên mép phải cách đúng một lề */
 		width: min(300px, calc(100% - 2 * var(--zz-gutter, 16px)));
 		margin: 10px 0 0;
 		padding: 10px;
