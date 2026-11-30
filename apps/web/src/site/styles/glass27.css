@@ -1363,6 +1363,7 @@ a.zz-tile:hover {
 }
 
 .zz-sch__level {
+	margin-bottom: 6px; /* cấp học cách xa tên trường hơn */
 	font-family: var(--zz-display);
 	font-weight: 800;
 	font-size: 15px;
@@ -1382,7 +1383,7 @@ a.zz-tile:hover {
 }
 
 .zz-sch__district {
-	margin-top: 3px;
+	margin-top: 0;
 	font-family: var(--zz-display);
 	font-weight: 700;
 	font-size: 14px;
