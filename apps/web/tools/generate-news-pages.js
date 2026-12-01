@@ -15,19 +15,19 @@ const SITE = (process.env.SITE_URL || 'https://www.zikzakart.com').replace(/\/$/
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const abs = (url) => (/^https?:/.test(url) ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`);
 
-const page = (template, { title, description, image, url, type }) => {
+const page = (template, { title, shareTitle = title, description, image, url, type }) => {
 	const head = [
 		`<meta name="description" content="${esc(description)}" />`,
 		`<link rel="canonical" href="${esc(url)}" />`,
 		`<meta property="og:site_name" content="ZikZak Art" />`,
 		`<meta property="og:locale" content="vi_VN" />`,
 		`<meta property="og:type" content="${type}" />`,
-		`<meta property="og:title" content="${esc(title)}" />`,
+		`<meta property="og:title" content="${esc(shareTitle)}" />`,
 		`<meta property="og:description" content="${esc(description)}" />`,
 		`<meta property="og:url" content="${esc(url)}" />`,
 		image ? `<meta property="og:image" content="${esc(image)}" />` : '',
 		`<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}" />`,
-		`<meta name="twitter:title" content="${esc(title)}" />`,
+		`<meta name="twitter:title" content="${esc(shareTitle)}" />`,
 		`<meta name="twitter:description" content="${esc(description)}" />`,
 		image ? `<meta name="twitter:image" content="${esc(image)}" />` : '',
 	].filter(Boolean).join('\n\t\t');
@@ -59,6 +59,7 @@ export function generateNewsPages(outDirArg) {
 	newsPosts.forEach((post) => {
 		write(outDir, `tin-tuc/${post.slug}`, page(template, {
 			title: `${post.title} | ZikZak Art`,
+			shareTitle: post.title, // thẻ chia sẻ không cần đuôi tên website (Zalo/Facebook tự hiện tên website)
 			description: post.summary,
 			image: abs(post.cover),
 			url: `${SITE}/tin-tuc/${post.slug}`,
