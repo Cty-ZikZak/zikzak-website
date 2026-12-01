@@ -4,7 +4,7 @@
   Bài có `inTicker: true` tự hiện lên dải thông tin ở trang chủ.
 */
 
-const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const base = (import.meta.env?.BASE_URL || '/').replace(/\/$/, '');
 const img = (slug, file) => `${base}/brand/posts/${slug}/${file}`;
 
 const slug1 = 'huong-ung-thang-hanh-dong-vi-tre-em-2026';
