@@ -4,6 +4,23 @@ import { createLogger, defineConfig, version as viteVersion } from 'vite';
 import ecommerceTrackingPlugin from './plugins/ecommerce-tracking/vite-plugin-ecommerce-tracking.js';
 
 import { existsSync } from 'node:fs';
+import { generateNewsPages } from './tools/generate-news-pages.js';
+
+// Sau mỗi lần build: tạo sẵn trang HTML cho từng bài tin tức (để Zalo/Facebook hiện xem trước khi chia sẻ link).
+const newsPagesPlugin = () => {
+	let outDir = '';
+
+	return {
+		name: 'zikzak-news-pages',
+		apply: 'build',
+		configResolved(config) {
+			outDir = path.resolve(config.root, config.build.outDir);
+		},
+		closeBundle() {
+			generateNewsPages(outDir);
+		},
+	};
+};
 
 // Enable Hostinger internal visual editor plugins only when VITE_ENABLE_HORIZONS_EDITOR=true
 const enableHorizonsEditor = process.env.VITE_ENABLE_HORIZONS_EDITOR === 'true';
@@ -461,6 +478,7 @@ export default defineConfig({
 		...(enableHorizonsEditor ? [addTransformIndexHtml] : []),
 		domainCheckoutDevPlugin,
 		ecommerceTrackingPlugin(),
+		newsPagesPlugin(),
 	],
 	server: {
 		port: 3000,
