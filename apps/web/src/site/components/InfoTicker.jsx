@@ -55,7 +55,7 @@ function Slide({ item, gi, hidden }) {
 					{item.href ? <span className="zz-tile__go" aria-hidden="true"><ArrowRight /></span> : null}
 				</span>
 
-				<span className="zz-news">
+				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`}>
 					<span className="zz-news__img">
 						<img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} />
 					</span>

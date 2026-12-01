@@ -2854,3 +2854,56 @@ a.zz-tile:hover {
 .zz-header__bar .zz-burger:active {
 	transform: scale(0.88);
 }
+
+/* Menu chính: chữ luôn nằm trên một dòng; màn hình vừa phải thì thu gọn khoảng cách cho đủ chỗ */
+.zz-header .zz-nav__link {
+	white-space: nowrap;
+}
+
+@media (min-width: 1241px) and (max-width: 1480px) {
+	.zz-header .zz-nav {
+		gap: 0;
+	}
+
+	.zz-header .zz-nav__link {
+		padding: 10px 10px;
+		font-size: 14px;
+	}
+
+	.zz-header .zz-header__cta {
+		white-space: nowrap;
+	}
+}
+
+/* Bản tin trên dải thông tin: giới hạn số dòng để nút "Xem chi tiết" không bị tràn ra ngoài khung.
+   Tiêu đề dài (zz-news--long) được 3 dòng, tóm tắt còn 2 dòng. */
+.zz-news__title {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.zz-news__text {
+	-webkit-line-clamp: 3;
+}
+
+.zz-news--long .zz-news__title {
+	-webkit-line-clamp: 3;
+}
+
+.zz-news--long .zz-news__text {
+	-webkit-line-clamp: 2;
+}
+
+@media (max-width: 700px) {
+	.zz-news__title,
+	.zz-news--long .zz-news__title {
+		-webkit-line-clamp: 3;
+	}
+
+	.zz-news__text,
+	.zz-news--long .zz-news__text {
+		-webkit-line-clamp: 3;
+	}
+}
