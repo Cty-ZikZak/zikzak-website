@@ -22,3 +22,6 @@ playwright-report/
 test-results/
 coverage/
 *.log
+
+# Bài tin tức đang soạn (ảnh + nội dung)
+news-drafts/
