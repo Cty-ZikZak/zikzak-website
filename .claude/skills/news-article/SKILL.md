@@ -24,18 +24,15 @@ Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ti
 - Định dạng jpg/png/webp, ≤ 15 MB/ảnh. Nếu là HEIC hoặc quá lớn, chuyển/giảm (vd. `convert` hoặc `sips`/`cwebp`) trước.
 - Ảnh có trẻ em: đăng khi người dùng đã gửi chính các ảnh đó cho mục đích này; không thêm ảnh từ nguồn khác.
 
-## 4. Tạo thư mục bài và kiểm tra
-Tạo `news-drafts/<slug>/` (đã được gitignore) gồm `article.json` + `cover.*` + `gallery/`. `article.json`:
-```json
-{ "title": "...", "tag": "...", "summary": "...", "color": "#00E070",
-  "in_ticker": true, "published": true, "body": "<p>...</p><h2>...</h2>" }
-```
-Kiểm tra: `node apps/web/tools/news/publish.mjs news-drafts/<slug> --dry-run`
+## 4. Đăng bài (mặc định: lưu thẳng trong website, không cần PocketBase)
+1. Chép ảnh vào `apps/web/public/brand/posts/<slug>/`: `cover.jpg` + `01.jpg`, `02.jpg`… (gallery).
+2. Thêm một mục vào ĐẦU mảng `newsPosts` trong `apps/web/src/site/data/newsPosts.js` (xem mục mẫu có sẵn): id, slug, title, tag, summary, cover, gallery, color, inTicker, date (YYYY-MM-DD), body (HTML). Nếu không biết ngày chính xác, đặt thêm `dateLabel: 'Tháng 6/2026'`.
+3. Chạy `cd apps/web && npx eslint src/site/data/newsPosts.js && npx vite build`, xem thử bằng trình duyệt nếu cần.
+4. Commit và push lên nhánh đang làm việc. Bài hiện sau khi người dùng merge và deploy. Không tạo PR nếu chưa được yêu cầu.
 
-## 5. Đăng
-Cần `PB_URL`, `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD` (tài khoản quản trị PocketBase). Nếu chưa có trong môi trường, xin người dùng qua cơ chế nhập thông tin bảo mật; KHÔNG yêu cầu dán mật khẩu vào chat, không ghi vào file trong repo.
-Chạy: `node apps/web/tools/news/publish.mjs news-drafts/<slug>`
-(chạy lại cùng slug = cập nhật bài, không tạo trùng). Nếu không kết nối được PocketBase từ môi trường này, đưa người dùng thư mục bài đã chuẩn bị và lệnh trên để họ chạy trên máy có PocketBase.
+## 4b. Cách khác: đăng qua PocketBase (chỉ khi người dùng có server PocketBase và yêu cầu)
+Tạo `news-drafts/<slug>/` (đã gitignore) gồm `article.json` + `cover.*` + `gallery/`, kiểm tra bằng
+`node apps/web/tools/news/publish.mjs news-drafts/<slug> --dry-run`, rồi đăng với `PB_URL`, `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD` (xin qua khung nhập bảo mật, không bao giờ nhận mật khẩu trong chat). Bài từ PocketBase trùng slug sẽ ưu tiên hơn bài trong website.
 
 ## 6. Báo lại
 Trả lời ngắn: tiêu đề, tóm tắt, đường dẫn `/tin-tuc/<slug>`, có lên dải thông tin hay không, và những chỗ bạn đã tự quyết (màu, nhãn) để họ chỉnh nếu muốn. Muốn sửa: sửa `article.json`/ảnh rồi chạy lại.

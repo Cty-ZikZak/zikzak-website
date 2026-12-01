@@ -73,7 +73,7 @@ export default function NewsArticlePage() {
 						<h1 className="zz-article__title">{article.title}</h1>
 						{article.summary ? <p className="zz-article__lead">{article.summary}</p> : null}
 						<div className="zz-article__meta">
-							<span><CalendarDays /> {formatDate(article.date)}</span>
+							<span><CalendarDays /> {article.dateLabel || formatDate(article.date)}</span>
 							<span><Clock /> {article.minutes} phút đọc</span>
 						</div>
 					</header>

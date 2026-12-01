@@ -16,7 +16,7 @@ export function NewsCard({ article, featured = false }) {
 			<span className="zz-ncard__body">
 				<span className="zz-ncard__meta">
 					<span className="zz-ntag">{article.tag}</span>
-					<time>{formatDate(article.date)}</time>
+					<time>{article.dateLabel || formatDate(article.date)}</time>
 				</span>
 				<strong className="zz-ncard__title">{article.title}</strong>
 				{article.summary ? <span className="zz-ncard__text">{article.summary}</span> : null}

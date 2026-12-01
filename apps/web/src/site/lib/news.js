@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import pocketbaseClient from '@/lib/pocketbaseClient';
 import { announcements, brandColors } from '../data/site.js';
+import { newsPosts } from '../data/newsPosts.js';
 import { textOf } from './sanitize.js';
 
 /*
@@ -38,6 +39,22 @@ const toArticle = (record) => {
 	};
 };
 
+// Bài lưu trong website (data/newsPosts.js): luôn có, không cần PocketBase.
+const staticArticles = newsPosts.map((post) => ({
+	...post,
+	coverThumb: post.cover,
+	gallery: post.gallery.map((src) => ({ src, thumb: src })),
+	minutes: Math.max(1, Math.round(textOf(post.body).split(/\s+/).filter(Boolean).length / 200)),
+}));
+
+const byDateDesc = (a, b) => String(b.date).localeCompare(String(a.date));
+
+// Gộp bài trong website với bài từ PocketBase (trùng slug thì ưu tiên bài PocketBase), mới nhất trước.
+const merge = (live) => {
+	const slugs = new Set(live.map((a) => a.slug));
+	return [...live, ...staticArticles.filter((a) => !slugs.has(a.slug))].sort(byDateDesc);
+};
+
 export async function loadNews() {
 	if (cache) {
 		return cache;
@@ -50,16 +67,16 @@ export async function loadNews() {
 			signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined,
 		});
 
-		cache = { items: records.map(toArticle), ok: true };
+		cache = { items: merge(records.map(toArticle)), ok: true };
 	} catch {
-		cache = { items: [], ok: false };
+		cache = { items: merge([]), ok: true };
 	}
 
 	return cache;
 }
 
 export function useNews() {
-	const [state, setState] = useState(() => cache || { items: [], ok: null });
+	const [state, setState] = useState(() => cache || { items: merge([]), ok: null });
 
 	useEffect(() => {
 		let isActive = true;
