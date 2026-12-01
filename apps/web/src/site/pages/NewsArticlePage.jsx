@@ -84,7 +84,7 @@ export default function NewsArticlePage() {
 
 					{html ? <div className="zz-prose" dangerouslySetInnerHTML={{ __html: html }} /> : null}
 
-					{article.gallery.length ? (
+					{article.gallery.length && article.showGallery !== false ? (
 						<section className="zz-article__gallery" aria-label="Hình ảnh">
 							{article.gallery.map((g, i) => (
 								<button key={g.src} type="button" onClick={() => setZoom(g.src)} aria-label={`Xem ảnh ${i + 1}`}>

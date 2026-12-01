@@ -20,6 +20,7 @@ Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ti
 - **slug**: để trống (tự tạo từ tiêu đề) hoặc đặt ngắn gọn không dấu.
 
 ## 3. Xử lý ảnh
+- **Ảnh phải xen giữa bài, mỗi ảnh có chú thích ngắn bên dưới** (một câu mô tả đúng điều thấy trong ảnh, không bịa tên người/số liệu): dùng `<figure><img src alt><figcaption>…</figcaption></figure>` đặt giữa các đoạn văn, rải đều theo mạch bài; trong `newsPosts.js` dùng hàm `figure(slug, 'file.jpg', 'chú thích')` và đặt `showGallery: false`. Ảnh bìa vẫn ở đầu bài.
 - Ảnh người dùng gửi: chọn ảnh đẹp, ngang, rõ nhất làm **cover**; các ảnh còn lại vào **gallery** (đặt tên 01.jpg, 02.jpg… theo thứ tự muốn hiện). Nên có ≥ 2 ảnh gallery để ô tròn trên dải thông tin đẹp.
 - Định dạng jpg/png/webp, ≤ 15 MB/ảnh. Nếu là HEIC hoặc quá lớn, chuyển/giảm (vd. `convert` hoặc `sips`/`cwebp`) trước.
 - Ảnh có trẻ em: đăng khi người dùng đã gửi chính các ảnh đó cho mục đích này; không thêm ảnh từ nguồn khác.
