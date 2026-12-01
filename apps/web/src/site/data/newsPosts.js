@@ -16,7 +16,7 @@ export const newsPosts = [
 	{
 		id: slug1,
 		slug: slug1,
-		title: 'ZikZak cùng Bệnh viện Tai Mũi Họng TP.HCM hưởng ứng Tháng hành động vì trẻ em 2026',
+		title: 'Hưởng ứng Tháng hành động vì trẻ em 2026 cùng Bệnh viện Tai Mũi Họng',
 		tag: 'Sự kiện',
 		summary: 'Buổi hướng dẫn vẽ tranh bằng đất sét dành cho các em nhỏ đang điều trị và con em cán bộ, viên chức Bệnh viện Tai Mũi Họng TP.HCM, cùng ZikZak.',
 		cover: img(slug1, 'cover.jpg'),
