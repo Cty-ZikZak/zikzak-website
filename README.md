@@ -92,6 +92,16 @@ Trang quản trị dùng được trên điện thoại, nên giáo viên có th
 > Lưu ý: kho tranh và form đăng ký cần PocketBase chạy trên một máy chủ thật, rồi khai báo `VITE_POCKETBASE_URL` trên Vercel.
 > Nếu chưa có máy chủ, website vẫn chạy: tranh lấy từ `data/artworks.js`, còn form gửi qua `VITE_FORM_WEBHOOK_URL` nếu đã khai báo.
 
+### Viết tin tức (trang bài viết + dải thông tin trang chủ)
+
+1. Mở trang quản trị PocketBase (`/_/`), vào bảng **news**, bấm **New record**.
+2. Điền: **title** (tiêu đề), **cover** (ảnh bìa, bắt buộc), **tag** (nhãn, ví dụ "Chúc mừng"), **summary** (tóm tắt 1–2 câu, hiện trên dải thông tin).
+3. Ô **body** là trình soạn thảo: tiêu đề, danh sách, trích dẫn, bảng, ảnh, liên kết, video YouTube. **gallery** là các ảnh cuối bài (bấm vào để phóng to).
+4. Tích **in_ticker** để bài hiện lên dải thông tin ở trang chủ (tối đa 8 bài mới nhất, đứng trước các thông tin cố định trong `data/site.js`). Chọn **color** cho màu ô.
+5. Tích **published** để đăng. Bỏ tích để lưu nháp. Ô **slug** (đường dẫn) để trống thì tự tạo từ tiêu đề; ngày đăng tự điền.
+
+Bài có trang riêng tại `/tin-tuc/<slug>`, danh sách tại `/tin-tuc`. Nội dung bài được lọc (bỏ script, link nguy hiểm) trước khi hiển thị.
+
 ### Thêm khoá học mới
 
 Sao chép một mục trong `data/courses.js`, đổi `slug` và nội dung. Trang `/khoa-hoc/<slug>` tự được tạo.

@@ -16,6 +16,7 @@ import AgePicker from '../components/AgePicker.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import Faq from '../components/Faq.jsx';
 import { ContactBlock } from './RegisterPage.jsx';
+import { useTickerItems } from '../lib/news.js';
 import { nb } from '../lib/text.js';
 import { achievements, brandColors, contact, faqs, mascots, programs } from '../data/site.js';
 
@@ -52,10 +53,12 @@ function Hero() {
 }
 
 export default function HomePage() {
+	const tickerItems = useTickerItems();
+
 	return (
 		<SiteLayout description="ZikZak — trường mỹ thuật các lứa tuổi tại Quận 7, TP.HCM: mỹ thuật thiếu nhi, chuyên sâu, luyện thi đại học, thiết kế đồ hoạ, vẽ kỹ thuật số và workshop.">
 			<Hero />
-			<InfoTicker />
+			<InfoTicker items={tickerItems} />
 
 			<Band color="#FEF100" className="zz-band--solid">
 				<div className="zz-container">

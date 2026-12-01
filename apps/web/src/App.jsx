@@ -39,6 +39,8 @@ import GalleryPage from '@/site/pages/GalleryPage';
 import RegisterPage from '@/site/pages/RegisterPage';
 import NotFoundPage from '@/site/pages/NotFoundPage';
 import LogoPage from '@/site/pages/LogoPage';
+import NewsListPage from '@/site/pages/NewsListPage';
+import NewsArticlePage from '@/site/pages/NewsArticlePage';
 import { useViBinding } from '@/site/lib/useViBinding';
 import '@/components/builder/styles/global.css';
 
@@ -68,6 +70,8 @@ function App() {
 					<Route path="/trien-lam" element={<GalleryPage />} />
 					<Route path="/dang-ky" element={<RegisterPage />} />
 					<Route path="/logo-dong" element={<LogoPage />} />
+					<Route path="/tin-tuc" element={<NewsListPage />} />
+					<Route path="/tin-tuc/:slug" element={<NewsArticlePage />} />
 					{Object.entries(redirects).map(([from, to]) => (
 						<Route key={from} path={from} element={<Navigate to={to} replace />} />
 					))}

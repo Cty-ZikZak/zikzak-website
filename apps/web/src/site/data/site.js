@@ -408,6 +408,7 @@ export const nav = [
 		],
 	},
 	{ label: 'Tranh học viên', href: '/trien-lam' },
+	{ label: 'Tin tức', href: '/tin-tuc' },
 	{ label: 'Liên kết trường học', href: '/hop-dong-lien-ket-giang-day' },
 	{ label: 'In ấn', href: '/in-an' },
 ];

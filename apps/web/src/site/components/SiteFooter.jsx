@@ -34,6 +34,7 @@ export default function SiteFooter() {
 								<li key={program.id}><Link to={program.href}>{program.name}</Link></li>
 							))}
 							<li><Link to="/trien-lam">Tranh học viên</Link></li>
+							<li><Link to="/tin-tuc">Tin tức</Link></li>
 						</ul>
 					</div>
 
