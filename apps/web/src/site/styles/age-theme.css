@@ -1,0 +1,54 @@
+/* Dải "Chọn lớp theo độ tuổi": đổi giao diện theo nhóm tuổi (xem components/AgeSection.jsx). */
+
+.zz-agestage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(16px, 3vw, 36px);
+	margin: clamp(8px, 2vw, 24px) auto clamp(20px, 3vw, 36px);
+	max-width: 880px;
+	animation: zz-stage-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.zz-agestage__text {
+	display: grid;
+	gap: 8px;
+	text-align: left;
+}
+
+.zz-agestage__line {
+	margin: 0;
+	font-family: var(--zz-display);
+	font-size: clamp(26px, 3.6vw, 46px);
+	font-weight: 800;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+	color: var(--zz-indigo);
+}
+
+.zz-agestage__lead {
+	margin: 0;
+	max-width: 52ch;
+	font-size: clamp(15px, 1.5vw, 18px);
+	color: var(--zz-ink-2);
+}
+
+@keyframes zz-stage-in {
+	from { opacity: 0; translate: 0 12px; }
+}
+
+/* 15 tuổi trở lên: nền xanh chàm, chữ trắng */
+.zz-agesection[data-age="tu-15"] .zz-agestage__line { color: #fff; }
+.zz-agesection[data-age="tu-15"] .zz-agestage__lead { color: rgb(255 255 255 / 82%); }
+
+/* Người lớn: nền xanh lơ, chữ chàm đậm cho dễ đọc */
+.zz-agesection[data-age="nguoi-lon"] .zz-agestage__lead { color: var(--zz-ink-2); }
+
+@media (max-width: 640px) {
+	.zz-agestage { flex-direction: column; text-align: center; }
+	.zz-agestage__text { text-align: center; justify-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-agestage { animation: none; }
+}

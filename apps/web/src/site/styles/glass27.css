@@ -2406,12 +2406,6 @@ a.zz-tile:hover {
    BẢN ĐỒ: khung kính viền màu chạy vòng, sóng lan toả quanh điểm ghim, thẻ địa chỉ nổi, vài chấm bồng bềnh
    ====================================================================== */
 
-@property --zz-map-a {
-	syntax: '<angle>';
-	inherits: false;
-	initial-value: 0deg;
-}
-
 .zz-map {
 	position: relative;
 	grid-column: 1 / -1;
@@ -2424,13 +2418,27 @@ a.zz-tile:hover {
 	padding: 5px;
 	border-radius: 38px;
 	overflow: hidden;
-	background: conic-gradient(from var(--zz-map-a), #00e1ff, #ffe600, #00e070, #0a5cf5, #1a00c8, #00e1ff);
+	background: #0a5cf5;
 	box-shadow: 0 30px 56px -24px rgb(25 20 110 / 55%);
+	isolation: isolate;
+}
+
+/* viền màu chạy vòng: xoay cả mảng gradient bằng transform (chạy trên GPU), thay vì đổi góc gradient làm vẽ lại mỗi khung hình */
+.zz-map__frame::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 240%;
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	background: conic-gradient(#00e1ff, #ffe600, #00e070, #0a5cf5, #1a00c8, #00e1ff);
 	animation: zz-map-spin 7s linear infinite;
+	z-index: -1;
 }
 
 @keyframes zz-map-spin {
-	to { --zz-map-a: 360deg; }
+	to { rotate: 360deg; }
 }
 
 .zz-map__frame iframe {
@@ -2566,7 +2574,7 @@ a.zz-tile:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.zz-map__frame,
+	.zz-map__frame::before,
 	.zz-map__ripple i,
 	.zz-map__card.zz-lg,
 	.zz-map__orb { animation: none; }
@@ -2907,4 +2915,26 @@ a.zz-tile:hover {
 	.zz-news--long .zz-news__text {
 		-webkit-line-clamp: 3;
 	}
+}
+
+/* Khu vực đã cuộn khỏi màn hình: dừng animation để máy yếu / điện thoại không phải vẽ thứ không ai nhìn */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+	animation-play-state: paused !important;
+}
+
+/* Chuyển trang: trang mới hiện dần, chậm và tinh tế (chỉ độ mờ + nhích lên 6px).
+   Fill "backwards" để chạy xong không còn transform nào làm lệch phần tử position: fixed bên trong. */
+.zz-page-in {
+	animation: zz-page-in 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+@keyframes zz-page-in {
+	from { opacity: 0; translate: 0 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-page-in { animation: none; }
 }

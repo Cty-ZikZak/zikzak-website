@@ -6,8 +6,11 @@ import Reveal from './Reveal.jsx';
 import { ageGroups, programById } from '../data/site.js';
 
 // "Chọn lớp theo độ tuổi" — mỗi độ tuổi là một ô kính màu gọn; bấm chọn thì mới sổ ra các chương trình phù hợp.
-export default function AgePicker() {
-	const [openId, setOpenId] = useState(null);
+export default function AgePicker({ openId: controlledId, onChange }) {
+	const [ownId, setOwnId] = useState(null);
+	const isControlled = onChange !== undefined;
+	const openId = isControlled ? controlledId : ownId;
+	const setOpenId = isControlled ? onChange : setOwnId;
 
 	return (
 		<div className="zz-ages">
