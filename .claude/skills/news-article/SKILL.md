@@ -32,6 +32,12 @@ Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ti
 - Định dạng jpg/png/webp, ≤ 15 MB/ảnh. Nếu là HEIC hoặc quá lớn, chuyển/giảm (vd. `convert` hoặc `sips`/`cwebp`) trước.
 - Ảnh có trẻ em: đăng khi người dùng đã gửi chính các ảnh đó cho mục đích này; không thêm ảnh từ nguồn khác.
 
+## 3b. Video trong bài (tự phát khi người xem kéo tới)
+- Trong mục `newsPosts` thêm `videos: [{ youtube: 'MÃ_VIDEO', caption: '…', title: '…' }]` (hoặc `{ src: '/brand/posts/<slug>/video.mp4', poster: '…jpg', … }` cho tệp video nhỏ), và trong `body` đặt một đoạn `<p>[[video]]</p>` đúng chỗ muốn hiện (`[[video 2]]` cho video thứ hai).
+- Video tự phát (tắt tiếng) khi kéo tới, tự dừng khi kéo đi, có nút "Bật tiếng". Trình duyệt chỉ cho tự phát khi tắt tiếng.
+- KHÔNG dùng link Google Drive: Drive không cho website tự phát/điều khiển. Video nên đưa lên YouTube (chế độ "Không công khai" hoặc công khai) rồi lấy mã sau `v=`; tệp mp4 chỉ dùng khi nhỏ (< ~20 MB).
+- Môi trường cloud này không truy cập được drive.google.com; không xem được nội dung video, nên phải xin người dùng tóm tắt nội dung/lời thoại, không tự bịa.
+
 ## 4. Đăng bài (mặc định: lưu thẳng trong website, không cần PocketBase)
 1. Chép ảnh vào `apps/web/public/brand/posts/<slug>/`: `cover.jpg` + `01.jpg`, `02.jpg`… (gallery).
 2. Thêm một mục vào ĐẦU mảng `newsPosts` trong `apps/web/src/site/data/newsPosts.js` (xem mục mẫu có sẵn): id, slug, title, tag, summary, cover, gallery, color, inTicker, date (YYYY-MM-DD), body (HTML). Nếu không biết ngày chính xác, đặt thêm `dateLabel: 'Tháng 6/2026'`.
