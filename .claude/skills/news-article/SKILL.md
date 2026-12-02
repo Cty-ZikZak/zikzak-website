@@ -41,7 +41,7 @@ Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ti
 
 ## 3b. Video trong bài (tự phát khi người xem kéo tới)
 - Trong mục `newsPosts` thêm `videos: [{ youtube: 'MÃ_VIDEO', caption: '…', title: '…' }]` (hoặc `{ src: '/brand/posts/<slug>/video.mp4', poster: '…jpg', … }` cho tệp video nhỏ), và trong `body` đặt một đoạn `<p>[[video]]</p>` đúng chỗ muốn hiện (`[[video 2]]` cho video thứ hai).
-- Video tự phát (tắt tiếng) khi kéo tới, tự dừng khi kéo đi, có nút "Bật tiếng". Trình duyệt chỉ cho tự phát khi tắt tiếng.
+- Video tự phát khi kéo tới, tự dừng khi kéo đi. Âm thanh: trình duyệt chỉ cho tự bật tiếng khi người xem đã chạm/bấm vào trang; chưa chạm thì video chạy tắt tiếng và tự bật tiếng ngay lần chạm/bấm đầu tiên (không bật lại nếu họ đã tự bấm "Tắt tiếng"). Không có cách nào ép bật tiếng khi chưa có tương tác.
 - KHÔNG dùng link Google Drive: Drive không cho website tự phát/điều khiển. Video nên đưa lên YouTube (chế độ "Không công khai" hoặc công khai) rồi lấy mã sau `v=`; tệp mp4 chỉ dùng khi nhỏ (< ~20 MB).
 - Môi trường cloud này không truy cập được drive.google.com; không xem được nội dung video, nên phải xin người dùng tóm tắt nội dung/lời thoại, không tự bịa.
 
