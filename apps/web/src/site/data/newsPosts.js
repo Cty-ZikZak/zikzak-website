@@ -7,12 +7,28 @@
 const base = (import.meta.env?.BASE_URL || '/').replace(/\/$/, '');
 const img = (slug, file) => `${base}/brand/posts/${slug}/${file}`;
 
+const slug2 = 'ky-niem-20-nam-truong-mam-non-mat-troi-be-con';
 const slug1 = 'huong-ung-thang-hanh-dong-vi-tre-em-2026';
 
 // Ảnh xen giữa bài: figure(slug, tên ảnh, chú thích)
 const figure = (slug, file, caption) => `<figure><img src="${img(slug, file)}" alt="${caption}" /><figcaption>${caption}</figcaption></figure>`;
 
 export const newsPosts = [
+	{
+		id: slug2,
+		slug: slug2,
+		title: 'Chung vui 20 năm thành lập Trường Mầm non Mặt Trời Bé Con',
+		tag: 'Sự kiện',
+		summary: 'Thầy Ngô Võ Phong Tiến đại diện ZikZak tham dự lễ kỷ niệm 20 năm thành lập Trường Mầm non Mặt Trời Bé Con, chào mừng Ngày Nhà giáo Việt Nam 20/11.',
+		cover: img(slug2, 'cover.jpg'),
+		gallery: ['02.jpg', '03.jpg', '01.jpg'].map((f) => img(slug2, f)),
+		color: '#FFE600',
+		inTicker: true,
+		showGallery: false,
+		date: '2026-11-20',
+		dateLabel: 'Tháng 11/2026', // chưa rõ ngày chính xác
+		body: '<p>Giữa không khí rộn ràng của tháng tri ân thầy cô, <strong>Trường Mầm non Mặt Trời Bé Con</strong> long trọng tổ chức lễ kỷ niệm <strong>20 năm thành lập trường (2006 – 2026)</strong>, đồng thời chào mừng Ngày Nhà giáo Việt Nam 20/11. <strong>Thầy Ngô Võ Phong Tiến</strong> đã có mặt tại buổi lễ với tư cách đại diện ZikZak để chung vui cùng ban giám hiệu, quý thầy cô và các em nhỏ.</p>' + figure(slug2, '01.jpg', 'Thầy Ngô Võ Phong Tiến (ZikZak) cùng quý đại biểu trong buổi lễ.') + '<h2>Hai mươi năm – ngày ấy, bây giờ</h2><p>Hai mươi năm là chặng đường dài của biết bao thế hệ thầy cô và học sinh gắn bó với mái trường mầm non. Dưới sân khấu rực rỡ sắc xanh – vàng của bóng bay, dòng chữ <em>“2006 – Ngày ấy, 2026 – Bây giờ”</em> như nhắc nhớ về một hành trình bền bỉ gieo những hạt mầm đầu đời cho trẻ thơ.</p>' + figure(slug2, '02.jpg', 'Thầy Ngô Võ Phong Tiến trên sân khấu lễ kỷ niệm 20 năm thành lập trường.') + '<h2>ZikZak chung vui cùng thầy cô</h2><p>Những ngày 20/11 luôn là dịp để mỗi người nhìn lại và nói lời cảm ơn những người thầy, người cô đã lặng thầm dìu dắt các em. Với ZikZak – nơi cũng đồng hành cùng trẻ nhỏ qua từng buổi học vẽ – được hiện diện trong một ngày vui như vậy là niềm vinh dự và là nguồn động viên lớn.</p>' + figure(slug2, '03.jpg', 'Khoảnh khắc rạng rỡ của thầy Ngô Võ Phong Tiến bên phông nền lễ kỷ niệm.') + '<p>ZikZak xin gửi lời chúc mừng đến Ban giám hiệu, quý thầy cô và toàn thể phụ huynh, học sinh Trường Mầm non Mặt Trời Bé Con nhân dịp kỷ niệm 20 năm thành lập trường. Chúc ngôi trường luôn là mái nhà ấm áp, nơi mỗi em bé được yêu thương và lớn lên thật hạnh phúc.</p>',
+	},
 	{
 		id: slug1,
 		slug: slug1,
