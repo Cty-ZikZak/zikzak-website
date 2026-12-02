@@ -8,12 +8,28 @@ const base = (import.meta.env?.BASE_URL || '/').replace(/\/$/, '');
 const img = (slug, file) => `${base}/brand/posts/${slug}/${file}`;
 
 const slug2 = 'ky-niem-20-nam-truong-mam-non-mat-troi-be-con';
+const slug3 = 'hutech-career-compass-2027-tap-1';
 const slug1 = 'huong-ung-thang-hanh-dong-vi-tre-em-2026';
 
 // Ảnh xen giữa bài: figure(slug, tên ảnh, chú thích)
 const figure = (slug, file, caption) => `<figure><img src="${img(slug, file)}" alt="${caption}" /><figcaption>${caption}</figcaption></figure>`;
 
 export const newsPosts = [
+	{
+		id: slug3,
+		slug: slug3,
+		title: 'HUTECH Career Compass 2027 – Tập\u00A01: Truyền thông, Thiết kế, Nghệ thuật',
+		tag: 'Hướng nghiệp',
+		summary: 'Họa sĩ Ngô Võ Phong Tiến là diễn giả phiên livestream hướng nghiệp “Từ đam mê bứt phá thành sự nghiệp tỏa sáng” do HUTECH tổ chức.',
+		cover: img(slug3, 'cover.jpg'),
+		gallery: [],
+		color: '#0A5CF5',
+		inTicker: true,
+		showGallery: false,
+		date: '2026-10-23',
+		// Khi có link YouTube của video, thêm: videos: [{ youtube: 'MÃ_VIDEO', title: 'HUTECH Career Compass 2027 – Tập 1' }],
+		body: '<p>Mở màn chuỗi livestream hướng nghiệp <strong>“HUTECH Career Compass 2027 – Hiểu mình, hiểu nghề, chọn đúng tương lai”</strong> của Trường Đại học Công nghệ TP.HCM (HUTECH) là phiên dành cho lĩnh vực <strong>Truyền thông – Thiết kế – Nghệ thuật</strong>, với chủ đề <em>“Từ đam mê bứt phá thành sự nghiệp tỏa sáng”</em>. Họa sĩ <strong>Ngô Võ Phong Tiến</strong> – Giám đốc Trung tâm Mỹ thuật ZikZak, Giảng viên Khoa Truyền thông &amp; Thiết kế HUTECH – là một trong những diễn giả đồng hành cùng chương trình.</p><p>[[video]]</p><h2>Chuỗi 6 phiên livestream hướng nghiệp</h2><p>“HUTECH Career Compass 2027” gồm sáu phiên livestream hướng nghiệp theo từng lĩnh vực đào tạo. Mở màn là nhóm ngành được rất nhiều bạn trẻ quan tâm: truyền thông, thiết kế và nghệ thuật – điểm hẹn dành cho những bạn yêu thích sáng tạo và đang muốn khám phá con đường nghề nghiệp phù hợp.</p><h2>Dành cho những bạn yêu sáng tạo</h2><p>Nếu bạn thích kể chuyện bằng hình ảnh, âm thanh, ngôn ngữ hay nghệ thuật, phiên livestream này giúp học sinh THPT “zoom cận cảnh” thế giới nghề nghiệp phía sau những lĩnh vực đầy màu sắc ấy: từ việc nhận diện năng khiếu, hiểu đặc thù ngành học, đến khám phá cơ hội nghề nghiệp và cách phát triển bản thân trong môi trường sáng tạo. Mục tiêu là giúp các bạn trả lời câu hỏi: <em>“Đam mê của mình có thể đi xa đến đâu?”</em></p><h2>Các diễn giả</h2><ul><li>Nhạc sĩ Nguyễn Sỹ Luân – Phó Viện trưởng Viện Văn hóa – Nghệ thuật – Thể thao</li><li>ThS. Huỳnh Nguyễn Kim Phượng – Giám đốc Chương trình đào tạo Quan hệ công chúng</li><li>ThS. Nguyễn Tăng Minh</li><li>Họa sĩ Ngô Võ Phong Tiến – Giảng viên Khoa Truyền thông &amp; Thiết kế HUTECH</li></ul><h2>Thông tin chương trình</h2><ul><li><strong>Thời gian:</strong> 19h00, Thứ Sáu, ngày 23/10/2026</li><li><strong>Phát sóng:</strong> Fanpage, TikTok và YouTube của HUTECH</li></ul><p>ZikZak xin cảm ơn HUTECH đã tổ chức một chương trình hướng nghiệp ý nghĩa dành cho các bạn trẻ yêu sáng tạo, và rất vui khi được góp một tiếng nói từ thực tế giảng dạy và làm nghề.</p><p><em>Nguồn thông tin chương trình: HUTECH – Trường Đại học Công nghệ TP.HCM.</em></p>',
+	},
 	{
 		id: slug2,
 		slug: slug2,
