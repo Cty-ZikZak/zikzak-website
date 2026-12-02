@@ -2635,12 +2635,12 @@ a.zz-tile:hover {
 	.zz-mobile-nav.zz-lg {
 		display: block;
 		/* nằm đè lên trang, không chiếm chỗ trong bố cục (tránh khoảng trống lớn đầu trang khi menu đóng) */
-		position: absolute;
-		top: 100%;
+		position: fixed;
+		top: calc(14px + var(--hdr-h, 64px) + 10px); /* ngay dưới thanh menu (thanh menu luôn dính đầu màn hình) */
 		left: auto;
 		right: var(--zz-gutter, 16px); /* thanh menu luôn chiếm hết bề ngang dưới 1240px nên mép phải cách đúng một lề */
 		width: min(300px, calc(100% - 2 * var(--zz-gutter, 16px)));
-		margin: 10px 0 0;
+		margin: 0;
 		padding: 10px;
 		max-height: calc(100dvh - 120px);
 		--lg-r: 22px;
@@ -2748,7 +2748,7 @@ a.zz-tile:hover {
 
 	@keyframes zz-burger-ring {
 		0% { scale: 1; opacity: 0.9; }
-		100% { scale: 2.1; opacity: 0; }
+		100% { scale: 1.6; opacity: 0; }
 	}
 
 }
