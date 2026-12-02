@@ -8,11 +8,13 @@ import AnimatedLogo from '../components/AnimatedLogo.jsx';
 import Orb from '../components/Orb.jsx';
 import MascotOrb from '../components/MascotOrb.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Pen from '../components/Pen.jsx';
 import Band from '../components/Band.jsx';
 import ProgramChain from '../components/ProgramChain.jsx';
-import WhyZikZak from '../components/WhyZikZak.jsx';
+import CrayonBox from '../components/CrayonBox.jsx';
 import SchoolPartners from '../components/SchoolPartners.jsx';
-import AgePicker from '../components/AgePicker.jsx';
+import AgeSection from '../components/AgeSection.jsx';
+import ArtWall from '../components/ArtWall.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import Faq from '../components/Faq.jsx';
 import { ContactBlock } from './RegisterPage.jsx';
@@ -60,21 +62,13 @@ export default function HomePage() {
 			<Hero />
 			<InfoTicker items={tickerItems} />
 
-			<Band color="#FEF100" className="zz-band--solid">
-				<div className="zz-container">
-					<SectionHead
-						title={<>Chọn lớp theo <span className="zz-scribble" style={{ '--sc': 'var(--zz-cyan)' }}>độ tuổi</span></>}
-						lead="Chọn độ tuổi để xem chương trình phù hợp — từ bé mầm non đến học sinh ôn thi và người đi làm."
-					/>
-					<AgePicker />
-				</div>
-			</Band>
+			<AgeSection />
 
 			<section className="zz-section">
 				<div className="zz-container">
 					<SectionHead
 						eyebrow="Chương trình học"
-						title={<>Sáu con đường, một hành trình <span className="zz-scribble zz-signature">ZikZak</span></>}
+						title={<>Sáu con đường, một hành trình <Pen kind="swoosh" color="var(--zz-green)" className="zz-signature">ZikZak</Pen></>}
 						lead="Mỗi chương trình có một người bạn đồng hành — chọn điểm bắt đầu phù hợp với độ tuổi và mục tiêu."
 					/>
 					<ProgramChain items={programs} />
@@ -85,7 +79,7 @@ export default function HomePage() {
 				<div className="zz-container">
 					<SectionHead
 						eyebrow="Dành cho nhà trường"
-						title={<>Hợp đồng giảng dạy ngoại khoá <span className="zz-scribble">tại các trường</span></>}
+						title={<>Hợp đồng giảng dạy ngoại khoá <Pen kind="swoosh" color="var(--zz-blue)">tại các trường</Pen></>}
 						lead="ZikZak đồng hành cùng trường xây dựng chương trình, tổ chức lớp ngoại khoá và hoạt động nghệ thuật cho học sinh tại TP.HCM."
 					/>
 					<SchoolPartners />
@@ -94,16 +88,18 @@ export default function HomePage() {
 
 			<section className="zz-section">
 				<div className="zz-container">
-					<SectionHead eyebrow="Vì sao chọn ZikZak" title={<>Giáo dục sáng tạo, kiến thức <span className="zz-scribble zz-scribble--big" style={{ '--sc': 'var(--zz-green)' }}>thực chất</span></>} />
-					<WhyZikZak />
+					<SectionHead eyebrow="Vì sao chọn ZikZak" title={<>Giáo dục sáng tạo, kiến thức <Pen kind="circle" color="var(--zz-green)">thực chất</Pen></>} />
+					<CrayonBox />
 				</div>
 			</section>
+
+			<ArtWall />
 
 			<Band dark>
 				<div className="zz-container">
 					<SectionHead
 						eyebrow="Học viên nói gì"
-						title={<>Cùng <span className="zz-scribble zz-scribble--low">ZikZak</span> chinh phục giảng đường <span className="zz-scribble zz-scribble--low zz-scribble--cyan">Đại Học</span></>}
+						title={<>Cùng <Pen kind="swoosh" color="var(--zz-yellow)">ZikZak</Pen> chinh phục giảng đường <Pen kind="circle" color="var(--zz-cyan)">Đại Học</Pen></>}
 						lead="Những học viên của ZikZak đã đỗ vào các trường đại học danh tiếng."
 					/>
 					<Testimonials />

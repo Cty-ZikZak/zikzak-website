@@ -16,12 +16,13 @@ function Teeth({ position }) {
 	);
 }
 
-export default function Band({ color = 'var(--zz-yellow)', dark = false, decor = false, id, className = '', children }) {
+export default function Band({ color = 'var(--zz-yellow)', dark = false, decor = false, id, className = '', style, children, ...rest }) {
 	return (
 		<section
 			id={id}
 			className={['zz-band', dark ? 'zz-band--dark' : '', className].filter(Boolean).join(' ')}
-			style={{ '--band': color }}
+			style={{ '--band': color, ...style }}
+			{...rest}
 		>
 			<Teeth position="top" />
 			<Teeth position="bottom" />
