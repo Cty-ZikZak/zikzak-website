@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet';
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Link2 } from 'lucide-react';
 import SiteLayout from '../components/SiteLayout.jsx';
 import Reveal from '../components/Reveal.jsx';
+import AutoPlayVideo from '../components/AutoPlayVideo.jsx';
 import { NewsCard } from './NewsListPage.jsx';
 import { formatDate, useNews } from '../lib/news.js';
 import { sanitizeHtml } from '../lib/sanitize.js';
@@ -40,6 +41,23 @@ export default function NewsArticlePage() {
 	const { items, ok } = useNews();
 	const article = items.find((a) => a.slug === slug);
 	const html = useMemo(() => sanitizeHtml(article?.body), [article]);
+	// Chèn video: trong nội dung bài đặt một đoạn riêng `[[video]]` (hoặc `[[video 2]]` cho video thứ hai) tại chỗ muốn hiện video.
+	const parts = useMemo(() => {
+		const videos = article?.videos || [];
+		const pieces = html.split(/<p>\s*\[\[video(?:\s+(\d+))?\]\]\s*<\/p>/);
+		const out = [];
+
+		for (let i = 0; i < pieces.length; i += 2) {
+			out.push({ key: `h${i}`, html: pieces[i] });
+
+			if (i + 1 < pieces.length) {
+				const video = videos[Number(pieces[i + 1] || 1) - 1];
+				if (video) out.push({ key: `v${i}`, video });
+			}
+		}
+
+		return out;
+	}, [html, article]);
 	const related = items.filter((a) => a.slug !== slug).slice(0, 3);
 	const [zoom, setZoom] = useState(null);
 
@@ -82,7 +100,12 @@ export default function NewsArticlePage() {
 						<img src={article.cover} alt={article.title} decoding="async" />
 					</figure>
 
-					{html ? <div className="zz-prose" dangerouslySetInnerHTML={{ __html: html }} /> : null}
+					{parts.map((part, i) => (
+						<React.Fragment key={part.key || i}>
+							{part.html ? <div className="zz-prose" dangerouslySetInnerHTML={{ __html: part.html }} /> : null}
+							{part.video ? <AutoPlayVideo {...part.video} /> : null}
+						</React.Fragment>
+					))}
 
 					{article.gallery.length && article.showGallery !== false ? (
 						<section className="zz-article__gallery" aria-label="Hình ảnh">
