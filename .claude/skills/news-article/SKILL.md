@@ -15,6 +15,12 @@ HUTECH ghi thầy là "Họa sĩ Ngô Võ Phong Tiến – Giảng viên Khoa Tr
 - Giáo viên ZikZak khác đã biết: thầy Trần Thanh Trung. Không tự thêm tên/chức danh người khác khi chưa được cung cấp.
 - Người dùng gửi ảnh chụp bản thân ("đây là tôi") thì ghi đúng tên thầy trong chú thích, không nêu chức danh nếu không chắc.
 
+## 0b. Quy ước chữ viết của người dùng
+- Không dùng các từ "rạng rỡ", "rực rỡ" (trừ khi nằm trong nguyên văn người dùng cung cấp). "Tháng hành động vì trẻ em" không ghi kèm năm.
+- Viết hoa chữ cái đầu: "Cô" trước tên người (Cô Trần Minh Thúy) và "Chủ đầu tư".
+- Giới thiệu lãnh đạo nhà trường theo thứ tự: Chủ đầu tư, Hiệu trưởng, rồi Phó Hiệu trưởng. Không ghi "từ trái sang" khi thứ tự khác vị trí trong ảnh.
+- Người dùng gửi nhiều ảnh: dùng hết, xen giữa bài kèm chú thích; ngày diễn ra chưa biết thì hỏi hoặc ghi tháng.
+
 ## 1. Thu thập (hỏi tối thiểu, chỉ khi thiếu)
 Cần biết: **chuyện gì xảy ra, ai, khi nào, ở đâu**. Nếu thiếu thông tin quan trọng (tên trường, tên giải, ngày), hỏi MỘT lần gọn. Không bịa số liệu, tên người, tên giải, thứ hạng, trích dẫn. Chỗ nào không chắc thì bỏ, hoặc hỏi.
 Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ticker: true`) trừ khi người dùng bảo nháp / không lên dải.
