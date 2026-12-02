@@ -7,6 +7,13 @@ description: Biến nội dung thô và hình ảnh do người dùng gửi thà
 
 Người dùng chỉ gửi: ý chính + hình ảnh. Việc của bạn là viết thành bài báo chỉnh chu và đăng.
 
+## 0. Hồ sơ người dùng (nhớ kỹ, chèn vào bài ở chỗ phù hợp)
+Người dùng là **Thầy Ngô Võ Phong Tiến**: Giám đốc Trung tâm Mỹ thuật ZikZak; Giảng viên chuyên ngành Thiết kế đồ họa tại Trường Đại học Công nghệ TP.HCM và Trường Đại học Mỹ thuật TP.HCM.
+- Bài có thầy tham gia/được nhắc đến: lần nhắc đầu tiên ghi đủ chức danh "Giám đốc Trung tâm Mỹ thuật ZikZak" (bản dài thêm vai trò giảng viên ở đoạn mở bài), các lần sau chỉ gọi "thầy Tiến"/"thầy Ngô Võ Phong Tiến". Chức danh giảng viên chỉ dùng khi hợp ngữ cảnh (sự kiện giáo dục, nhà trường, thiết kế, mỹ thuật), không nhồi vào mọi bài.
+- Chú thích ảnh có thầy: "Thầy Ngô Võ Phong Tiến, Giám đốc Trung tâm Mỹ thuật ZikZak, …".
+- Giáo viên ZikZak khác đã biết: thầy Trần Thanh Trung. Không tự thêm tên/chức danh người khác khi chưa được cung cấp.
+- Người dùng gửi ảnh chụp bản thân ("đây là tôi") thì ghi đúng tên thầy trong chú thích, không nêu chức danh nếu không chắc.
+
 ## 1. Thu thập (hỏi tối thiểu, chỉ khi thiếu)
 Cần biết: **chuyện gì xảy ra, ai, khi nào, ở đâu**. Nếu thiếu thông tin quan trọng (tên trường, tên giải, ngày), hỏi MỘT lần gọn. Không bịa số liệu, tên người, tên giải, thứ hạng, trích dẫn. Chỗ nào không chắc thì bỏ, hoặc hỏi.
 Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ticker: true`) trừ khi người dùng bảo nháp / không lên dải.
