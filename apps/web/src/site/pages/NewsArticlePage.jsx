@@ -63,7 +63,7 @@ export default function NewsArticlePage() {
 
 	if (!article) {
 		return (
-			<SiteLayout title="Tin tức">
+			<SiteLayout plain title="Tin tức">
 				<section className="zz-section zz-section--tight">
 					<div className="zz-container zz-center">
 						<p className="zz-lead">{ok === null ? 'Đang tải bài viết…' : 'Không tìm thấy bài viết này.'}</p>
@@ -75,7 +75,7 @@ export default function NewsArticlePage() {
 	}
 
 	return (
-		<SiteLayout title={article.title} description={article.summary}>
+		<SiteLayout plain title={article.title} description={article.summary}>
 			<Helmet>
 				<meta property="og:type" content="article" />
 				<meta property="og:image" content={article.cover} />

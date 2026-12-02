@@ -31,7 +31,7 @@ export default function NewsListPage() {
 	const [first, ...rest] = items;
 
 	return (
-		<SiteLayout title="Tin tức" description="Tin tức, thành tích và hoạt động mới nhất của học viên và giáo viên ZikZak Art.">
+		<SiteLayout plain title="Tin tức" description="Tin tức, thành tích và hoạt động mới nhất của học viên và giáo viên ZikZak Art.">
 			<section className="zz-section zz-section--tight">
 				<div className="zz-container">
 					<SectionHead

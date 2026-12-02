@@ -16,11 +16,12 @@ const BLOBS = [
 
 const SITE_NAME = 'ZikZak Art';
 
-export default function SiteLayout({ title, description, children }) {
+// plain: nền gần trắng, không bong bóng trang trí (dùng cho trang tin tức, bài viết)
+export default function SiteLayout({ title, description, children, plain = false }) {
 	const fullTitle = title ? `${title} | ZikZak Art` : SITE_NAME;
 
 	return (
-		<div className="zz">
+		<div className={`zz${plain ? ' zz--plain' : ''}`}>
 			<Helmet>
 				<html lang="vi" />
 				<title>{fullTitle}</title>
@@ -34,14 +35,18 @@ export default function SiteLayout({ title, description, children }) {
 			</Helmet>
 
 			<div className="zz-backdrop" aria-hidden="true">
-				{BLOBS.map((b) => (
-					<span
-						key={b.c}
-						className="zz-backdrop__blob"
-						style={{ '--c': b.c, '--s': b.s, '--d': b.d, '--x': b.x, '--y': b.y, top: b.top, left: b.left }}
-					/>
-				))}
-				<span className="zz-backdrop__pattern" />
+				{plain ? null : (
+					<>
+						{BLOBS.map((b) => (
+							<span
+								key={b.c}
+								className="zz-backdrop__blob"
+								style={{ '--c': b.c, '--s': b.s, '--d': b.d, '--x': b.x, '--y': b.y, top: b.top, left: b.left }}
+							/>
+						))}
+						<span className="zz-backdrop__pattern" />
+					</>
+				)}
 			</div>
 
 			<SiteHeader />
