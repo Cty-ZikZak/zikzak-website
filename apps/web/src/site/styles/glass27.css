@@ -2697,9 +2697,10 @@ a.zz-tile:hover {
 		font-size: 11px;
 	}
 
+	/* mọi mục và tiêu đề nhóm thẳng một lề trái (không thụt vào) */
 	.zz-mobile-nav__group + a,
 	.zz-mobile-nav__group ~ .zz-mobile-nav__child {
-		padding-left: 18px;
+		padding-left: 12px;
 	}
 
 	.zz-mobile-nav .zz-btn {
