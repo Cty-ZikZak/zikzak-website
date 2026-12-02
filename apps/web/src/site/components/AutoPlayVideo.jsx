@@ -125,12 +125,12 @@ export default function AutoPlayVideo({ src, youtube, poster, caption, title = '
 
 	return (
 		<figure className="zz-video" ref={boxRef}>
-			<div className="zz-video__frame">
+			<div className="zz-video__frame" style={youtube ? { backgroundImage: `url(https://i.ytimg.com/vi/${youtube}/hqdefault.jpg)` } : undefined}>
 				{youtube ? (
 					<iframe
 						ref={mediaRef}
 						title={title}
-						src={`https://www.youtube-nocookie.com/embed/${youtube}?enablejsapi=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${youtube}`}
+						src={`https://www.youtube.com/embed/${youtube}?enablejsapi=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${youtube}&origin=${encodeURIComponent(window.location.origin)}`}
 						allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
 						allowFullScreen
 						onLoad={() => { if (visibleRef.current) startPlayback(); }}
@@ -147,6 +147,11 @@ export default function AutoPlayVideo({ src, youtube, poster, caption, title = '
 					</button>
 				) : null}
 			</div>
+			{youtube ? (
+				<p className="zz-video__alt">
+					Không xem được video? <a href={`https://www.youtube.com/watch?v=${youtube}`} target="_blank" rel="noopener noreferrer">Mở trên YouTube</a>
+				</p>
+			) : null}
 			{caption ? <figcaption>{caption}</figcaption> : null}
 		</figure>
 	);
