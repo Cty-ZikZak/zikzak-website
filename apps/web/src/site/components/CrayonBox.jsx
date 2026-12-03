@@ -111,8 +111,7 @@ function simulateRip(W, H) {
 	let free = null;
 
 	for (; t <= RIP.total; t += dt) {
-		let x; let y; let rotZ; let rotX = 0; let rotY = 0;
-		let curl = 0.03 + Math.min(0.06, Math.abs(w) * 0.12);
+		let x; let y; let rotZ; let rotX = 0;
 
 		if (t < RIP.hold) {
 			// giai đoạn treo: con lắc quanh đầu phải băng dính, có cản
@@ -132,7 +131,7 @@ function simulateRip(W, H) {
 				free = { x: pv.x - o.x, y: pv.y - o.y, vx: -w * r.y, vy: w * r.x, th, w, t0: t };
 			}
 			// rơi tự do: trọng lực, gió cản, quay chậm dần, bồng bềnh lắc ngang
-			free.vx += (-1.3 * free.vx + 900 * Math.sin(1.9 * (t - free.t0) + 0.6)) * dt; // gió thổi lệch từng đợt
+			free.vx += (-1.3 * free.vx) * dt;
 			free.vy += (RIP.g - 1.3 * free.vy) * dt;
 			free.w += (-1.4 * free.w) * dt;
 			free.x += free.vx * dt;
@@ -143,48 +142,12 @@ function simulateRip(W, H) {
 			y = free.y;
 			rotZ = free.th + 0.07 * Math.sin(s * 6);
 			rotX = 0.5 * Math.sin(s * 4.6) * Math.min(1, s * 3);
-			rotY = 1.9 * Math.sin(s * 3.3) * Math.min(1, s * 2.2); // giấy trở mình trong gió: lộ mặt sau
-			curl = 0.05 + 0.06 * Math.sin(s * 8 + 1) * Math.min(1, s * 3); // giấy cong theo nhịp gió
 		}
 
-		frames.push({ t, x, y, rotZ, rotX, rotY, curl });
+		frames.push({ t, x, y, rotZ, rotX });
 	}
 
 	return frames;
-}
-
-// Tờ giấy rơi được dựng lại thành các dải nối khớp nhau (mỗi dải một bản sao nội dung), để uốn cong được; mỗi dải có mặt sau trắng vân giấy.
-const STRIPS = 14;
-
-function buildBend(node, face) {
-	const W = face.offsetWidth;
-	const H = face.offsetHeight;
-	const w = W / STRIPS;
-	const root = document.createElement('div');
-	const strips = [];
-	let parent = root;
-
-	root.className = 'zz-bend';
-	for (let k = 0; k < STRIPS; k += 1) {
-		const strip = document.createElement('div');
-		const front = document.createElement('div');
-		const back = document.createElement('div');
-		const copy = face.cloneNode(true);
-
-		strip.className = 'zz-bend__strip';
-		strip.style.cssText = `left:${k === 0 ? 0 : w}px;width:${w}px;height:${H}px`;
-		front.className = 'zz-bend__win';
-		back.className = 'zz-bend__win is-back';
-		copy.classList.add('zz-bend__copy');
-		copy.style.cssText = `width:${W}px;height:${H}px;left:${-k * w}px`;
-		front.appendChild(copy);
-		strip.append(front, back);
-		parent.appendChild(strip);
-		strips.push(strip);
-		parent = strip;
-	}
-	node.appendChild(root);
-	return { root, strips };
 }
 
 function Paper({ b, leaving, onFlipped }) {
@@ -197,33 +160,20 @@ function Paper({ b, leaving, onFlipped }) {
 		if (!leaving || !node || typeof node.animate !== 'function') return undefined;
 		const face = node.querySelector('.zz-sheet__face');
 		const sim = simulateRip(face.offsetWidth, face.offsetHeight);
-		const { root, strips } = buildBend(node, face);
 		const total = RIP.total * 1000;
 		const fadeFrom = (RIP.total - RIP.fade) / RIP.total;
-		const pick = sim.filter((_, i) => i % 2 === 0);
-		const offs = pick.map((f) => Math.min(1, (f.t * 1000) / total));
-		const keys = pick.map((f) => ({
+		const keys = sim.filter((_, i) => i % 2 === 0).map((f) => ({
 			offset: Math.min(1, (f.t * 1000) / total),
-			transform: `translate(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px) rotate(${f.rotZ.toFixed(4)}rad)`,
+			transform: `perspective(1400px) translate(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px) rotate(${f.rotZ.toFixed(4)}rad) rotateX(${f.rotX.toFixed(4)}rad)`,
 			opacity: f.t / RIP.total > fadeFrom ? 1 - (f.t / RIP.total - fadeFrom) / (1 - fadeFrom) : 1,
 		}));
 		// khung cuối phải nằm đúng offset 1 và trong suốt: nếu thiếu, sau khi chạy xong tờ cũ hiện lại nguyên vẹn một nhịp rồi mới bị gỡ (chớp nội dung cũ)
 		keys[keys.length - 1].offset = 1;
 		keys[keys.length - 1].opacity = 0;
-		const opts = { duration: total, easing: 'linear', fill: 'forwards' };
-		const anim = node.animate(keys, opts);
-		const tilt = root.animate(pick.map((f, i) => ({
-			offset: offs[i],
-			transform: `perspective(1400px) rotateY(${f.rotY.toFixed(4)}rad) rotateX(${f.rotX.toFixed(4)}rad)`,
-		})), opts);
-		// mỗi khớp cong trễ nhịp hơn khớp trước một chút, tạo gợn sóng chạy dọc tờ giấy
-		const bends = strips.slice(1).map((el, k) => el.animate(pick.map((f, i) => ({
-			offset: offs[i],
-			transform: `rotateY(${pick[Math.max(0, i - (k + 1) * 2)].curl.toFixed(4)}rad)`,
-		})), opts));
+		const anim = node.animate(keys, { duration: total, easing: 'linear', fill: 'forwards' });
 
 		anim.onfinish = () => onFlipped?.();
-		return () => { anim.onfinish = null; [anim, tilt, ...bends].forEach((a) => a.cancel()); root.remove(); };
+		return () => { anim.onfinish = null; anim.cancel(); };
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [leaving]);
 
