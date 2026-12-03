@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet';
 import { useLocation } from 'react-router-dom';
 import SiteHeader from './SiteHeader.jsx';
@@ -16,6 +16,38 @@ export default function SiteLayout({ title, description, children, plain = false
 	const { pathname } = useLocation();
 	const rootRef = useRef(null);
 	usePauseOffscreen(rootRef);
+	const backdropRef = useRef(null);
+
+	// Gợn nước trên nền: nhẹ nhàng tự lan toả, mạnh hơn tại chỗ khi click/chạm
+	useEffect(() => {
+		const box = backdropRef.current;
+		if (plain || !box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+		const ring = (x, y, size, ms, opacity, delay = 0, strong = false) => {
+			if (box.childElementCount > 12) return;
+			const el = document.createElement('span');
+			el.className = `zz-ripple${strong ? ' zz-ripple--strong' : ''}`;
+			el.style.cssText = `left:${x}px;top:${y}px;--r:${size};--o:${opacity};animation-duration:${ms}ms;animation-delay:${delay}ms`;
+			el.addEventListener('animationend', () => el.remove(), { once: true });
+			box.appendChild(el);
+		};
+		const ambient = () => {
+			if (document.hidden) return;
+			ring(Math.random() * window.innerWidth, Math.random() * window.innerHeight, '46vmax', 8000, 0.55);
+		};
+		const onClick = (e) => {
+			ring(e.clientX, e.clientY, '78vmax', 1700, 1, 0, true);
+			ring(e.clientX, e.clientY, '62vmax', 1700, 0.75, 170, true);
+			ring(e.clientX, e.clientY, '46vmax', 1700, 0.5, 340, true);
+		};
+		const timer = setInterval(ambient, 4200);
+		ambient();
+		window.addEventListener('click', onClick);
+		return () => {
+			clearInterval(timer);
+			window.removeEventListener('click', onClick);
+		};
+	}, [plain]);
+
 	const fullTitle = title ? `${title} | ZikZak Art` : SITE_NAME;
 
 	return (
@@ -32,7 +64,7 @@ export default function SiteLayout({ title, description, children, plain = false
 				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 			</Helmet>
 
-			<div className="zz-backdrop" aria-hidden="true">
+			<div ref={backdropRef} className="zz-backdrop" aria-hidden="true">
 			</div>
 
 			<PenDefs />
