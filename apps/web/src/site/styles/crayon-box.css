@@ -55,6 +55,7 @@
 	position: absolute;
 	bottom: calc(var(--W) * 0.12);
 	left: var(--cx);
+	width: calc(var(--ph) * 0.364); /* cố định bề ngang: không để khe sát mép phải bị co lại (cây "ốm") */
 	height: var(--ph);
 	translate: -50% 0;
 }
@@ -63,6 +64,7 @@
 	position: relative;
 	display: block;
 	height: 100%;
+	width: 100%;
 	padding: 0;
 	border: 0;
 	background: none;
@@ -73,7 +75,7 @@
 
 .zz-crayon img {
 	display: block;
-	width: auto;
+	width: 100%; /* ảnh bốn cây hơi khác bề ngang (309–343px / 900px): ép chung một cỡ để cây nào cũng cân */
 	height: 100%;
 	user-select: none;
 	-webkit-user-drag: none;
