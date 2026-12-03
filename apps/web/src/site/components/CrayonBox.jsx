@@ -167,6 +167,9 @@ function Paper({ b, leaving, onFlipped }) {
 			transform: `perspective(1400px) translate(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px) rotate(${f.rotZ.toFixed(4)}rad) rotateX(${f.rotX.toFixed(4)}rad)`,
 			opacity: f.t / RIP.total > fadeFrom ? 1 - (f.t / RIP.total - fadeFrom) / (1 - fadeFrom) : 1,
 		}));
+		// khung cuối phải nằm đúng offset 1 và trong suốt: nếu thiếu, sau khi chạy xong tờ cũ hiện lại nguyên vẹn một nhịp rồi mới bị gỡ (chớp nội dung cũ)
+		keys[keys.length - 1].offset = 1;
+		keys[keys.length - 1].opacity = 0;
 		const anim = node.animate(keys, { duration: total, easing: 'linear', fill: 'forwards' });
 
 		anim.onfinish = () => onFlipped?.();
@@ -304,17 +307,17 @@ export default function CrayonBox() {
 
 				add(gap, ox + r.left - 2, y, WRITE_TILT, 0.5, 'ease-in-out');
 				wipe.push({ at, css: wipePoly(L, i, r.left - 2) });
-				// bút chạy đều tay dọc dòng (cùng tốc độ với nét chữ hiện ra), cao thấp trôi chậm không đều nhịp: hai sóng dài lệch nhau
+				// bút chạy đều tay dọc dòng (cùng tốc độ với nét chữ hiện ra), cao thấp gấp và gần nhau, không đều nhịp: ba sóng ngắn lệch nhau
 				const xa = ox + r.left - 2;
 				const span = r.right - r.left + 4;
-				const steps = Math.max(2, Math.round(span / 7));
+				const steps = Math.max(2, Math.round(span / 4));
 
 				for (let j = 1; j <= steps; j += 1) {
 					const d = (span * j) / steps + i * 37; // lệch pha giữa các dòng
-					const drift = 7.5 * Math.sin(d / 67 + 0.7) + 4.5 * Math.sin(d / 109 + 2.1) + 1.8 * Math.sin(d / 38 + 4);
-					const tilt = 2.2 * Math.sin(d / 91 + 1.4);
+					const drift = 3.4 * Math.sin(d / 6.3 + 0.7) + 2.1 * Math.sin(d / 4.4 + 2.1) + 1.1 * Math.sin(d / 9.7 + 4);
+					const tilt = 1.8 * Math.sin(d / 7.1 + 1.4);
 
-					add(dur / steps, xa + (span * j) / steps, y - 8 - drift, WRITE_TILT + tilt, 0.5, 'linear');
+					add(dur / steps, xa + (span * j) / steps, y - 6 - drift, WRITE_TILT + tilt, 0.5, 'linear');
 				}
 			});
 
