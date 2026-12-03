@@ -1774,13 +1774,20 @@ select.zz-input {
 }
 
 .zz-socials a {
-	--size: 44px;
+	transition: translate 0.2s ease, rotate 0.2s ease;
 }
+
+.zz-socials a:nth-child(odd) { rotate: -4deg; }
+.zz-socials a:nth-child(even) { rotate: 3deg; }
+.zz-socials a:hover { translate: 0 -3px; rotate: 0deg; }
 
 .zz-socials svg {
 	width: 20px;
 	height: 20px;
-	color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-socials a { transition: none; }
 }
 
 .zz-footer__bottom {
