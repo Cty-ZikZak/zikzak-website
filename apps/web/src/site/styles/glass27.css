@@ -2938,3 +2938,59 @@ a.zz-tile:hover {
 @media (prefers-reduced-motion: reduce) {
 	.zz-page-in { animation: none; }
 }
+
+/* ======================================================================
+   NÚT GỌI / ZALO (máy tính): viên kính lỏng trong vắt, biểu tượng màu thương hiệu nổi khối bên trong.
+   ====================================================================== */
+
+.zz-quick__btn {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0%) 55%, rgb(255 255 255 / 24%) 78%, rgb(255 255 255 / 50%) 100%),
+		linear-gradient(145deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 4%) 55%, rgb(255 255 255 / 16%));
+	-webkit-backdrop-filter: blur(3px) saturate(190%) brightness(1.08);
+	backdrop-filter: blur(3px) saturate(190%) brightness(1.08);
+	box-shadow:
+		inset 2.5px 2.5px 4px -1px rgb(255 255 255 / 100%),
+		inset -3px -3px 7px -1px rgb(0 225 255 / 50%),
+		inset 4px -2px 8px -3px rgb(255 230 0 / 38%),
+		inset 0 0 0 1px rgb(255 255 255 / 55%),
+		0 12px 22px -10px rgb(26 0 200 / 45%),
+		0 2px 5px rgb(26 0 200 / 12%);
+	transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.zz-quick__btn:hover { transform: translateY(-3px) scale(1.06); }
+.zz-quick__btn:active { transform: scale(0.92); }
+
+/* điểm phản chiếu cong ở nửa trên viên kính */
+.zz-quick__btn::before {
+	content: "";
+	position: absolute;
+	left: 14%;
+	right: 14%;
+	top: 5%;
+	height: 38%;
+	border-radius: 50% 50% 60% 60% / 80% 80% 40% 40%;
+	background: linear-gradient(180deg, rgb(255 255 255 / 80%), rgb(255 255 255 / 8%));
+	opacity: 0.65;
+	pointer-events: none;
+}
+
+/* biểu tượng nổi khối: viền sáng mép trên, bóng đổ xuống dưới như được đắp lên */
+.zz-quick .zz-quick__icon {
+	position: relative;
+	z-index: 1;
+	width: 30px;
+	height: 30px;
+	color: inherit;
+	filter:
+		drop-shadow(0 -1px 0 rgb(255 255 255 / 85%))
+		drop-shadow(0 2px 0 rgb(26 0 200 / 45%))
+		drop-shadow(0 6px 5px rgb(26 0 200 / 35%));
+}
