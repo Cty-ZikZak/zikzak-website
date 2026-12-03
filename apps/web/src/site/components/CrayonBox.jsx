@@ -70,8 +70,8 @@ const BENEFITS = [
 	},
 	{
 		id: 'lop-nho',
-		short: 'Lớp nhỏ',
-		title: 'Lớp nhỏ, kèm sát',
+		short: 'Đồng hành',
+		title: 'Đồng hành từng bạn',
 		text: 'Lớp thiếu nhi offline chia theo độ tuổi. Giáo viên góp ý cho từng bạn.',
 		color: brandColors.blue,
 		pen: brandColors.blue,

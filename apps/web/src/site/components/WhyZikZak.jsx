@@ -45,7 +45,7 @@ export default function WhyZikZak() {
 			<Reveal delay={90} className="zz-why__tile zz-why__tile--b zz-why__tile--dark zz-lg" style={{ '--c': brandColors.blue }}>
 				<div className="zz-why__main">
 					<span className="zz-why__no">02</span>
-					<h3>Lớp nhỏ, kèm sát</h3>
+					<h3>Đồng hành từng bạn</h3>
 					<p>{nb('Lớp thiếu nhi offline chia theo độ tuổi. Giáo viên góp ý cho từng bạn.')}</p>
 					<div className="zz-why__range" aria-label="Từ 6 đến 10 bé mỗi lớp">
 						<b>6</b><em>đến</em><b>10</b><span>bé mỗi lớp</span>
