@@ -11,6 +11,8 @@
 .zz-wall .zz-band__teeth--bottom { display: none; }
 .zz-wall { margin-bottom: calc(-1 * (var(--edge) + 8px)); }
 
+.zz-wall { overflow-x: clip; } /* tranh trượt ngang ra ngoài khung không làm trang rộng ra */
+
 .zz-wall__inner {
 	padding-inline: clamp(8px, 2vw, 28px);
 	max-width: 1480px;
@@ -126,18 +128,18 @@
 	animation: zz-pin-stick 1s cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
 }
 
-/* mép tranh bật lên trước (băng dính bị giật), rồi bay chéo lên và xoay đi */
+/* mép tranh bật lên trước (băng dính bị giật), rồi trượt ngang ra khỏi khung và xoay nhẹ; không bay lên/xuống để khỏi che các phần phía trên, dưới */
 @keyframes zz-pin-peel {
 	0% { rotate: var(--r, 0deg); translate: 0 var(--y, 0px); scale: 1; opacity: 1; }
 	22% { rotate: calc(var(--r, 0deg) + 7deg * var(--dir, 1)); translate: 0 calc(var(--y, 0px) - 10px); scale: 1.04; opacity: 1; }
-	100% { rotate: calc(var(--r, 0deg) + 42deg * var(--dir, 1)); translate: calc(34vw * var(--dir, 1)) -75vh; scale: 0.85; opacity: 0; }
+	100% { rotate: calc(var(--r, 0deg) + 16deg * var(--dir, 1)); translate: calc(70vw * var(--dir, 1)) calc(var(--y, 0px) + 6vh); scale: 0.92; opacity: 0; }
 }
 
-/* bay vào từ phía dưới, hạ xuống hơi lố rồi áp xuống như ấn tay dán */
+/* trượt vào ngang từ mép, áp xuống hơi lố rồi áp xuống như ấn tay dán */
 @keyframes zz-pin-stick {
-	0% { rotate: calc(var(--r, 0deg) - 38deg * var(--dir, 1)); translate: calc(-30vw * var(--dir, 1)) 60vh; scale: 1.3; opacity: 0; }
+	0% { rotate: calc(var(--r, 0deg) - 14deg * var(--dir, 1)); translate: calc(-70vw * var(--dir, 1)) calc(var(--y, 0px) + 4vh); scale: 1.12; opacity: 0; }
 	18% { opacity: 1; }
-	72% { rotate: calc(var(--r, 0deg) + 3deg * var(--dir, 1)); translate: 0 calc(var(--y, 0px) - 16px); scale: 1.07; opacity: 1; }
+	72% { rotate: calc(var(--r, 0deg) + 3deg * var(--dir, 1)); translate: 0 calc(var(--y, 0px) - 8px); scale: 1.05; opacity: 1; }
 	100% { rotate: var(--r, 0deg); translate: 0 var(--y, 0px); scale: 1; opacity: 1; }
 }
 
