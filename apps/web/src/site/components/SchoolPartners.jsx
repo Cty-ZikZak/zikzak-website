@@ -4,7 +4,8 @@ import { ArrowRight, BookOpen, Palette, Smile, Trophy } from 'lucide-react';
 import MascotOrb from './MascotOrb.jsx';
 import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
-import { partnerSchools, schoolLevels, schoolPillars } from '../data/site.js';
+import SchoolMap from './SchoolMap.jsx';
+import { schoolLevels, schoolPillars } from '../data/site.js';
 
 // Màu tên trường: các sắc thương hiệu đã làm đậm vừa đủ để đọc rõ trên nền xanh ngọc nhạt (xanh dương sáng, xanh lá, xanh ngọc đậm), không dùng xanh tím đậm của chữ cấp học
 const PILLAR_ICONS = [BookOpen, Smile, Trophy, Palette];
@@ -41,16 +42,7 @@ export default function SchoolPartners() {
 
 			<Reveal className="zz-school__partners">
 				<span className="zz-school__cap">Quý trường hợp tác cùng ZikZak</span>
-				<ul>
-					{partnerSchools.map((school) => (
-						<li key={`${school.level}-${school.name}`}>
-							<span className="zz-sch__level">{school.level}</span>
-							<strong className="zz-sch__name">{school.name}</strong>
-							<span className="zz-sch__district">{school.district}</span>
-						</li>
-					))}
-					<li className="is-more">và nhiều trường khác…</li>
-				</ul>
+				<SchoolMap />
 			</Reveal>
 
 			<div className="zz-center">
