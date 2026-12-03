@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Star } from 'lucide-react';
 import Pen from './Pen.jsx';
 import Reveal from './Reveal.jsx';
@@ -6,15 +6,18 @@ import { nb } from '../lib/text.js';
 import { brandColors } from '../data/site.js';
 import '../styles/crayon-box.css';
 
-// "Vì sao chọn ZikZak": bốn lợi ích là bốn cây sáp trong một hộp. Tự chuyển vòng quanh mãi mãi: cây sáp bay ra khỏi hộp, viết nội dung lên giấy rồi bay về.
+// "Vì sao chọn ZikZak": bốn lợi ích là bốn cây sáp trong một hộp. Tự chuyển vòng quanh mãi mãi: tờ giấy cũ lật sang phải, cây sáp bay ra khỏi hộp, viết lên tờ mới rồi bay về.
+// Chữ hiện ra đúng theo nét bút: cả bút và chữ chạy trên cùng một đồng hồ (Web Animations) và cùng một bộ toạ độ từng dòng chữ.
 // Bấm một cây thì chuyển ngay tới cây đó (rồi tiếp tục tự chạy).
 const img = (file) => `${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/brand/crayons/${file}`;
 const DWELL = 7500; // ms mỗi lợi ích (gồm cả lúc cây sáp bay và viết)
-const FLY = { in: 900, title: 1100, move: 300, text: 900, back: 1000 };
-const FLY_TOTAL = Object.values(FLY).reduce((a, b) => a + b, 0);
+// thời gian (ms) từng chặng: rút bút khỏi khe → bay tới giấy → viết tiêu đề → sang dòng chữ → viết → bay về → cắm vào khe
+const FLY = { out: 350, in: 700, title: 1100, move: 300, text: 1200, back: 900, drop: 400, line: 160 };
 // vị trí tâm bốn khe trong hộp (phần trăm bề ngang hộp)
 const SLOT_X = [14.5, 38.9, 61.7, 84.6];
-const LIFT = 0.22; // cây đang chọn nhô lên bằng ngần này chiều cao cây
+const HOVER = 0.45; // cây rút lên khỏi khe bằng ngần này chiều cao cây trước khi bay
+const CLIP = 0.22; // phần đáy hộp che chân bút, tính theo bề ngang hộp (khớp crayon-box.css)
+const PAD = 30; // chừa mép khi che/hiện chữ để không cắt nét
 const WRITE_TILT = 208; // góc cầm bút: đầu sáp chúc xuống, thân nghiêng sang phải
 const MATERIALS = ['Sáp màu', 'Màu nước', 'Màu poster', 'Chì', 'Thủ công', 'iPad'];
 const LEVELS = ['Starter', 'Junior', 'Master'];
@@ -105,16 +108,73 @@ const BENEFITS = [
 	},
 ];
 
+// các dòng chữ đang hiển thị của một phần tử (toạ độ so với góc trên trái phần tử)
+function lineRects(el) {
+	const origin = el.getBoundingClientRect();
+	const range = document.createRange();
+	const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+	const rows = [];
+
+	for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+		range.selectNodeContents(n);
+		[...range.getClientRects()].filter((r) => r.width > 1).forEach((r) => {
+			const row = rows.find((o) => Math.abs(o.top - r.top) < r.height * 0.5);
+			if (row) {
+				row.left = Math.min(row.left, r.left);
+				row.right = Math.max(row.right, r.right);
+				row.top = Math.min(row.top, r.top);
+				row.bottom = Math.max(row.bottom, r.bottom);
+			} else rows.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+		});
+	}
+
+	rows.sort((a, b) => a.top - b.top);
+	return {
+		origin,
+		w: origin.width,
+		h: origin.height,
+		rows: rows.map((r) => ({ left: r.left - origin.left, right: r.right - origin.left, top: r.top - origin.top, bottom: r.bottom - origin.top })),
+	};
+}
+
+// vùng đã "viết" tới điểm x của dòng i: mọi dòng phía trên hiện đủ, dòng i hiện tới x
+function wipePoly({ rows, w, h }, i, x) {
+	const n = rows.length;
+	const top = i === 0 ? -PAD : (rows[i - 1].bottom + rows[i].top) / 2;
+	const bot = i === n - 1 ? h + PAD : (rows[i].bottom + rows[i + 1].top) / 2;
+	return `polygon(${-PAD}px ${-PAD}px, ${w + PAD}px ${-PAD}px, ${w + PAD}px ${top}px, ${x}px ${top}px, ${x}px ${bot}px, ${-PAD}px ${bot}px)`;
+}
+
+function Paper({ b, leaving, onFlipped }) {
+	const { Extra } = b;
+	const done = onFlipped ? (e) => { if (e.target === e.currentTarget) onFlipped(); } : undefined;
+
+	return (
+		<div
+			className={`zz-sheet__paper${leaving ? ' is-leaving' : ''}`}
+			style={{ '--c': b.color, '--pen': b.pen }}
+			aria-hidden={leaving ? 'true' : undefined}
+			onAnimationEnd={leaving ? done : undefined}
+		>
+			<h3 className="zz-sheet__title">
+				<span className="zz-sheet__write"><Pen kind="swoosh" color={b.pen} delay={FLY.out + FLY.in + FLY.title}>{b.title}</Pen></span>
+			</h3>
+			<p className="zz-sheet__text">{nb(b.text)}</p>
+			<Extra />
+		</div>
+	);
+}
+
 export default function CrayonBox() {
 	const [activeId, setActiveId] = useState(BENEFITS[0].id);
 	const [inView, setInView] = useState(false);
 	const [started, setStarted] = useState(false);
 	const [flyingId, setFlyingId] = useState(null);
+	const [papers, setPapers] = useState([]); // tờ giấy đang hiện; tờ cũ (leaving) lật sang phải rồi bị bỏ
 	const rootRef = useRef(null);
 	const ghostRef = useRef(null);
 	const crayonRefs = useRef({});
-	const active = BENEFITS.find((b) => b.id === activeId);
-	const { Extra } = active;
+	const paperKey = useRef(0);
 
 	// chỉ chạy khi khu vực đang hiện trên màn hình
 	useEffect(() => {
@@ -123,7 +183,6 @@ export default function CrayonBox() {
 		if (!node || typeof IntersectionObserver === 'undefined') {
 			setInView(true);
 			setStarted(true);
-
 			return undefined;
 		}
 
@@ -133,71 +192,144 @@ export default function CrayonBox() {
 		}, { threshold: 0.2 });
 
 		observer.observe(node);
-
 		return () => observer.disconnect();
 	}, []);
+
+	// lần đầu hiện: đặt tờ giấy đầu tiên
+	useEffect(() => {
+		if (started) setPapers((p) => (p.length ? p : [{ k: ++paperKey.current, id: activeId }]));
+	}, [started, activeId]);
+
+	// đổi sang lợi ích khác: tờ hiện tại lật đi, tờ mới nằm bên dưới
+	const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+	const go = (id) => {
+		setActiveId(id);
+		setPapers((p) => {
+			const cur = p.find((x) => !x.leaving);
+			if (!cur || cur.id === id) return p;
+			return reduced()
+				? [{ k: ++paperKey.current, id }]
+				: [...p.filter((x) => !x.leaving).map((x) => ({ ...x, leaving: true })), { k: ++paperKey.current, id }];
+		});
+	};
 
 	// tự chuyển sang lợi ích kế tiếp, vòng lại mãi mãi; bấm chọn thì đồng hồ tính lại
 	useEffect(() => {
 		if (!inView) return undefined;
-
 		const t = setTimeout(() => {
 			const i = BENEFITS.findIndex((b) => b.id === activeId);
-
-			setActiveId(BENEFITS[(i + 1) % BENEFITS.length].id);
+			go(BENEFITS[(i + 1) % BENEFITS.length].id);
 		}, DWELL);
-
 		return () => clearTimeout(t);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeId, inView]);
 
-	// cây sáp bay ra khỏi hộp → viết tiêu đề và dòng chữ → bay về hộp
-	useEffect(() => {
+	// cây sáp rút khỏi khe → bay tới giấy → viết (chữ hiện theo nét bút) → bay về → cắm lại đúng khe
+	const liveKey = papers.find((x) => !x.leaving)?.k;
+
+	useLayoutEffect(() => {
 		const ghost = ghostRef.current;
 		const box = rootRef.current;
 		const crayon = crayonRefs.current[activeId];
+		const paper = box?.querySelector('.zz-sheet__paper:not(.is-leaving)');
 
-		if (!started || !ghost || !box || !crayon || typeof ghost.animate !== 'function') return undefined;
-		if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+		if (!liveKey || !ghost || !paper || !crayon || typeof ghost.animate !== 'function' || reduced()) return undefined;
 
-		const page = box.querySelector('.zz-sheet__page');
-		const title = box.querySelector('.zz-sheet__write');
-		const text = box.querySelector('.zz-sheet__text');
-
-		if (!page || !title || !text) return undefined;
-
-		const base = box.getBoundingClientRect();
-		const rel = (r) => ({ left: r.left - base.left, right: r.right - base.left, top: r.top - base.top, bottom: r.bottom - base.top });
-		const t = rel(title.getBoundingClientRect());
-		const x = rel(text.getBoundingClientRect());
-		// đầu cây khi cây đã nhô lên khỏi hộp (vị trí cây không bị dịch chuyển để đo đúng)
-		const slotRect = rel(crayon.parentElement.getBoundingClientRect());
-		const width = crayon.offsetWidth;
+		const title = paper.querySelector('.zz-sheet__write');
+		const text = paper.querySelector('.zz-sheet__text');
+		const extra = paper.lastElementChild;
+		const stage = box.getBoundingClientRect();
+		const slot = crayon.getBoundingClientRect();
+		const tray = crayon.parentElement.parentElement.getBoundingClientRect();
+		const clipY = tray.bottom - CLIP * tray.width; // mép che của hộp (khớp crayon-box.css)
 		const length = crayon.offsetHeight;
-		const home = { x: (slotRect.left + slotRect.right) / 2, y: slotRect.top - length * LIFT, r: 0, s: 1 };
+		const width = crayon.offsetWidth;
+		const cx = slot.left - stage.left + slot.width / 2;
+		const homeY = slot.top - stage.top;
+		const hiddenPx = Math.max(0, slot.bottom - clipY);
 
 		ghost.style.setProperty('--gw', `${width}px`);
 		ghost.style.setProperty('--gl', `${length}px`);
 
-		const pose = (x0, y0, r, s) => `translate(${x0}px, ${y0}px) rotate(${r}deg) scale(${s})`;
-		const baseY = t.bottom - 8;
-		const frames = [];
+		const pose = (x, y, r, sc) => `translate(${x}px, ${y}px) rotate(${r}deg) scale(${sc})`;
+		const keys = []; // chuyển động của bút: { at (ms), transform, easing }
+		const anims = [];
 		let at = 0;
-		const add = (ms, p, easing) => {
+		const add = (ms, x, y, r, sc, easing = 'ease-in-out') => {
 			at += ms;
-			frames.push({ offset: at / FLY_TOTAL, transform: pose(p.x, p.y, p.r, p.s), easing: easing || 'ease-in-out' });
+			keys.push({ at, transform: pose(x, y, r, sc), easing });
 		};
 
-		frames.push({ offset: 0, transform: pose(home.x, home.y, home.r, home.s), easing: 'cubic-bezier(0.3, 0.9, 0.4, 1)' });
-		add(FLY.in, { x: t.left - 2, y: baseY, r: WRITE_TILT, s: 0.5 });
-		add(FLY.title, { x: t.right, y: baseY - 2, r: WRITE_TILT, s: 0.5 }, 'linear');
-		add(FLY.move, { x: x.left, y: x.top + 14, r: WRITE_TILT, s: 0.5 });
-		add(FLY.text, { x: x.left + Math.min(x.right - x.left, 360) * 0.92, y: x.top + 14, r: WRITE_TILT, s: 0.5 }, 'linear');
-		add(FLY.back, home, 'cubic-bezier(0.5, 0, 0.7, 0.4)');
+		keys.push({ at: 0, transform: pose(cx, homeY, 0, 1), easing: 'linear' });
+		add(FLY.out, cx, homeY - length * HOVER, 0, 1, 'linear');
+		const hover = { x: cx, y: homeY - length * HOVER };
+		const outEnd = at;
 
-		const anim = ghost.animate(frames, { duration: FLY_TOTAL, fill: 'both' });
+		// viết một phần tử: bút chạy dọc từng dòng, chữ hiện theo đúng toạ độ ấy
+		const write = (el, total, lead) => {
+			const L = lineRects(el);
+			const ox = L.origin.left - stage.left;
+			const oy = L.origin.top - stage.top;
+			const sum = L.rows.reduce((a, r) => a + r.right - r.left, 0);
+			const wipe = [];
+
+			L.rows.forEach((r, i) => {
+				const dur = (total * (r.right - r.left)) / sum;
+				const y = oy + r.bottom - 6;
+				const gap = i === 0 ? lead : FLY.line;
+
+				add(gap, ox + r.left - 2, y, WRITE_TILT, 0.5, 'ease-in-out');
+				wipe.push({ at, css: wipePoly(L, i, r.left - 2) });
+				add(dur, ox + r.right + 2, y - 1, WRITE_TILT, 0.5, 'linear');
+				wipe.push({ at, css: wipePoly(L, i, i === L.rows.length - 1 ? L.w + PAD : r.right + 2) });
+				if (i < L.rows.length - 1) wipe.push({ at, css: wipePoly(L, i + 1, L.rows[i + 1].left - 2) });
+			});
+
+			const begin = wipe[0].at;
+			const dur = at - begin;
+			anims.push(el.animate(
+				wipe.map((k) => ({ offset: (k.at - begin) / dur, clipPath: k.css })),
+				{ delay: begin, duration: dur, easing: 'linear', fill: 'both' },
+			));
+		};
+
+		write(title, FLY.title, FLY.in);
+		write(text, FLY.text, FLY.move);
+		const written = at;
+
+		// bay lên trên khe của mình (cây dựng đứng, đầu sáp hướng lên), rồi hạ thẳng xuống cắm vào
+		add(FLY.back, hover.x, hover.y, 0, 1, 'cubic-bezier(0.45, 0, 0.55, 1)');
+		const dropStart = at;
+		add(FLY.drop, cx, homeY, 0, 1, 'linear');
+		const total = at;
+
+		// easing của một khung áp cho đoạn đi tới khung kế tiếp
+		const flight = ghost.animate(
+			keys.map((k, i) => ({ offset: k.at / total, transform: k.transform, easing: keys[i + 1]?.easing ?? 'linear' })),
+			{ duration: total, fill: 'both' },
+		);
+		anims.push(flight);
+
+		// phần chân bút nằm khuất trong hộp: bị che đúng như cây thật (che dần lúc rút ra và lúc cắm vào)
+		const f = Math.min(1, hiddenPx / (length * HOVER)); // chân bút ra khỏi mép che sau f phần đường rút lên
+		anims.push(ghost.animate([
+			{ offset: 0, clipPath: `inset(0 0 ${hiddenPx}px 0)` },
+			{ offset: (outEnd * f) / total, clipPath: 'inset(0 0 0 0)' },
+			{ offset: (dropStart + FLY.drop * (1 - f)) / total, clipPath: 'inset(0 0 0 0)' },
+			{ offset: 1, clipPath: `inset(0 0 ${hiddenPx}px 0)` },
+		], { duration: total, easing: 'linear', fill: 'both' }));
+
+		// phần hình minh hoạ hiện ra khi bút viết xong
+		if (extra && extra !== text) {
+			anims.push(extra.animate(
+				[{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+				{ delay: written, duration: 500, easing: 'ease-out', fill: 'both' },
+			));
+		}
+
 		ghost.style.visibility = 'visible';
 
-		// ảnh thật chỉ ẩn/hiện sau khi ảnh bay đã phủ đúng chỗ → hai ảnh luôn chồng khít, không có khung hình trống
+		// ảnh thật chỉ ẩn/hiện khi ảnh bay đã phủ đúng chỗ → hai ảnh luôn chồng khít, không có khung hình trống
 		let r1 = requestAnimationFrame(() => setFlyingId(activeId));
 		let r2 = 0;
 		const done = () => {
@@ -207,17 +339,19 @@ export default function CrayonBox() {
 			});
 		};
 
-		anim.onfinish = done;
+		flight.onfinish = done;
 
 		return () => {
-			anim.onfinish = null;
+			flight.onfinish = null;
 			cancelAnimationFrame(r1);
 			cancelAnimationFrame(r2);
-			anim.cancel();
+			anims.forEach((a) => a.cancel());
 			ghost.style.visibility = 'hidden';
 			setFlyingId(null);
 		};
-	}, [activeId, started]);
+	}, [liveKey, activeId]);
+
+	const active = BENEFITS.find((b) => b.id === activeId);
 
 	return (
 		<Reveal className="zz-crayons">
@@ -232,7 +366,7 @@ export default function CrayonBox() {
 									className={`zz-crayon${flyingId === b.id ? ' is-flying' : ''}`}
 									aria-pressed={b.id === activeId}
 									aria-label={b.title}
-									onClick={() => setActiveId(b.id)}
+									onClick={() => go(b.id)}
 								>
 									<img src={b.img} alt="" draggable={false} />
 								</button>
@@ -241,16 +375,15 @@ export default function CrayonBox() {
 					</div>
 				</div>
 
-				<div className="zz-sheet" aria-live="polite" style={{ '--c': active.color, '--pen': active.pen }}>
-					{started ? (
-						<div key={active.id} className="zz-sheet__page">
-							<h3 className="zz-sheet__title">
-								<span className="zz-sheet__write"><Pen kind="swoosh" color={active.pen} delay={FLY.in + FLY.title}>{active.title}</Pen></span>
-							</h3>
-							<p className="zz-sheet__text">{nb(active.text)}</p>
-							<Extra />
-						</div>
-					) : null}
+				<div className="zz-sheet" aria-live="polite">
+					{papers.map((p) => (
+						<Paper
+							key={p.k}
+							b={BENEFITS.find((b) => b.id === p.id)}
+							leaving={p.leaving}
+							onFlipped={() => setPapers((all) => all.filter((x) => x.k !== p.k))}
+						/>
+					))}
 				</div>
 
 				{/* cây sáp đang bay: đầu sáp ở gốc toạ độ để dễ đặt đúng chỗ viết */}
