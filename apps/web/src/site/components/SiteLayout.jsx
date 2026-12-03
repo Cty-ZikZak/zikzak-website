@@ -32,12 +32,12 @@ export default function SiteLayout({ title, description, children, plain = false
 		};
 		const ambient = () => {
 			if (document.hidden) return;
-			ring(Math.random() * window.innerWidth, Math.random() * window.innerHeight, '46vmax', 8000);
+			ring(Math.random() * window.innerWidth, Math.random() * window.innerHeight, '60vmax', 9000);
 		};
 		const onClick = (e) => {
-			ring(e.clientX, e.clientY, '78vmax', 1700, 0, true);
-			ring(e.clientX, e.clientY, '62vmax', 1700, 170, true);
-			ring(e.clientX, e.clientY, '46vmax', 1700, 340, true);
+			ring(e.clientX, e.clientY, '100vmax', 2400, 0, true);
+			ring(e.clientX, e.clientY, '80vmax', 2400, 200, true);
+			ring(e.clientX, e.clientY, '60vmax', 2400, 400, true);
 		};
 		const timer = setInterval(ambient, 4200);
 		ambient();
