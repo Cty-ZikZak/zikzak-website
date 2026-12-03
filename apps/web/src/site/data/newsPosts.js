@@ -11,6 +11,7 @@ const slug2 = 'ky-niem-20-nam-truong-mam-non-mat-troi-be-con';
 const slug3 = 'hutech-career-compass-2027-tap-1';
 const slug4 = 'net-ve-xanh-mam-non-co-giang';
 const slug5 = 'be-ve-sang-tao-cung-bitex-mai-ha-anh';
+const slug6 = 'mam-non-30-4-bitex-giai-nhat-giai-nhi';
 const slug1 = 'huong-ung-thang-hanh-dong-vi-tre-em-2026';
 
 // Hàng ảnh cạnh nhau: figureRow(slug, [[tên ảnh, chú thích], ...])
@@ -91,5 +92,19 @@ export const newsPosts = [
 		showGallery: false,
 		date: '2026-05-13',
 		body: '<p>Sáng ngày 13/5/2026, học sinh các cơ sở giáo dục mầm non phường Bến Thành tham gia <strong>Ngày hội “Bé vẽ sáng tạo cùng Bitex”</strong> dành cho giáo dục mầm non Thành phố, năm học 2025 – 2026, do Sở Giáo dục và Đào tạo TP. Hồ Chí Minh tổ chức. Các bé đã xuất sắc mang về nhiều giải cao, trong đó có <strong>Giải Ba cấp Thành phố</strong> của bé Mai Hà Anh, học viên nhỏ của ZikZak.</p>' + figure(slug5, '02.jpg', 'Các bé giới thiệu tác phẩm của mình tại ngày hội.') + '<h2>Ngày hội Bé vẽ sáng tạo cùng Bitex</h2><p>Đây là sân chơi mỹ thuật dành cho các bé mầm non trên toàn Thành phố, được tổ chức lần thứ V trong năm học 2025 – 2026, với sự đồng hành tổ chức và tài trợ của Bitex và Smart Kids. Tại ngày hội, các bé được tự do thể hiện óc sáng tạo, trí tưởng tượng và tình yêu dành cho thiên nhiên, cuộc sống qua những bức tranh đầy màu sắc.</p>' + figure(slug5, '03.jpg', 'Niềm vui của các bé và cô giáo Trường Mầm non Nguyễn Thái Bình tại Ngày hội Bé vẽ sáng tạo cùng Bitex.') + '<h2>Giải Ba cấp Thành phố của bé Mai Hà Anh</h2><p>Trong số các bé của phường Bến Thành, <strong>bé Mai Hà Anh</strong> – lớp Chồi 1, Trường Mầm non Nguyễn Thái Bình – đã xuất sắc giành <strong>Giải Ba cấp Thành phố</strong> tại hội thi. Đó là thành quả của sự yêu thích hội họa, sự chăm chỉ của bé cùng sự đồng hành của quý Cô giáo và gia đình.</p>' + figureRow(slug5, [['01.jpg', 'Bé Mai Hà Anh (Trường Mầm non Nguyễn Thái Bình) tại Ngày hội Bé vẽ sáng tạo cùng Bitex.'], ['04.jpg', 'Các bé và cô giáo chụp ảnh lưu niệm tại ngày hội.']]) + '<h2>Những khoảnh khắc đáng nhớ</h2><p>Bên cạnh những tác phẩm, ngày hội còn để lại nhiều khoảnh khắc vui nhộn khi các bé chụp ảnh cùng thầy cô, khách mời và chú khủng long xanh – linh vật của chương trình.</p>' + figureRow(slug5, [['05.jpg', 'Bé Trường Mầm non Nguyễn Thái Bình vui vẻ tại ngày hội.'], ['06.jpg', 'Các bé vui vẻ sáng tạo cùng ngày hội.']]) + '<p><strong>Thầy Ngô Võ Phong Tiến</strong>, Giám đốc Trung tâm Mỹ thuật ZikZak, xin chúc mừng bé Mai Hà Anh và các bạn nhỏ đã tham gia ngày hội. Chúc các con luôn giữ niềm vui vẽ tranh, tiếp tục sáng tạo và gặt hái thêm nhiều thành công!</p><p><em>Nguồn thông tin ngày hội: Cột cờ Thủ Ngữ – phường Bến Thành, TP. Hồ Chí Minh.</em></p>',
+	},
+	{
+		id: slug6,
+		slug: slug6,
+		title: 'Mầm non 30/4 giành Giải Nhất, Giải Nhì “Bé vẽ sáng tạo cùng Bitex”',
+		tag: 'Chúc mừng',
+		summary: 'Hai bé Trần Phúc An và Lăng Phương Nghi của Trường Mầm non 30/4 (phường Sài Gòn) đạt Giải Nhất và Giải Nhì tại Hội thi “Bé vẽ sáng tạo cùng Bitex” cấp Thành phố.',
+		cover: img(slug6, 'cover.jpg'),
+		gallery: ['01.jpg', '02.jpg'].map((f) => img(slug6, f)),
+		color: '#FFE600',
+		inTicker: true,
+		showGallery: false,
+		date: '2026-05-13',
+		body: '<p>Sáng ngày 13/5/2026, tại Hội thi <strong>“Bé vẽ sáng tạo cùng Bitex”</strong> cấp Thành phố năm học 2025 – 2026 do Sở Giáo dục và Đào tạo TP. Hồ Chí Minh tổ chức, hai học sinh đại diện <strong>Trường Mầm non 30/4</strong> (phường Sài Gòn) – trường đối tác của ZikZak – đã tự tin tham gia và mang về những giải cao đáng tự hào: <strong>Giải Nhất</strong> và <strong>Giải Nhì</strong>.</p>' + figure(slug6, '01.jpg', 'Các bé say sưa sáng tạo tại hội thi.') + '<h2>Hai bạn nhỏ tỏa sáng bằng những nét vẽ hồn nhiên</h2><ul><li><strong>Bé Trần Phúc An</strong> – lớp Chồi 1: <strong>Giải Nhất bảng B</strong> (4 – 5 tuổi) với tác phẩm <em>“Bé cưỡi cá đi chơi”</em>. Bức tranh mở ra thế giới tuổi thơ ngộ nghĩnh, bay bổng với hình ảnh đáng yêu, màu sắc tươi sáng và ý tưởng sáng tạo.</li><li><strong>Bé Lăng Phương Nghi</strong> – lớp Lá 1: <strong>Giải Nhì bảng C</strong> (5 – 6 tuổi) với tác phẩm <em>“Em yêu thành phố của em”</em>. Qua từng nét vẽ hồn nhiên, bé thể hiện tình yêu quê hương và niềm tự hào về thành phố thân thương bằng góc nhìn trong trẻo của tuổi thơ.</li></ul>' + figureRow(slug6, [['02.jpg', 'Các bé tập trung sáng tạo tại hội thi.'], ['03.jpg', 'Các bé vui vẻ sáng tạo cùng hội thi.']]) + '<h2>Sân chơi nghệ thuật cho các bé mầm non</h2><p>Hội thi không chỉ là sân chơi nghệ thuật bổ ích dành cho thiếu nhi mà còn là dịp để các bé mạnh dạn thể hiện cảm xúc, nuôi dưỡng tư duy sáng tạo và phát triển năng khiếu thẩm mỹ ngay từ những năm đầu đời.</p>' + figure(slug6, '04.jpg', 'Các bé làm bài thi trong không khí vui tươi.') + '<p>Thành tích này là niềm vui, niềm tự hào của gia đình, giáo viên và tập thể Trường Mầm non 30/4, đồng thời là động lực để nhà trường tiếp tục xây dựng môi trường học tập tích cực, thân thiện, giúp trẻ phát triển toàn diện về trí tuệ, cảm xúc và kỹ năng.</p><p><strong>Thầy Ngô Võ Phong Tiến</strong>, Giám đốc Trung tâm Mỹ thuật ZikZak, xin chúc mừng hai bé Trần Phúc An và Lăng Phương Nghi cùng quý Cô giáo Trường Mầm non 30/4. Chúc các con luôn giữ niềm vui vẽ tranh và gặt hái thêm nhiều thành công!</p><p><em>Nguồn thông tin hội thi: Phường Sài Gòn – Hội tụ và Tỏa sáng.</em></p>',
 	},
 ];
