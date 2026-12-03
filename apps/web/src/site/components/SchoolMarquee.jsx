@@ -1,11 +1,10 @@
 import React from 'react';
 import { partnerSchools } from '../data/site.js';
 
-const LEVEL_SHORT = { 'Mầm non': 'MN', 'Tiểu học': 'TH' };
-const FILLS = ['#fff', 'var(--zz-yellow)', '#fff', 'var(--zz-cyan)', '#fff', 'var(--zz-green)'];
+const FILLS = ['#fff', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
 const SPARKS = ['#ff5bd6', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
 
-const names = partnerSchools.map((s) => `${LEVEL_SHORT[s.level] || ''} ${s.name}`.trim().toLocaleUpperCase('vi'));
+const items = partnerSchools.map((s) => ({ level: s.level.toLocaleUpperCase('vi'), name: s.name.toLocaleUpperCase('vi') }));
 
 const Spark = ({ color }) => (
 	<svg className="zz-marquee__spark" viewBox="0 0 24 24" aria-hidden="true">
@@ -13,18 +12,19 @@ const Spark = ({ color }) => (
 	</svg>
 );
 
-// Hai dải tên trường chạy ngược chiều: dải trên chữ đặc nhiều màu, dải dưới chữ viền; ngăn cách bằng ngôi sao lấp lánh.
-function Row({ list, outline, reverse }) {
-	const items = [...list, ...list];
-
+// Hai dải tên trường chạy ngược chiều: "MẦM NON" chữ viền, tên trường chữ đặc nhiều màu; ngăn cách bằng ngôi sao lấp lánh.
+function Row({ list, reverse }) {
 	return (
-		<div className={`zz-marquee__row${reverse ? ' is-reverse' : ''}${outline ? ' is-outline' : ''}`} aria-hidden="true">
+		<div className={`zz-marquee__row${reverse ? ' is-reverse' : ''}`} aria-hidden="true">
 			<div className="zz-marquee__track">
 				{[0, 1].map((copy) => (
 					<div className="zz-marquee__set" key={copy}>
-						{items.map((name, i) => (
-							<React.Fragment key={`${name}-${i}`}>
-								<span className="zz-marquee__word" style={outline ? undefined : { color: FILLS[i % FILLS.length] }}>{name}</span>
+						{[...list, ...list].map((item, i) => (
+							<React.Fragment key={`${item.level}-${item.name}-${i}`}>
+								<span className="zz-marquee__item">
+									<span className="zz-marquee__level">{item.level}</span>
+									<span className="zz-marquee__word" style={{ color: FILLS[i % FILLS.length] }}>{item.name}</span>
+								</span>
 								<Spark color={SPARKS[i % SPARKS.length]} />
 							</React.Fragment>
 						))}
@@ -36,12 +36,13 @@ function Row({ list, outline, reverse }) {
 }
 
 export default function SchoolMarquee() {
-	const rotated = [...names.slice(Math.ceil(names.length / 2)), ...names.slice(0, Math.ceil(names.length / 2))];
+	const half = Math.ceil(items.length / 2);
+	const rotated = [...items.slice(half), ...items.slice(0, half)];
 
 	return (
 		<div className="zz-marquee" role="img" aria-label={`Các trường hợp tác: ${partnerSchools.map((s) => s.name).join(', ')}`}>
-			<Row list={names} />
-			<Row list={rotated} outline reverse />
+			<Row list={items} />
+			<Row list={rotated} reverse />
 		</div>
 	);
 }
