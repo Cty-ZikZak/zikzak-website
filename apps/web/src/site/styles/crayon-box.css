@@ -70,7 +70,6 @@
 	background: none;
 	cursor: pointer;
 	transform-origin: 50% 100%;
-	transition: translate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
 .zz-crayon img {
@@ -81,7 +80,6 @@
 	-webkit-user-drag: none;
 }
 
-.zz-crayon:hover { translate: 0 calc(var(--ph) * -0.05); }
 .zz-crayon:focus-visible { outline-offset: 4px; }
 
 /* ---------- tờ giấy ---------- */
@@ -265,6 +263,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.zz-crayon { transition: none; }
 	.zz-crayon[aria-pressed="true"] { translate: 0 calc(var(--ph) * -0.22); } /* không có chuyển động: chỉ nhô cây đang chọn lên */
 }
