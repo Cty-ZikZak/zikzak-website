@@ -147,37 +147,6 @@
 	will-change: transform, opacity;
 }
 
-/* tờ rơi: nội dung gốc ẩn đi, thay bằng các dải uốn được (xem buildBend) */
-.zz-sheet__paper.is-leaving > .zz-sheet__face { visibility: hidden; }
-
-.zz-bend { position: absolute; inset: 0; transform-style: preserve-3d; }
-
-.zz-bend__strip { position: absolute; top: 0; transform-origin: 0 50%; transform-style: preserve-3d; }
-
-.zz-bend__win {
-	position: absolute;
-	inset: 0 -0.5px 0 0;
-	overflow: hidden;
-	backface-visibility: hidden;
-}
-
-/* mặt sau tờ giấy: trắng ngà vân giấy, hơi tối hơn mặt trước */
-.zz-bend__win.is-back {
-	transform: rotateY(180deg);
-	background: var(--paper-grain), linear-gradient(90deg, #f1ebdb, #f7f2e4 50%, #ebe4d2);
-}
-
-.zz-bend__copy { position: absolute !important; top: 0; visibility: visible; }
-
-/* bóng mờ chạy dọc giúp thấy độ cong */
-.zz-bend__win:not(.is-back)::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(90deg, rgb(40 20 90 / 0%), rgb(40 20 90 / 9%));
-	pointer-events: none;
-}
-
 
 .zz-sheet__title .zz-pen { white-space: normal; } /* tiêu đề dài thì xuống dòng, không đẩy rộng tờ giấy */
 
