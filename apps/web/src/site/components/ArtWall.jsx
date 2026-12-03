@@ -92,7 +92,7 @@ export default function ArtWall() {
 	if (slots.length === 0) return null;
 
 	return (
-		<Band color="#FBF4E2" className="zz-band--solid zz-wall">
+		<Band color="var(--zz-yellow)" className="zz-band--solid zz-wall">
 			<div ref={wallRef} className="zz-wall__inner">
 				<h2 className="zz-wall__title">
 					<span>Góc trưng bày</span>

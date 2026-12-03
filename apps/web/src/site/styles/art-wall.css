@@ -102,9 +102,9 @@
 	clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
 }
 
-.zz-wall__cell:nth-child(even) .zz-pin { --bd: var(--zz-yellow); }
+.zz-wall__cell:nth-child(even) .zz-pin { --bd: var(--zz-green); }
 .zz-wall__cell:nth-child(3n) .zz-pin { --bd: var(--zz-pink, #ff7eb6); }
-.zz-wall__cell:nth-child(even) .zz-pin::before { background: color-mix(in srgb, var(--zz-yellow) 70%, rgb(255 255 255 / 40%)); }
+.zz-wall__cell:nth-child(even) .zz-pin::before { background: color-mix(in srgb, var(--zz-green) 70%, rgb(255 255 255 / 40%)); }
 
 .zz-pin:hover {
 	rotate: 0deg;
