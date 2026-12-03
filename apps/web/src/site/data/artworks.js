@@ -17,8 +17,8 @@ const files = [
 	['img_5441-UKD0uZyOlK2QnpSQ.JPEG'],
 ];
 
-// Tranh học viên đã cắt riêng phần tranh, lưu trong website (public/artworks/01.webp … 20.webp), hiện ở Góc trưng bày và thư viện tranh.
-const LOCAL_COUNT = 20;
+// Tranh học viên nguyên ảnh học viên cầm tranh, lưu trong website (public/artworks/01.webp … 40.webp), hiện ở Góc trưng bày và thư viện tranh.
+const LOCAL_COUNT = 40;
 const localArtworks = Array.from({ length: LOCAL_COUNT }, (_, index) => {
 	const src = `${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/artworks/${String(index + 1).padStart(2, '0')}.webp`;
 
