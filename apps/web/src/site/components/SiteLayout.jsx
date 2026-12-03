@@ -22,22 +22,22 @@ export default function SiteLayout({ title, description, children, plain = false
 	useEffect(() => {
 		const box = backdropRef.current;
 		if (plain || !box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-		const ring = (x, y, size, ms, opacity, delay = 0, strong = false) => {
+		const ring = (x, y, size, ms, delay = 0, strong = false) => {
 			if (box.childElementCount > 12) return;
 			const el = document.createElement('span');
 			el.className = `zz-ripple${strong ? ' zz-ripple--strong' : ''}`;
-			el.style.cssText = `left:${x}px;top:${y}px;--r:${size};--o:${opacity};animation-duration:${ms}ms;animation-delay:${delay}ms`;
+			el.style.cssText = `left:${x}px;top:${y}px;--r:${size};animation-duration:${ms}ms;animation-delay:${delay}ms`;
 			el.addEventListener('animationend', () => el.remove(), { once: true });
 			box.appendChild(el);
 		};
 		const ambient = () => {
 			if (document.hidden) return;
-			ring(Math.random() * window.innerWidth, Math.random() * window.innerHeight, '46vmax', 8000, 0.55);
+			ring(Math.random() * window.innerWidth, Math.random() * window.innerHeight, '46vmax', 8000);
 		};
 		const onClick = (e) => {
-			ring(e.clientX, e.clientY, '78vmax', 1700, 1, 0, true);
-			ring(e.clientX, e.clientY, '62vmax', 1700, 0.75, 170, true);
-			ring(e.clientX, e.clientY, '46vmax', 1700, 0.5, 340, true);
+			ring(e.clientX, e.clientY, '78vmax', 1700, 0, true);
+			ring(e.clientX, e.clientY, '62vmax', 1700, 170, true);
+			ring(e.clientX, e.clientY, '46vmax', 1700, 340, true);
 		};
 		const timer = setInterval(ambient, 4200);
 		ambient();
