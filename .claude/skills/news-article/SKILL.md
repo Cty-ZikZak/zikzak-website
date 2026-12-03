@@ -42,6 +42,7 @@ Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ti
 - Chú thích ảnh: chỉ ghi tên người, ngày, địa điểm khi người dùng đã cung cấp hoặc đọc được rõ trong ảnh/giấy tờ. Ảnh nào chưa có thông tin thì chỉ ghi chung, ví dụ "Các bé vui vẻ sáng tạo cùng hội thi…", "Khoảnh khắc đẹp trong buổi lễ"; không đoán ai là ai.
 - Trang bài tự giới hạn chiều cao ảnh (680px) nên ảnh dọc không kéo dài bài. Ảnh bìa ưu tiên ảnh ngang, nhiều người, đủ sáng.
 - Nhận diện trường qua đồng phục (người dùng xác nhận): bé mặc áo vàng = học sinh Trường Mầm non Nguyễn Thái Bình. Người dùng nói "không cần bổ sung tên" thì giữ chú thích chung, chỉ ghi tên trường khi đã xác nhận được.
+- Bé Trần Phúc An (Mầm non 30/4, Giải Nhất bảng B Bitex) mặc váy vàng trong ảnh lễ chúc mừng tại trường.
 - Nhiều ảnh dọc cùng loại (giấy chứng nhận, tranh…): đặt cạnh nhau bằng `figureRow(slug, [[file, chú thích], ...])` trong `newsPosts.js` thay vì từng ảnh chiếm cả bề ngang. Ảnh chụp màn hình bài đăng nguồn chỉ dùng làm tư liệu, không đưa vào bài.
 
 ## 3b. Video trong bài (tự phát khi người xem kéo tới)
