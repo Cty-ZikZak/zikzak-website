@@ -88,7 +88,7 @@ export default function HomePage() {
 
 			<section className="zz-section">
 				<div className="zz-container">
-					<SectionHead eyebrow="Vì sao chọn ZikZak" title={<>Giáo dục <Pen kind="circle" color="var(--zz-blue)">sáng tạo</Pen>, kiến thức <Pen kind="swoosh" color="var(--zz-green)">thực chất</Pen></>} />
+					<SectionHead eyebrow="Vì sao chọn ZikZak" title={<>Giáo dục <Pen kind="circle" color="var(--zz-yellow)">sáng tạo</Pen>, kiến thức <Pen kind="swoosh" color="var(--zz-green)">thực chất</Pen></>} />
 					<CrayonBox />
 				</div>
 			</section>
