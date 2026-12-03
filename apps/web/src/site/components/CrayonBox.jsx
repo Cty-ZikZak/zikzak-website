@@ -8,8 +8,8 @@ import '../styles/crayon-box.css';
 
 // "Vì sao chọn ZikZak": bốn lợi ích là bốn cây sáp trong một hộp. Tự chuyển vòng quanh mãi mãi: cây sáp bay ra khỏi hộp, viết nội dung lên giấy rồi bay về.
 // Bấm một cây thì chuyển ngay tới cây đó (rồi tiếp tục tự chạy).
-const DWELL = 9500; // ms mỗi lợi ích (gồm cả lúc cây sáp bay và viết)
-const FLY = { in: 700, title: 800, move: 250, text: 650, back: 700 };
+const DWELL = 6500; // ms mỗi lợi ích (gồm cả lúc cây sáp bay và viết)
+const FLY = { in: 450, title: 550, move: 160, text: 420, back: 450 };
 const FLY_TOTAL = Object.values(FLY).reduce((a, b) => a + b, 0);
 const WRITE_TILT = 208; // góc cầm bút: đầu sáp chúc xuống, thân nghiêng sang phải
 const MATERIALS = ['Sáp màu', 'Màu nước', 'Màu poster', 'Chì', 'Thủ công', 'iPad'];
