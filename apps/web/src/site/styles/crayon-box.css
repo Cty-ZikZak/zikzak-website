@@ -83,10 +83,25 @@
 .zz-crayon:focus-visible { outline-offset: 4px; }
 
 /* ---------- tờ giấy ---------- */
+/* vân giấy: hạt mịn + thớ sợi mờ, vẽ bằng SVG nhiễu nên không tốn ảnh */
+.zz-sheet {
+	--paper-grain:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+
 .zz-sheet {
 	position: relative;
 	display: grid;
 	min-height: 400px;
+}
+
+/* bản vô hình chỉ để giữ cho mọi tờ giấy cùng cao */
+.zz-sheet__sizer {
+	grid-area: 1 / 1;
+	display: grid;
+	visibility: hidden;
+	pointer-events: none;
 }
 
 /* mỗi lợi ích một tờ giấy (mặt trước + mặt sau); tờ cũ lật sang phải quanh gáy ở mép phải để lộ tờ mới bên dưới */
@@ -102,7 +117,7 @@
 	gap: 18px;
 	align-content: start;
 	padding: clamp(26px, 3.4vw, 48px);
-	background: #fffdf7;
+	background: var(--paper-grain), radial-gradient(120% 90% at 30% 0%, #fffefb, #fffdf7 55%, #f8f3e6);
 	border-radius: 6px;
 	box-shadow: 0 2px 3px rgb(20 10 90 / 10%), 0 26px 40px -16px rgb(20 10 90 / 36%);
 }
@@ -121,52 +136,83 @@
 	clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
 }
 
-/* mặt sau tờ giấy: chỉ thấy khi tờ đã lật quá nửa */
-.zz-sheet__back {
+/* tờ giấy mềm khi lật: các dải nối nhau từ gáy phải, mỗi khớp uốn nhẹ (dựng bằng JS, xem buildBend) */
+.zz-bend {
 	position: absolute;
 	inset: 0;
-	display: none;
-	border-radius: 6px;
-	background: linear-gradient(270deg, #f4efe0, #fffdf7 55%);
-	box-shadow: 0 2px 3px rgb(20 10 90 / 10%), 0 26px 40px -16px rgb(20 10 90 / 36%);
-	transform: rotateY(180deg);
+	transform-style: preserve-3d;
 }
 
-/* bóng đổ lên giấy khi lật: tối dần khi giấy dựng lên, sáng lại khi nằm xuống mặt sau */
-.zz-sheet__face::after,
-.zz-sheet__back::after {
+.zz-bend__strip {
+	position: absolute;
+	top: 0;
+	transform-style: preserve-3d;
+	transform-origin: 100% 50%;
+}
+
+.zz-bend__strip.is-joint { animation: zz-joint 1.5s cubic-bezier(0.45, 0.05, 0.4, 1) both; }
+
+.zz-bend__win {
+	position: absolute;
+	top: 0;
+	right: -0.5px;
+	height: 100%;
+	overflow: hidden;
+	backface-visibility: hidden;
+	background: #fffdf7;
+}
+
+/* bóng đổ dưới cả tờ (một lớp riêng để không lộ vạch ở chỗ nối giữa các dải) */
+.zz-bend__shadow {
+	position: absolute;
+	inset: 0;
+	border-radius: 6px;
+	box-shadow: 0 2px 3px rgb(20 10 90 / 10%), 0 26px 40px -16px rgb(20 10 90 / 36%);
+	transform: translateZ(-1px);
+}
+
+.zz-bend__win.is-back {
+	transform: rotateY(180deg);
+	background: var(--paper-grain), linear-gradient(270deg, #f1ebdb, #fffdf7 60%);
+}
+
+.zz-bend__win::after {
 	content: "";
 	position: absolute;
 	inset: 0;
-	border-radius: inherit;
-	background: linear-gradient(270deg, rgb(20 10 90 / 0%), rgb(20 10 90 / 34%));
+	background: rgb(40 20 110 / 16%);
 	opacity: 0;
 	pointer-events: none;
+	animation: zz-shade-out 1.5s ease-in both;
 }
+
+.zz-bend__win.is-back::after { animation: zz-shade-in 1.5s ease-out both; }
 
 .zz-sheet__paper.is-leaving {
 	z-index: 5;
 	pointer-events: none;
 	transform-origin: 100% 60%;
 	transform-style: preserve-3d;
-	animation: zz-flip 1.15s cubic-bezier(0.45, 0.05, 0.4, 1) both;
+	animation: zz-flip 1.5s cubic-bezier(0.4, 0.05, 0.35, 1) both;
 }
 
-.zz-sheet__paper.is-leaving .zz-sheet__face,
-.zz-sheet__paper.is-leaving .zz-sheet__back {
-	display: grid;
-	backface-visibility: hidden;
-}
-
-.zz-sheet__paper.is-leaving .zz-sheet__face::after { animation: zz-shade-out 1.15s ease-in both; }
-.zz-sheet__paper.is-leaving .zz-sheet__back::after { animation: zz-shade-in 1.15s ease-out both; }
+.zz-sheet__paper.is-leaving > .zz-sheet__face { visibility: hidden; }
 
 /* giấy nhấc lên khỏi mặt bàn, hơi xoay, lật qua gáy phải rồi nằm xuống phía ngoài */
 @keyframes zz-flip {
 	0% { transform: perspective(2600px) translateZ(0) rotateY(0deg) rotateZ(0deg); opacity: 1; }
-	45% { transform: perspective(2600px) translateZ(30px) rotateY(80deg) rotateZ(-1.5deg); }
-	75% { transform: perspective(2600px) translateZ(18px) rotateY(140deg) rotateZ(-0.8deg); opacity: 1; }
+	40% { transform: perspective(2600px) translateZ(36px) rotateY(75deg) rotateZ(-1.5deg); }
+	75% { transform: perspective(2600px) translateZ(20px) rotateY(145deg) rotateZ(-0.8deg); opacity: 1; }
 	100% { transform: perspective(2600px) translateZ(0) rotateY(180deg) rotateZ(0deg); opacity: 0; }
+}
+
+/* mép tự do của giấy chậm hơn gáy (bị không khí cản) rồi tung nhẹ lúc nằm xuống */
+@keyframes zz-joint {
+	0% { transform: rotateY(0deg); }
+	30% { transform: rotateY(-7deg); }
+	60% { transform: rotateY(-4deg); }
+	85% { transform: rotateY(4deg); }
+	100% { transform: rotateY(0deg); }
 }
 
 @keyframes zz-shade-out {
