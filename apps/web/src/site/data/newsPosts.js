@@ -111,7 +111,7 @@ export const newsPosts = [
 	{
 		id: slug7,
 		slug: slug7,
-		title: 'Chọn tranh dự Hội thi “Bé vẽ sáng tạo cùng Bitex” tại phường Sài Gòn',
+		title: 'Chấm giải Hội thi “Bé vẽ sáng tạo cùng Bitex” tại phường Sài Gòn',
 		tag: 'Hoạt động',
 		summary: 'Thầy Ngô Võ Phong Tiến, Giám đốc Trung tâm Mỹ thuật ZikZak, tham gia Ban giám khảo chọn ra 06 tác phẩm mầm non tiêu biểu của phường Sài Gòn dự Hội thi “Bé vẽ sáng tạo cùng Bitex” cấp Thành phố.',
 		cover: img(slug7, 'cover.jpg'),
