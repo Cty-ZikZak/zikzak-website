@@ -89,9 +89,14 @@
 	min-height: 400px;
 }
 
-/* mỗi lợi ích một tờ giấy; tờ cũ lật sang phải (gáy ở mép phải) để lộ tờ mới bên dưới */
+/* mỗi lợi ích một tờ giấy (mặt trước + mặt sau); tờ cũ lật sang phải quanh gáy ở mép phải để lộ tờ mới bên dưới */
 .zz-sheet__paper {
 	grid-area: 1 / 1;
+	position: relative;
+	display: grid;
+}
+
+.zz-sheet__face {
 	position: relative;
 	display: grid;
 	gap: 18px;
@@ -102,7 +107,7 @@
 	box-shadow: 0 2px 3px rgb(20 10 90 / 10%), 0 26px 40px -16px rgb(20 10 90 / 36%);
 }
 
-.zz-sheet__paper::before {
+.zz-sheet__face::before {
 	content: "";
 	position: absolute;
 	top: -14px;
@@ -116,17 +121,63 @@
 	clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
 }
 
+/* mặt sau tờ giấy: chỉ thấy khi tờ đã lật quá nửa */
+.zz-sheet__back {
+	position: absolute;
+	inset: 0;
+	display: none;
+	border-radius: 6px;
+	background: linear-gradient(270deg, #f4efe0, #fffdf7 55%);
+	box-shadow: 0 2px 3px rgb(20 10 90 / 10%), 0 26px 40px -16px rgb(20 10 90 / 36%);
+	transform: rotateY(180deg);
+}
+
+/* bóng đổ lên giấy khi lật: tối dần khi giấy dựng lên, sáng lại khi nằm xuống mặt sau */
+.zz-sheet__face::after,
+.zz-sheet__back::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(270deg, rgb(20 10 90 / 0%), rgb(20 10 90 / 34%));
+	opacity: 0;
+	pointer-events: none;
+}
+
 .zz-sheet__paper.is-leaving {
 	z-index: 5;
 	pointer-events: none;
-	transform-origin: 100% 50%;
-	backface-visibility: hidden;
-	animation: zz-flip 0.85s cubic-bezier(0.55, 0.05, 0.75, 0.5) both;
+	transform-origin: 100% 60%;
+	transform-style: preserve-3d;
+	animation: zz-flip 1.15s cubic-bezier(0.45, 0.05, 0.4, 1) both;
 }
 
+.zz-sheet__paper.is-leaving .zz-sheet__face,
+.zz-sheet__paper.is-leaving .zz-sheet__back {
+	display: grid;
+	backface-visibility: hidden;
+}
+
+.zz-sheet__paper.is-leaving .zz-sheet__face::after { animation: zz-shade-out 1.15s ease-in both; }
+.zz-sheet__paper.is-leaving .zz-sheet__back::after { animation: zz-shade-in 1.15s ease-out both; }
+
+/* giấy nhấc lên khỏi mặt bàn, hơi xoay, lật qua gáy phải rồi nằm xuống phía ngoài */
 @keyframes zz-flip {
-	from { transform: perspective(1600px) rotateY(0deg); }
-	to { transform: perspective(1600px) rotateY(100deg); }
+	0% { transform: perspective(2600px) translateZ(0) rotateY(0deg) rotateZ(0deg); opacity: 1; }
+	45% { transform: perspective(2600px) translateZ(30px) rotateY(80deg) rotateZ(-1.5deg); }
+	75% { transform: perspective(2600px) translateZ(18px) rotateY(140deg) rotateZ(-0.8deg); opacity: 1; }
+	100% { transform: perspective(2600px) translateZ(0) rotateY(180deg) rotateZ(0deg); opacity: 0; }
+}
+
+@keyframes zz-shade-out {
+	0% { opacity: 0; }
+	50% { opacity: 1; }
+	100% { opacity: 1; }
+}
+
+@keyframes zz-shade-in {
+	0% { opacity: 1; }
+	100% { opacity: 0; }
 }
 
 .zz-sheet__title {
