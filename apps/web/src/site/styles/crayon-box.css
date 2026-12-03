@@ -1,11 +1,15 @@
-/* Hộp bút sáp màu: bấm một cây sáp, cây đó rút lên và nội dung được viết ra tờ giấy (xem components/CrayonBox.jsx). */
+/* Hộp bút sáp màu: tự chạy vòng quanh, cây sáp bay ra viết nội dung lên tờ giấy rồi bay về; bấm một cây để chọn (xem components/CrayonBox.jsx). */
 
 .zz-crayons {
+	margin-top: clamp(8px, 2vw, 24px);
+}
+
+.zz-crayons__stage {
+	position: relative;
 	display: grid;
 	grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
 	gap: clamp(28px, 6vw, 88px);
 	align-items: center;
-	margin-top: clamp(8px, 2vw, 24px);
 }
 
 /* ---------- hộp sáp ---------- */
@@ -133,7 +137,7 @@
 /* chữ "được viết" từ trái sang phải */
 .zz-sheet__write {
 	display: inline-block;
-	animation: zz-write 0.8s steps(22, end) both;
+	animation: zz-write 0.8s 0.7s steps(22, end) both; /* bắt đầu khi đầu sáp chạm giấy */
 }
 
 @keyframes zz-write {
@@ -145,14 +149,31 @@
 	max-width: 46ch;
 	font-size: clamp(16px, 1.5vw, 19px);
 	color: var(--zz-ink-2);
-	animation: zz-sheet-in 0.5s 0.55s ease-out backwards;
+	animation: zz-sheet-in 0.5s 1.75s ease-out backwards;
 }
 
-.zz-sheet__page > :last-child { animation: zz-sheet-in 0.5s 0.8s ease-out backwards; }
+.zz-sheet__page > :last-child { animation: zz-sheet-in 0.5s 2.4s ease-out backwards; }
 
 @keyframes zz-sheet-in {
 	from { opacity: 0; translate: 0 8px; }
 }
+
+/* cây sáp đang bay (đầu sáp là điểm gốc để đặt đúng chỗ viết) */
+.zz-flycrayon {
+	position: absolute;
+	z-index: 6;
+	left: 0;
+	top: 0;
+	width: var(--gw, 64px);
+	height: var(--gl, 310px);
+	margin-left: calc(var(--gw, 64px) / -2);
+	transform-origin: 50% 0;
+	pointer-events: none;
+	visibility: hidden;
+	filter: drop-shadow(0 10px 8px rgb(20 10 90 / 25%));
+}
+
+.zz-crayon.is-flying { opacity: 0; }
 
 /* --- phần minh hoạ riêng của từng lợi ích --- */
 .zz-sheet__big {
@@ -252,7 +273,7 @@
 
 /* ---------- điện thoại ---------- */
 @media (max-width: 860px) {
-	.zz-crayons { grid-template-columns: minmax(0, 1fr); }
+	.zz-crayons__stage { grid-template-columns: minmax(0, 1fr); }
 	.zz-crayonbox { height: 340px; }
 	.zz-crayon { height: 280px; }
 	.zz-crayon__label { height: 132px; font-size: 11px; }
