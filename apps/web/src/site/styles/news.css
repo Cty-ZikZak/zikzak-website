@@ -542,3 +542,8 @@
 	font-size: 13px;
 	line-height: 1.4;
 }
+
+/* ảnh dọc không kéo dài bài: giới hạn chiều cao, ảnh tự thu hẹp giữ nguyên tỉ lệ */
+.zz-prose figure > img {
+	max-height: 680px;
+}
