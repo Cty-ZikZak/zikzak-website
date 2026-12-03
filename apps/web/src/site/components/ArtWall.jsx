@@ -95,7 +95,7 @@ export default function ArtWall() {
 		<Band color="#FBF4E2" className="zz-band--solid zz-wall">
 			<div ref={wallRef} className="zz-wall__inner">
 				<h2 className="zz-wall__title">
-					<span>Tường tranh</span>
+					<span>Góc trưng bày</span>
 					<small>của học viên ZikZak</small>
 				</h2>
 
