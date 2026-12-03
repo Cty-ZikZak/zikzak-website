@@ -17,7 +17,15 @@ const files = [
 	['img_5441-UKD0uZyOlK2QnpSQ.JPEG'],
 ];
 
-export const fallbackArtworks = files.map(([file, program], index) => ({
+// Ảnh học viên đã nén sẵn, lưu trong website (public/artworks/hv-001.webp … hv-088.webp), hiện ở Góc trưng bày và thư viện tranh.
+const LOCAL_COUNT = 88;
+const localArtworks = Array.from({ length: LOCAL_COUNT }, (_, index) => {
+	const src = `${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/artworks/hv-${String(index + 1).padStart(3, '0')}.webp`;
+
+	return { id: `local-${index}`, src, thumb: src, title: '', student: '', age: null, program: '', featured: true };
+});
+
+const cdnArtworks = files.map(([file, program], index) => ({
 	id: `static-${index}`,
 	src: cdn(file, 768),
 	thumb: cdn(file, 480),
@@ -27,3 +35,5 @@ export const fallbackArtworks = files.map(([file, program], index) => ({
 	program: program || '',
 	featured: index < 8,
 }));
+
+export const fallbackArtworks = [...localArtworks, ...cdnArtworks];
