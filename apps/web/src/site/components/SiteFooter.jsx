@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Orb from './Orb.jsx';
 import { FacebookIcon, TikTokIcon, ZaloIcon } from './icons.jsx';
 import AnimatedLogo from './AnimatedLogo.jsx';
 import { contact, programs } from '../data/site.js';
@@ -15,15 +14,15 @@ export default function SiteFooter() {
 							<AnimatedLogo />
 						</div>
 						<div className="zz-socials">
-							<Orb as="a" href={contact.facebook} target="_blank" rel="noreferrer" color="var(--zz-blue)" aria-label="Facebook ZikZak">
+							<a className="zz-chip" href={contact.facebook} target="_blank" rel="noreferrer" style={{ '--c': 'var(--zz-blue)' }} aria-label="Facebook ZikZak">
 								<FacebookIcon />
-							</Orb>
-							<Orb as="a" href={contact.tiktok} target="_blank" rel="noreferrer" color="var(--zz-cyan)" aria-label="TikTok ZikZak">
+							</a>
+							<a className="zz-chip" href={contact.tiktok} target="_blank" rel="noreferrer" style={{ '--c': 'var(--zz-indigo)' }} aria-label="TikTok ZikZak">
 								<TikTokIcon />
-							</Orb>
-							<Orb as="a" href={contact.zalo} target="_blank" rel="noreferrer" color="var(--zz-cyan)" aria-label="Zalo ZikZak">
+							</a>
+							<a className="zz-chip" href={contact.zalo} target="_blank" rel="noreferrer" style={{ '--c': 'var(--zz-cyan)' }} aria-label="Zalo ZikZak">
 								<ZaloIcon />
-							</Orb>
+							</a>
 						</div>
 					</div>
 
