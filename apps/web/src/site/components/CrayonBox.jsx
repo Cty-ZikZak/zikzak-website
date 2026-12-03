@@ -146,56 +146,84 @@ function wipePoly({ rows, w, h }, i, x) {
 	return `polygon(${-PAD}px ${-PAD}px, ${w + PAD}px ${-PAD}px, ${w + PAD}px ${top}px, ${x}px ${top}px, ${x}px ${bot}px, ${-PAD}px ${bot}px)`;
 }
 
-const BEND_STRIPS = 9; // tờ giấy lật được cắt thành ngần này dải nối nhau để uốn cong như giấy mềm
+// Giật giấy: tờ giấy dán bằng một miếng băng dính ở giữa mép trên. Bị giật thì nửa trái bung ra trước (giấy đu quanh đầu phải của băng dính),
+// rồi nửa phải bung nốt, tờ giấy rơi xuống với đà quay còn lại, gió cản nhẹ. Mô phỏng vật lý rồi đưa thành các khung hình (Web Animations).
+const RIP = { g: 3600, yankSpin: -0.6, hold: 0.7, total: 1.7, fade: 0.38 };
 
-// dựng tờ giấy "mềm" từ bản sao mặt giấy hiện có: các dải nối từ gáy (mép phải) sang trái, mỗi khớp uốn thêm một chút
-function buildBend(paper) {
-	const face = paper.querySelector('.zz-sheet__face');
-	const W = face.offsetWidth;
-	const H = face.offsetHeight;
-	const w = W / BEND_STRIPS;
-	const root = document.createElement('div');
-	root.className = 'zz-bend';
-	const shadow = document.createElement('div');
-	shadow.className = 'zz-bend__shadow';
-	root.appendChild(shadow);
-	let parent = root;
+function simulateRip(W, H) {
+	const pv = { x: 48, y: -H / 2 + 8 }; // đầu phải miếng băng dính, so với tâm tờ giấy
+	const c0 = { x: -pv.x, y: -pv.y }; // tâm tờ giấy so với điểm treo
+	const inertia = (W * W + H * H) / 12 + c0.x * c0.x + c0.y * c0.y; // trên một đơn vị khối lượng
+	const rot = (v, a) => ({ x: v.x * Math.cos(a) - v.y * Math.sin(a), y: v.x * Math.sin(a) + v.y * Math.cos(a) });
+	const dt = 1 / 120;
+	const frames = [];
+	let th = 0; // góc quay (độ rad, dương = theo chiều kim đồng hồ)
+	let w = RIP.yankSpin; // vận tốc góc ban đầu: cú giật
+	let t = 0;
+	let free = null;
 
-	for (let k = 0; k < BEND_STRIPS; k += 1) {
-		const strip = document.createElement('div');
-		strip.className = 'zz-bend__strip';
-		strip.style.width = `${w}px`;
-		strip.style.height = `${H}px`;
-		strip.style.left = k === 0 ? `${W - w}px` : `${-w}px`;
-		if (k > 0) strip.classList.add('is-joint');
+	for (; t <= RIP.total; t += dt) {
+		let x; let y; let rotZ; let rotX = 0;
 
-		const front = document.createElement('div');
-		front.className = 'zz-bend__win';
-		front.style.width = `${w + 1}px`; // chồng 1px để không hở khe giữa các dải
-		const copy = face.cloneNode(true);
-		copy.removeAttribute('style');
-		copy.style.cssText = `position:absolute;top:0;margin:0;width:${W}px;height:${H}px;left:${-(W - (k + 1) * w)}px`;
-		front.appendChild(copy);
+		if (t < RIP.hold) {
+			// giai đoạn treo: con lắc quanh đầu phải băng dính, có cản
+			const r = rot(c0, th);
+			w += ((r.x * RIP.g) / inertia - 1.6 * w) * dt;
+			th += w * dt;
+			const o = rot(pv, th);
+			x = pv.x - o.x;
+			y = pv.y - o.y;
+			rotZ = th;
+			// cú giật kéo giấy xuống một chút ngay lúc đầu
+			y += 7 * Math.exp(-t * 14) * Math.sin(t * 60);
+		} else {
+			if (!free) {
+				const r = rot(c0, th);
+				const o = rot(pv, th);
+				free = { x: pv.x - o.x, y: pv.y - o.y, vx: -w * r.y, vy: w * r.x, th, w, t0: t };
+			}
+			// rơi tự do: trọng lực, gió cản, quay chậm dần, bồng bềnh lắc ngang
+			free.vx += (-1.3 * free.vx) * dt;
+			free.vy += (RIP.g - 1.3 * free.vy) * dt;
+			free.w += (-1.4 * free.w) * dt;
+			free.x += free.vx * dt;
+			free.y += free.vy * dt;
+			free.th += free.w * dt;
+			const s = t - free.t0;
+			x = free.x + 26 * Math.sin(s * 5) * Math.min(1, s * 3);
+			y = free.y;
+			rotZ = free.th + 0.07 * Math.sin(s * 6);
+			rotX = 0.5 * Math.sin(s * 4.6) * Math.min(1, s * 3);
+		}
 
-		const back = document.createElement('div');
-		back.className = 'zz-bend__win is-back';
-		back.style.width = `${w + 1}px`;
-
-		strip.append(front, back);
-		parent.appendChild(strip);
-		parent = strip;
+		frames.push({ t, x, y, rotZ, rotX });
 	}
 
-	paper.appendChild(root);
+	return frames;
 }
 
 function Paper({ b, leaving, onFlipped }) {
 	const { Extra } = b;
 	const ref = useRef(null);
-	const done = onFlipped ? (e) => { if (e.animationName === 'zz-flip') onFlipped(); } : undefined;
 
 	useLayoutEffect(() => {
-		if (leaving && ref.current && !ref.current.querySelector('.zz-bend')) buildBend(ref.current);
+		const node = ref.current;
+
+		if (!leaving || !node || typeof node.animate !== 'function') return undefined;
+		const face = node.querySelector('.zz-sheet__face');
+		const sim = simulateRip(face.offsetWidth, face.offsetHeight);
+		const total = RIP.total * 1000;
+		const fadeFrom = (RIP.total - RIP.fade) / RIP.total;
+		const keys = sim.filter((_, i) => i % 2 === 0).map((f) => ({
+			offset: Math.min(1, (f.t * 1000) / total),
+			transform: `perspective(1400px) translate(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px) rotate(${f.rotZ.toFixed(4)}rad) rotateX(${f.rotX.toFixed(4)}rad)`,
+			opacity: f.t / RIP.total > fadeFrom ? 1 - (f.t / RIP.total - fadeFrom) / (1 - fadeFrom) : 1,
+		}));
+		const anim = node.animate(keys, { duration: total, easing: 'linear', fill: 'forwards' });
+
+		anim.onfinish = () => onFlipped?.();
+		return () => { anim.onfinish = null; anim.cancel(); };
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [leaving]);
 
 	return (
@@ -204,7 +232,6 @@ function Paper({ b, leaving, onFlipped }) {
 			className={`zz-sheet__paper${leaving ? ' is-leaving' : ''}`}
 			style={{ '--c': b.color, '--pen': b.pen }}
 			aria-hidden={leaving ? 'true' : undefined}
-			onAnimationEnd={leaving ? done : undefined}
 		>
 			<div className="zz-sheet__face">
 				<h3 className="zz-sheet__title">
@@ -437,7 +464,7 @@ export default function CrayonBox() {
 					<img className="zz-crayonbox__front" src={img('tray.webp')} alt="" aria-hidden="true" draggable={false} />
 				</div>
 
-				<div className="zz-sheet" aria-live="polite">
+				<div className="zz-sheet" aria-live="polite" style={{ '--c': BENEFITS.find((x) => x.id === activeId).color }}>
 					{/* bản vô hình của cả bốn tờ: ô lưới luôn cao bằng tờ cao nhất, nên mọi tờ giấy cùng kích thước */}
 					{BENEFITS.map(({ id, title, text, Extra: X }) => (
 						<div key={id} className="zz-sheet__sizer" aria-hidden="true">
@@ -456,6 +483,8 @@ export default function CrayonBox() {
 							onFlipped={() => setPapers((all) => all.filter((x) => x.k !== p.k))}
 						/>
 					))}
+					{/* băng dính dán tờ giấy vào nền: nằm yên khi giấy cũ rơi, đổi màu theo tờ mới */}
+					<i className="zz-sheet__tape" aria-hidden="true" />
 				</div>
 
 				{/* cây sáp đang bay: đầu sáp ở gốc toạ độ để dễ đặt đúng chỗ viết */}
