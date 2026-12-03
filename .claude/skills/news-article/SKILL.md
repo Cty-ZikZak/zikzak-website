@@ -39,6 +39,7 @@ Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ti
 - Định dạng jpg/png/webp, ≤ 15 MB/ảnh. Nếu là HEIC hoặc quá lớn, chuyển/giảm (vd. `convert` hoặc `sips`/`cwebp`) trước.
 - Ảnh có trẻ em: đăng khi người dùng đã gửi chính các ảnh đó cho mục đích này; không thêm ảnh từ nguồn khác.
 
+- Chú thích ảnh: chỉ ghi tên người, ngày, địa điểm khi người dùng đã cung cấp hoặc đọc được rõ trong ảnh/giấy tờ. Ảnh nào chưa có thông tin thì chỉ ghi chung, ví dụ "Các bé vui vẻ sáng tạo cùng hội thi…", "Khoảnh khắc đẹp trong buổi lễ"; không đoán ai là ai.
 - Nhiều ảnh dọc cùng loại (giấy chứng nhận, tranh…): đặt cạnh nhau bằng `figureRow(slug, [[file, chú thích], ...])` trong `newsPosts.js` thay vì từng ảnh chiếm cả bề ngang. Ảnh chụp màn hình bài đăng nguồn chỉ dùng làm tư liệu, không đưa vào bài.
 
 ## 3b. Video trong bài (tự phát khi người xem kéo tới)
