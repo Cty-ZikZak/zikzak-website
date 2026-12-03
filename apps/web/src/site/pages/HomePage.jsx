@@ -75,7 +75,7 @@ export default function HomePage() {
 				</div>
 			</section>
 
-			<Band color="var(--zz-cyan)">
+			<Band color="#8ee6f8" className="zz-band--solid">
 				<div className="zz-container">
 					<SectionHead
 						eyebrow="Dành cho nhà trường"
