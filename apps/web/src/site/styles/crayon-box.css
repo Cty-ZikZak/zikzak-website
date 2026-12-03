@@ -69,20 +69,28 @@
 
 .zz-crayon:hover { translate: 0 calc(var(--ph) * -0.05); }
 .zz-crayon:focus-visible { outline-offset: 4px; }
-.zz-crayon[aria-pressed="true"] { translate: 0 calc(var(--ph) * -0.22); }
 
 /* ---------- tờ giấy ---------- */
 .zz-sheet {
 	position: relative;
+	display: grid;
 	min-height: 400px;
+}
+
+/* mỗi lợi ích một tờ giấy; tờ cũ lật sang phải (gáy ở mép phải) để lộ tờ mới bên dưới */
+.zz-sheet__paper {
+	grid-area: 1 / 1;
+	position: relative;
+	display: grid;
+	gap: 18px;
+	align-content: start;
 	padding: clamp(26px, 3.4vw, 48px);
 	background: #fffdf7;
 	border-radius: 6px;
-	rotate: -1deg;
 	box-shadow: 0 2px 3px rgb(20 10 90 / 10%), 0 26px 40px -16px rgb(20 10 90 / 36%);
 }
 
-.zz-sheet::before {
+.zz-sheet__paper::before {
 	content: "";
 	position: absolute;
 	top: -14px;
@@ -94,38 +102,33 @@
 	background: color-mix(in srgb, var(--c) 60%, rgb(255 255 255 / 45%));
 	box-shadow: 0 1px 2px rgb(20 10 90 / 18%);
 	clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
-	transition: background 0.4s ease;
 }
 
-.zz-sheet__page { display: grid; gap: 18px; align-content: start; }
+.zz-sheet__paper.is-leaving {
+	z-index: 5;
+	pointer-events: none;
+	transform-origin: 100% 50%;
+	backface-visibility: hidden;
+	animation: zz-flip 0.85s cubic-bezier(0.55, 0.05, 0.75, 0.5) both;
+}
+
+@keyframes zz-flip {
+	from { transform: perspective(1600px) rotateY(0deg); }
+	to { transform: perspective(1600px) rotateY(100deg); }
+}
 
 .zz-sheet__title {
 	margin: 0;
 	font-size: clamp(28px, 3.6vw, 46px);
 }
 
-/* chữ "được viết" từ trái sang phải */
-.zz-sheet__write {
-	display: inline-block;
-	animation: zz-write 1.1s 0.9s steps(22, end) both; /* bắt đầu khi đầu sáp chạm giấy */
-}
-
-@keyframes zz-write {
-	from { clip-path: inset(-20% 100% -40% -2%); }
-	to { clip-path: inset(-20% -6% -40% -2%); }
-}
+/* chữ "được viết" do bút điều khiển (CrayonBox.jsx), không dùng animation CSS */
+.zz-sheet__write { display: inline-block; }
 
 .zz-sheet__text {
 	max-width: 46ch;
 	font-size: clamp(16px, 1.5vw, 19px);
 	color: var(--zz-ink-2);
-	animation: zz-sheet-in 0.5s 2.3s ease-out backwards;
-}
-
-.zz-sheet__page > :last-child { animation: zz-sheet-in 0.5s 3.2s ease-out backwards; }
-
-@keyframes zz-sheet-in {
-	from { opacity: 0; translate: 0 8px; }
 }
 
 /* cây bút đang bay (đỉnh cây là điểm gốc để đặt đúng chỗ viết) */
@@ -249,7 +252,5 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.zz-crayon { transition: none; }
-	.zz-sheet__write,
-	.zz-sheet__text,
-	.zz-sheet__page > :last-child { animation: none; }
+	.zz-crayon[aria-pressed="true"] { translate: 0 calc(var(--ph) * -0.22); } /* không có chuyển động: chỉ nhô cây đang chọn lên */
 }
