@@ -140,7 +140,6 @@
 	transform-origin: 50% 0;
 	pointer-events: none;
 	visibility: hidden;
-	filter: drop-shadow(0 10px 8px rgb(20 10 90 / 25%));
 }
 
 .zz-crayon.is-flying { opacity: 0; }

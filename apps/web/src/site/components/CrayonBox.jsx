@@ -170,7 +170,7 @@ export default function CrayonBox() {
 		const t = rel(title.getBoundingClientRect());
 		const x = rel(text.getBoundingClientRect());
 		// đầu cây khi cây đã nhô lên khỏi hộp (vị trí cây không bị dịch chuyển để đo đúng)
-		const slotRect = rel(crayon.getBoundingClientRect());
+		const slotRect = rel(crayon.parentElement.getBoundingClientRect());
 		const width = crayon.offsetWidth;
 		const length = crayon.offsetHeight;
 		const home = { x: (slotRect.left + slotRect.right) / 2, y: slotRect.top - length * LIFT, r: 0, s: 1 };
@@ -194,21 +194,28 @@ export default function CrayonBox() {
 		add(FLY.text, { x: x.left + Math.min(x.right - x.left, 360) * 0.92, y: x.top + 14, r: WRITE_TILT, s: 0.5 }, 'linear');
 		add(FLY.back, home, 'cubic-bezier(0.5, 0, 0.7, 0.4)');
 
-		setFlyingId(activeId);
+		const anim = ghost.animate(frames, { duration: FLY_TOTAL, fill: 'both' });
 		ghost.style.visibility = 'visible';
 
-		const anim = ghost.animate(frames, { duration: FLY_TOTAL, fill: 'both' });
+		// ảnh thật chỉ ẩn/hiện sau khi ảnh bay đã phủ đúng chỗ → hai ảnh luôn chồng khít, không có khung hình trống
+		let r1 = requestAnimationFrame(() => setFlyingId(activeId));
+		let r2 = 0;
 		const done = () => {
-			ghost.style.visibility = 'hidden';
 			setFlyingId(null);
+			r1 = requestAnimationFrame(() => {
+				r2 = requestAnimationFrame(() => { ghost.style.visibility = 'hidden'; });
+			});
 		};
 
 		anim.onfinish = done;
 
 		return () => {
 			anim.onfinish = null;
+			cancelAnimationFrame(r1);
+			cancelAnimationFrame(r2);
 			anim.cancel();
-			done();
+			ghost.style.visibility = 'hidden';
+			setFlyingId(null);
 		};
 	}, [activeId, started]);
 
