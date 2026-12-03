@@ -62,6 +62,9 @@ export function sanitizeHtml(html) {
 
 			if (align) out.setAttribute('data-align', align.toLowerCase());
 
+			// hàng ảnh nằm cạnh nhau (zz-figrow) — chỉ cho phép đúng tên lớp này
+			if (tag === 'DIV' && /\bzz-figrow\b/.test(child.getAttribute('class') || '')) out.setAttribute('class', 'zz-figrow');
+
 			(ATTRS[tag] || []).forEach((name) => {
 				const value = child.getAttribute(name);
 

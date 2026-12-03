@@ -9,7 +9,11 @@ const img = (slug, file) => `${base}/brand/posts/${slug}/${file}`;
 
 const slug2 = 'ky-niem-20-nam-truong-mam-non-mat-troi-be-con';
 const slug3 = 'hutech-career-compass-2027-tap-1';
+const slug4 = 'net-ve-xanh-mam-non-co-giang';
 const slug1 = 'huong-ung-thang-hanh-dong-vi-tre-em-2026';
+
+// Hàng ảnh cạnh nhau: figureRow(slug, [[tên ảnh, chú thích], ...])
+const figureRow = (slug, items) => `<div class="zz-figrow">${items.map(([file, caption]) => figure(slug, file, caption)).join('')}</div>`;
 
 // Ảnh xen giữa bài: figure(slug, tên ảnh, chú thích)
 const figure = (slug, file, caption) => `<figure><img src="${img(slug, file)}" alt="${caption}" /><figcaption>${caption}</figcaption></figure>`;
@@ -58,5 +62,19 @@ export const newsPosts = [
 		date: '2026-06-26',
 		dateLabel: 'Tháng 6/2026', // ngày chính xác bị che trong ảnh nên chỉ ghi tháng
 		body: '<p>Nhân Tháng hành động vì trẻ em, <strong>Bệnh viện Tai Mũi Họng TP.HCM</strong> và <strong>ZikZak</strong> cùng tổ chức một buổi hoạt động mỹ thuật dành cho các em nhỏ đang điều trị tại bệnh viện và con em bác sĩ, viên chức của bệnh viện.</p>' + figure(slug1, '04.jpg', 'Toàn cảnh buổi hướng dẫn vẽ tranh bằng đất sét tại Bệnh viện Tai Mũi Họng TP.HCM.') + '<h2>Một buổi học vừa học vừa chơi</h2><p>Chương trình do Công đoàn Bệnh viện Tai Mũi Họng thực hiện, hưởng ứng Tháng hành động vì trẻ em của Liên đoàn Lao động Thành phố Hồ Chí Minh. Tại buổi hướng dẫn <em>“Vẽ tranh bằng đất sét”</em>, các em được hai thầy của ZikZak là <strong>Thầy Ngô Võ Phong Tiến</strong> (Giám đốc Trung tâm Mỹ thuật ZikZak) và <strong>Thầy Trần Thanh Trung</strong> chỉ dẫn từng bước, tự do chọn màu và thể hiện ý tưởng của riêng mình.</p>' + figure(slug1, '03.jpg', 'Thầy Ngô Võ Phong Tiến và Thầy Trần Thanh Trung (ZikZak) hướng dẫn các em từng bước làm tranh.') + '<p>Sau phần thực hành, từng bạn nhỏ tự tin cầm tác phẩm của mình lên sân khấu, khoe những bức tranh đầy màu sắc cùng nụ cười hồn nhiên.</p>' + figure(slug1, '01.jpg', 'Các em giới thiệu tác phẩm của mình trên sân khấu.') + figure(slug1, '02.jpg', 'Ảnh lưu niệm cuối buổi cùng hai thầy ZikZak và những bức tranh của các em.') + '<h2>Mong muốn của chương trình</h2><p>Bệnh viện Tai Mũi Họng TP.HCM và ZikZak mong muốn mang đến cho các em một không gian vừa học vừa chơi, nơi sức khỏe được quan tâm và sự sáng tạo được nuôi dưỡng mỗi ngày.</p><ul><li>Một bức tranh đầy sắc màu</li><li>Một nụ cười thật rạng rỡ</li><li>Một tuổi thơ luôn khoẻ mạnh</li></ul><p>Cùng nhau, chúng ta tạo nên một mùa hè ý nghĩa với thật nhiều tiếng cười, sắc màu và những trải nghiệm đáng nhớ dành cho các em. Bởi mỗi đứa trẻ đều xứng đáng được lớn lên trong tình yêu thương, an toàn và hạnh phúc.</p><p>Thay mặt hai thầy và đội ngũ ZikZak, xin cảm ơn Công đoàn Bệnh viện Tai Mũi Họng TP.HCM đã đồng hành, và cảm ơn các em nhỏ đã mang đến một buổi sáng thật nhiều niềm vui.</p>',
+	},
+	{
+		id: slug4,
+		slug: slug4,
+		title: 'Mầm non Cô Giang tỏa sáng tại Hội thi “Nét vẽ xanh” Cầu Ông Lãnh',
+		tag: 'Chúc mừng',
+		summary: 'Ba học sinh Trường Mầm non Cô Giang được ghi nhận ở vòng sơ khảo, bé Bạch Lê Thiên Phú đạt Giải Khuyến khích cấp Thành phố với tranh “Cùng nhau vượt qua mưa giông”.',
+		cover: img(slug4, 'cover.jpg'),
+		gallery: ['01.jpg', '02.jpg'].map((f) => img(slug4, f)),
+		color: '#00E070',
+		inTicker: true,
+		showGallery: false,
+		date: '2026-07-19',
+		body: '<p>Niềm đam mê hội họa cùng sự tự tin thể hiện ý tưởng đã mang đến những thành tích đáng tự hào cho học sinh <strong>Trường Mầm non Cô Giang</strong> – trường đối tác của ZikZak – tại Hội thi <strong>“Nét vẽ xanh”</strong> năm học 2025 – 2026 do phường Cầu Ông Lãnh (TP. Hồ Chí Minh) tổ chức.</p>' + figure(slug4, '01.jpg', 'Tác phẩm “Cùng nhau vượt qua mưa giông” của bé Bạch Lê Thiên Phú, lớp Lá 2, đạt Giải Khuyến khích cấp Thành phố.') + '<h2>Ba bạn nhỏ được ghi nhận ở vòng sơ khảo</h2><p>Nhà trường vinh dự có ba học sinh đạt kết quả tốt tại vòng sơ khảo của hội thi:</p><ul><li><strong>Bé Nguyễn Song Trọng Phúc</strong> – lớp Lá 1</li><li><strong>Bé Bạch Lê Thiên Phú</strong> – lớp Lá 2</li><li><strong>Bé Lưu Phùng Gia An</strong> – lớp Lá 3</li></ul><p>Các bé được Trung tâm Cung ứng dịch vụ công phường Cầu Ông Lãnh trao giấy chứng nhận ngày 28/5/2026 vì đã tham gia tích cực và đạt kết quả tốt tại vòng sơ khảo.</p>' + figureRow(slug4, [['03.jpg', 'Giấy chứng nhận của bé Nguyễn Song Trọng Phúc, lớp Lá 1.'], ['04.jpg', 'Giấy chứng nhận của bé Bạch Lê Thiên Phú, lớp Lá 2.'], ['05.jpg', 'Giấy chứng nhận của bé Lưu Phùng Gia An, lớp Lá 3.']]) + '<h2>Giải Khuyến khích cấp Thành phố cho bé Thiên Phú</h2><p>Đặc biệt, bé <strong>Bạch Lê Thiên Phú</strong> đã xuất sắc đạt <strong>Giải Khuyến khích</strong> của Hội thi “Nét vẽ xanh” cấp Thành phố với tác phẩm <em>“Cùng nhau vượt qua mưa giông”</em>. Đó là thành tích đáng tự hào, ghi nhận sự sáng tạo và nỗ lực của bé, cùng sự tận tâm hướng dẫn của quý Cô giáo và sự đồng hành của gia đình.</p><h2>Ngày hội Môi trường xanh Cầu Ông Lãnh</h2><p>Ngày 19/7/2026, lễ trao giải Hội thi “Nét vẽ xanh” phường Cầu Ông Lãnh diễn ra trong khuôn khổ <strong>Ngày hội Môi trường xanh Cầu Ông Lãnh</strong>, hưởng ứng ngày cao điểm <em>“Tự hào bản sắc – Lan tỏa nét đẹp Việt”</em>. Các bạn nhỏ lên sân khấu nhận quà và giấy chứng nhận trong niềm vui của thầy cô, phụ huynh và các em.</p>' + figure(slug4, '02.jpg', 'Các bé trước phông Ngày hội Môi trường xanh Cầu Ông Lãnh, ngày 19/7/2026.') + '<p>Thành tích hôm nay không chỉ là niềm vui của các em mà còn là động lực để Trường Mầm non Cô Giang tiếp tục tạo môi trường học tập, vui chơi và trải nghiệm, giúp trẻ phát huy năng khiếu, nuôi dưỡng tâm hồn nghệ thuật và mạnh dạn thể hiện bản thân.</p><p>ZikZak xin chúc mừng các con đã đạt được những kết quả đáng khích lệ. Chúc các con luôn giữ vững niềm yêu thích hội họa, tiếp tục học tập, sáng tạo và gặt hái thêm nhiều thành công trên những sân chơi bổ ích phía trước!</p><p><em>Nguồn thông tin hội thi: Mặt trận phường Cầu Ông Lãnh – TP. Hồ Chí Minh.</em></p>',
 	},
 ];
