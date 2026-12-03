@@ -2,16 +2,9 @@ import React from 'react';
 import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
 
-const DOTS = ['var(--zz-blue)', 'var(--zz-yellow)', 'var(--zz-cyan)'];
-
 export function Eyebrow({ children }) {
 	return (
-		<span className="zz-eyebrow">
-			<span className="zz-eyebrow__dots" aria-hidden="true">
-				{DOTS.map((c) => <i key={c} style={{ '--c': c }} />)}
-			</span>
-			{children}
-		</span>
+		<span className="zz-eyebrow">{children}</span>
 	);
 }
 
