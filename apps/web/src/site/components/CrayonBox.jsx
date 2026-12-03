@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Star } from 'lucide-react';
+import { WeeksExtra, KidsExtra, MaterialsExtra, LevelsExtra } from './CrayonArt.jsx';
 import Pen from './Pen.jsx';
 import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
@@ -18,62 +18,12 @@ const SLOT_X = [14.5, 38.9, 61.7, 84.6];
 const HOVER = 0.45; // cây rút lên khỏi khe bằng ngần này chiều cao cây trước khi bay
 const PAD = 30; // chừa mép khi che/hiện chữ để không cắt nét
 const WRITE_TILT = 208; // góc cầm bút: đầu sáp chúc xuống, thân nghiêng sang phải
-const MATERIALS = ['Sáp màu', 'Màu nước', 'Màu poster', 'Chì', 'Thủ công', 'iPad'];
-const LEVELS = ['Starter', 'Junior', 'Master'];
-const WEEK_COUNT = 4;
-const MAX_KIDS = 10;
-const MIN_KIDS = 6;
-
-function WeeksExtra() {
-	return (
-		<div className="zz-sheet__weeks">
-			<span className="zz-sheet__big">1</span>
-			<span className="zz-sheet__caption">chủ đề mới mỗi tuần</span>
-			<ol aria-label="Bốn tuần, mỗi tuần một chủ đề mới">
-				{Array.from({ length: WEEK_COUNT }, (_, i) => <li key={i}>Tuần {i + 1}</li>)}
-			</ol>
-		</div>
-	);
-}
-
-function KidsExtra() {
-	return (
-		<div className="zz-sheet__kids">
-			<p><b>{MIN_KIDS}</b> đến <b>{MAX_KIDS}</b> bé mỗi lớp</p>
-			<div aria-hidden="true">
-				{Array.from({ length: MAX_KIDS }, (_, i) => <i key={i} className={i < MIN_KIDS ? 'is-filled' : undefined} style={{ '--i': i }} />)}
-			</div>
-		</div>
-	);
-}
-
-function MaterialsExtra() {
-	return (
-		<ul className="zz-sheet__chips">
-			{MATERIALS.map((name, i) => <li key={name} style={{ '--k': i }}>{name}</li>)}
-		</ul>
-	);
-}
-
-function LevelsExtra() {
-	return (
-		<ol className="zz-sheet__stairs" aria-label="Lộ trình Starter, Junior, Master">
-			{LEVELS.map((name, i) => (
-				<li key={name} style={{ '--k': i }}>
-					{i === LEVELS.length - 1 ? <Star aria-hidden="true" /> : null}
-					<span>{name}</span>
-				</li>
-			))}
-		</ol>
-	);
-}
-
 const BENEFITS = [
 	{
 		id: 'tuong-tuong',
 		img: img('sang-tao.webp'),
-		title: 'Kích thích tưởng tượng',
-		text: 'Học viên được tự do kể câu chuyện của riêng mình qua từng bài vẽ.',
+		title: 'Đề tài vẽ phong phú, cập nhật mỗi tuần',
+		text: 'Mỗi tuần một đề tài mới để bé tha hồ tưởng tượng và kể câu chuyện của riêng mình qua từng bài vẽ.',
 		color: brandColors.yellow,
 		pen: '#F2B800',
 		Extra: WeeksExtra,
@@ -81,8 +31,8 @@ const BENEFITS = [
 	{
 		id: 'lop-nho',
 		img: img('dong-hanh.webp'),
-		title: 'Đồng hành từng bạn',
-		text: 'Lớp thiếu nhi offline chia theo độ tuổi. Giáo viên góp ý cho từng bạn.',
+		title: 'Thầy cô đồng hành cùng từng bạn',
+		text: 'Lớp thiếu nhi offline chia theo độ tuổi, mỗi lớp chỉ vài bé. Giáo viên góp ý riêng cho từng bài vẽ của từng bạn.',
 		color: brandColors.blue,
 		pen: brandColors.blue,
 		Extra: KidsExtra,
@@ -90,8 +40,8 @@ const BENEFITS = [
 	{
 		id: 'chat-lieu',
 		img: img('tu-do.webp'),
-		title: 'Nhiều chất liệu',
-		text: 'Học không bao giờ nhàm chán.',
+		title: 'Tự do thử nhiều chất liệu',
+		text: 'Từ sáp màu, màu nước, màu poster đến chì, thủ công và cả iPad: bé thử đủ cách vẽ nên học không bao giờ nhàm chán.',
 		color: brandColors.green,
 		pen: '#00B85A',
 		Extra: MaterialsExtra,
@@ -99,8 +49,8 @@ const BENEFITS = [
 	{
 		id: 'tien-bo',
 		img: img('tien-bo.webp'),
-		title: 'Thấy rõ tiến bộ',
-		text: 'Lớp online gửi báo cáo tiến độ cho cha mẹ.',
+		title: 'Thấy rõ bé tiến bộ từng bước',
+		text: 'Lộ trình Starter, Junior, Master giúp bé lên cấp dần dần. Lớp online có báo cáo tiến độ gửi cho cha mẹ.',
 		color: brandColors.cyan,
 		pen: '#00B7D4',
 		Extra: LevelsExtra,
@@ -461,7 +411,7 @@ export default function CrayonBox() {
 					<img className="zz-crayonbox__front" src={img('tray.webp')} alt="" aria-hidden="true" draggable={false} />
 				</div>
 
-				<div className="zz-sheet" aria-live="polite" style={{ '--c': BENEFITS.find((x) => x.id === activeId).color }}>
+				<div className="zz-sheet" aria-live="polite">
 					{/* bản vô hình của cả bốn tờ: ô lưới luôn cao bằng tờ cao nhất, nên mọi tờ giấy cùng kích thước */}
 					{BENEFITS.map(({ id, title, text, Extra: X }) => (
 						<div key={id} className="zz-sheet__sizer" aria-hidden="true">
@@ -480,8 +430,6 @@ export default function CrayonBox() {
 							onFlipped={() => setPapers((all) => all.filter((x) => x.k !== p.k))}
 						/>
 					))}
-					{/* băng dính dán tờ giấy vào nền: nằm yên khi giấy cũ rơi, đổi màu theo tờ mới */}
-					<i className="zz-sheet__tape" aria-hidden="true" />
 				</div>
 
 				{/* cây sáp đang bay: đầu sáp ở gốc toạ độ để dễ đặt đúng chỗ viết */}

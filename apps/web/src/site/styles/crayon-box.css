@@ -122,6 +122,21 @@
 	box-shadow: 0 2px 3px rgb(20 10 90 / 10%), 0 26px 40px -16px rgb(20 10 90 / 36%);
 }
 
+/* băng dính dán tờ giấy: dính vào tờ nào thì rơi theo tờ đó */
+.zz-sheet__face::before {
+	content: "";
+	position: absolute;
+	top: -14px;
+	left: 50%;
+	width: 96px;
+	height: 28px;
+	translate: -50% 0;
+	rotate: 2deg;
+	background: color-mix(in srgb, var(--c) 60%, rgb(255 255 255 / 45%));
+	box-shadow: 0 1px 2px rgb(20 10 90 / 18%);
+	clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
+}
+
 .zz-sheet__paper.is-leaving {
 	z-index: 5;
 	grid-area: auto;
@@ -133,22 +148,7 @@
 }
 
 
-/* miếng băng dính: đè lên mép trên của tờ giấy (cả tờ cũ đang rơi lẫn tờ mới bên dưới) */
-.zz-sheet__tape {
-	position: absolute;
-	z-index: 6;
-	top: -14px;
-	left: 50%;
-	width: 96px;
-	height: 28px;
-	translate: -50% 0;
-	rotate: 2deg;
-	background: color-mix(in srgb, var(--c) 60%, rgb(255 255 255 / 45%));
-	box-shadow: 0 1px 2px rgb(20 10 90 / 18%);
-	clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
-	transition: background 0s linear 0.6s; /* đổi màu dứt khoát lúc băng dính mới dán lên tờ mới */
-	pointer-events: none;
-}
+.zz-sheet__title .zz-pen { white-space: normal; } /* tiêu đề dài thì xuống dòng, không đẩy rộng tờ giấy */
 
 .zz-sheet__title {
 	margin: 0;
@@ -181,99 +181,184 @@
 .zz-crayon.is-flying { opacity: 0; }
 
 /* --- phần minh hoạ riêng của từng lợi ích --- */
-.zz-sheet__big {
-	display: block;
-	font-family: var(--zz-display);
-	font-size: clamp(72px, 9vw, 116px);
-	font-weight: 800;
-	line-height: 0.9;
-	color: var(--pen);
-}
-
-.zz-sheet__caption {
-	display: block;
-	margin-bottom: 14px;
-	font-weight: 700;
-	color: var(--zz-indigo);
-}
-
-.zz-sheet__weeks ol,
-.zz-sheet__chips,
-.zz-sheet__stairs {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
+/* ---------- hình minh hoạ trên tờ giấy (xem components/CrayonArt.jsx) ---------- */
+.zz-art-weeks,
+.zz-art-mats,
+.zz-art-steps {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.zz-sheet__weeks li,
-.zz-sheet__chips li {
-	padding: 6px 16px;
-	font-weight: 700;
-	color: var(--zz-indigo);
-	border: 2.5px solid var(--pen);
-	border-radius: 999px;
-	rotate: calc((var(--k, 0) - 1.5) * 1.6deg);
+/* tờ 1: bốn thẻ dán băng, mỗi tuần một hình */
+.zz-art-weeks {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: clamp(8px, 1.6vw, 18px);
+	max-width: 460px;
 }
 
-.zz-sheet__weeks li:nth-child(1) { --k: 0; }
-.zz-sheet__weeks li:nth-child(2) { --k: 1; }
-.zz-sheet__weeks li:nth-child(3) { --k: 2; }
-.zz-sheet__weeks li:nth-child(4) { --k: 3; }
+.zz-art-weeks li {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 4px;
+	padding: 18px 6px 10px;
+	background: #fff;
+	border: 2.5px solid color-mix(in srgb, var(--tint) 70%, #fff);
+	border-radius: 16px;
+	box-shadow: 0 6px 12px -6px rgb(20 10 90 / 28%);
+	rotate: calc((var(--k) - 1.5) * 2.6deg);
+	translate: 0 calc(var(--k) * 3px);
+}
 
-.zz-sheet__kids p {
-	margin: 0 0 14px;
+.zz-art-weeks__tape {
+	position: absolute;
+	top: -9px;
+	left: 50%;
+	width: 38px;
+	height: 14px;
+	translate: -50% 0;
+	rotate: -3deg;
+	background: color-mix(in srgb, var(--tint) 75%, #fff);
+	clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+}
+
+.zz-art-weeks__art { width: 100%; max-width: 62px; height: auto; filter: drop-shadow(0 3px 3px rgb(20 10 90 / 18%)); }
+
+.zz-art-weeks b {
+	font-size: clamp(12px, 1.2vw, 14px);
+	color: var(--zz-indigo);
+}
+
+/* tờ 2: cô giáo (ngôi sao) và các bạn nhỏ */
+.zz-art-kids { display: grid; gap: 12px; }
+
+.zz-art-kids__caption {
+	margin: 0;
 	font-weight: 700;
 	color: var(--zz-indigo);
 }
 
-.zz-sheet__kids b {
+.zz-art-kids__caption b {
 	font-family: var(--zz-display);
-	font-size: 2.4em;
+	font-size: 2.2em;
 	line-height: 1;
 	color: var(--pen);
 }
 
-.zz-sheet__kids div { display: flex; flex-wrap: wrap; gap: 10px; }
+.zz-art-kids__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-.zz-sheet__kids i {
+.zz-art-kids__teacher {
+	position: relative;
+	width: clamp(46px, 5vw, 58px);
+	margin-right: 8px;
+}
+
+.zz-art-kids__teacher > svg:first-child { display: block; width: 100%; filter: drop-shadow(0 4px 4px rgb(20 10 90 / 22%)); }
+
+.zz-art-kids__love {
+	position: absolute;
+	top: -8px;
+	right: -10px;
+	width: 22px;
+	rotate: 14deg;
+}
+
+.zz-art-kids i {
+	display: block;
+	width: clamp(30px, 3.4vw, 38px);
+	aspect-ratio: 1;
+	border: 2.5px dashed color-mix(in srgb, var(--pen) 55%, transparent);
+	border-radius: 50%;
+}
+
+.zz-art-kids i.is-filled {
+	border: 0;
+	rotate: calc((var(--i) - 2.5) * 3deg);
+	translate: 0 calc(var(--i) % 2 * 3px);
+}
+
+.zz-art-kids i svg { display: block; width: 100%; filter: drop-shadow(0 3px 2px rgb(20 10 90 / 20%)); }
+
+/* tờ 3: sáu chất liệu như sáu miếng dán */
+.zz-art-mats { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+
+.zz-art-mats li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 14px 5px 6px;
+	font-weight: 700;
+	color: var(--zz-indigo);
+	background: #fff;
+	border: 2.5px solid color-mix(in srgb, var(--m) 60%, #fff);
+	border-radius: 999px;
+	box-shadow: 0 5px 10px -6px rgb(20 10 90 / 30%);
+	rotate: calc((var(--k) - 2.5) * 1.8deg);
+}
+
+.zz-art-mats__icon {
+	display: grid;
+	place-items: center;
 	width: 34px;
 	height: 34px;
+	color: var(--m);
+	background: color-mix(in srgb, var(--m) 16%, #fff);
 	border-radius: 50%;
-	border: 2.5px dashed color-mix(in srgb, var(--pen) 55%, transparent);
 }
 
-.zz-sheet__kids i.is-filled {
-	border: 2.5px solid var(--pen);
-	background: color-mix(in srgb, var(--pen) 22%, transparent);
+.zz-art-mats__icon svg { width: 22px; height: 22px; }
+
+/* tờ 4: bậc thang lên cấp, mép trên răng cưa zikzak */
+.zz-art-steps {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	gap: 10px;
 }
 
-.zz-sheet__stairs { align-items: flex-end; gap: 12px; }
-
-.zz-sheet__stairs li {
+.zz-art-steps > li:not(.zz-art-steps__flag) {
 	position: relative;
 	display: grid;
 	align-content: end;
 	justify-items: center;
-	width: clamp(78px, 9vw, 108px);
-	height: calc(64px + var(--k) * 44px);
+	gap: 4px;
+	flex: 1;
+	max-width: 118px;
+	height: calc(78px + var(--k) * 40px);
 	padding-bottom: 10px;
 	font-weight: 700;
 	color: var(--zz-indigo);
-	background: color-mix(in srgb, var(--pen) 22%, transparent);
-	border: 2.5px solid var(--pen);
-	border-radius: 12px 12px 4px 4px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--pen) 34%, #fff), color-mix(in srgb, var(--pen) 14%, #fff));
+	border: 2.5px solid color-mix(in srgb, var(--pen) 70%, #fff);
+	border-radius: 14px 14px 6px 6px;
 }
 
-.zz-sheet__stairs svg {
+.zz-art-steps > li:not(.zz-art-steps__flag)::before {
+	content: "";
 	position: absolute;
-	top: 8px;
-	width: 24px;
-	height: 24px;
-	color: var(--pen);
-	fill: var(--pen);
+	top: -9px;
+	left: -2.5px;
+	right: -2.5px;
+	height: 10px;
+	background: linear-gradient(135deg, var(--pen) 25%, transparent 25%) -5px 0 / 10px 10px, linear-gradient(225deg, var(--pen) 25%, transparent 25%) -5px 0 / 10px 10px;
+}
+
+.zz-art-steps__stars { display: flex; gap: 1px; }
+.zz-art-steps__stars svg { width: clamp(18px, 2.2vw, 24px); filter: drop-shadow(0 2px 2px rgb(20 10 90 / 25%)); }
+
+.zz-art-steps__flag {
+	align-self: flex-start;
+	width: clamp(34px, 4vw, 44px);
+	margin-left: -4px;
+	animation: zz-twinkle 2.6s ease-in-out infinite;
+}
+
+.zz-art-steps__flag svg { display: block; width: 100%; }
+
+@keyframes zz-twinkle {
+	50% { rotate: 14deg; scale: 1.12; }
 }
 
 /* ---------- điện thoại ---------- */
@@ -284,5 +369,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.zz-art-steps__flag { animation: none; }
 	.zz-crayon[aria-pressed="true"] { translate: 0 calc(var(--ph) * -0.22); } /* không có chuyển động: chỉ nhô cây đang chọn lên */
 }
