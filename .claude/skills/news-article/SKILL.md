@@ -39,6 +39,8 @@ Mặc định: đăng ngay (`published: true`) và lên dải thông tin (`in_ti
 - Định dạng jpg/png/webp, ≤ 15 MB/ảnh. Nếu là HEIC hoặc quá lớn, chuyển/giảm (vd. `convert` hoặc `sips`/`cwebp`) trước.
 - Ảnh có trẻ em: đăng khi người dùng đã gửi chính các ảnh đó cho mục đích này; không thêm ảnh từ nguồn khác.
 
+- Nhiều ảnh dọc cùng loại (giấy chứng nhận, tranh…): đặt cạnh nhau bằng `figureRow(slug, [[file, chú thích], ...])` trong `newsPosts.js` thay vì từng ảnh chiếm cả bề ngang. Ảnh chụp màn hình bài đăng nguồn chỉ dùng làm tư liệu, không đưa vào bài.
+
 ## 3b. Video trong bài (tự phát khi người xem kéo tới)
 - Trong mục `newsPosts` thêm `videos: [{ youtube: 'MÃ_VIDEO', caption: '…', title: '…' }]` (hoặc `{ src: '/brand/posts/<slug>/video.mp4', poster: '…jpg', … }` cho tệp video nhỏ), và trong `body` đặt một đoạn `<p>[[video]]</p>` đúng chỗ muốn hiện (`[[video 2]]` cho video thứ hai).
 - Video tự phát khi kéo tới, tự dừng khi kéo đi. Âm thanh: trình duyệt chỉ cho tự bật tiếng khi người xem đã chạm/bấm vào trang; chưa chạm thì video chạy tắt tiếng và tự bật tiếng ngay lần chạm/bấm đầu tiên (không bật lại nếu họ đã tự bấm "Tắt tiếng"). Không có cách nào ép bật tiếng khi chưa có tương tác.

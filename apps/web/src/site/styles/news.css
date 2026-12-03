@@ -524,3 +524,21 @@
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
+
+/* hàng ảnh cạnh nhau trong bài (giấy chứng nhận, ảnh dọc...) */
+.zz-prose .zz-figrow {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+	gap: 14px;
+	align-items: start;
+	margin: 1.4em 0;
+}
+
+.zz-prose .zz-figrow figure {
+	margin: 0;
+}
+
+.zz-prose .zz-figrow figcaption {
+	font-size: 13px;
+	line-height: 1.4;
+}
