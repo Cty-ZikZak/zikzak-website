@@ -5,6 +5,7 @@ import MascotOrb from './MascotOrb.jsx';
 import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
 import SchoolMap from './SchoolMap.jsx';
+import SchoolMarquee from './SchoolMarquee.jsx';
 import { schoolLevels, schoolPillars } from '../data/site.js';
 
 // Màu tên trường: các sắc thương hiệu đã làm đậm vừa đủ để đọc rõ trên nền xanh ngọc nhạt (xanh dương sáng, xanh lá, xanh ngọc đậm), không dùng xanh tím đậm của chữ cấp học
@@ -44,6 +45,8 @@ export default function SchoolPartners() {
 				<span className="zz-school__cap">Quý trường hợp tác cùng ZikZak</span>
 				<SchoolMap />
 			</Reveal>
+
+			<SchoolMarquee />
 
 			<div className="zz-center">
 				<Link to="/hop-dong-lien-ket-giang-day" className="zz-btn zz-btn--primary">Tìm hiểu hợp tác <ArrowRight /></Link>
