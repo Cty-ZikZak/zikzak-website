@@ -59,7 +59,7 @@
 .zz-wall__cell > .zz-pin { grid-area: 1 / 1; }
 
 /* mỗi tranh một vị trí, độ nghiêng và độ lệch riêng; ảnh 1 và 3 tràn ra ngoài lề */
-.zz-wall__cell:nth-child(1) { grid-column: 1 / 5; --r: -2.5deg; --y: 28px; --ratio: 4 / 5; margin-left: clamp(-40px, -2vw, 0px); }
+.zz-wall__cell:nth-child(1) { grid-column: 1 / 5; --r: -2.5deg; --y: 28px; --ratio: 4 / 5; margin-left: clamp(-40px, -2vw, 0px); margin-top: clamp(30px, 4.4vw, 60px); } /* hạ xuống để băng keo không nằm dưới nhãn vàng của tiêu đề */
 .zz-wall__cell:nth-child(2) { grid-column: 5 / 8; --r: 2deg; --y: -18px; --ratio: 1 / 1; margin-top: clamp(28px, 5vw, 72px); }
 .zz-wall__cell:nth-child(3) { grid-column: 8 / 13; --r: -1.5deg; --y: 56px; --ratio: 5 / 4; margin-right: clamp(-40px, -2vw, 0px); }
 .zz-wall__cell:nth-child(4) { grid-column: 2 / 6; --r: 2.8deg; --y: 0px; --ratio: 5 / 4; }
@@ -153,6 +153,7 @@
 	.zz-wall__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
 	.zz-wall__cell:nth-child(n) { grid-column: auto; margin: 0; }
 	.zz-wall__cell:nth-child(even) { margin-top: 36px; }
+	.zz-wall__cell:nth-child(1) { margin-top: 22px; }
 	.zz-wall__title { margin-bottom: -0.15em; }
 	.zz-pin::before { width: 60px; height: 20px; top: -10px; }
 }
