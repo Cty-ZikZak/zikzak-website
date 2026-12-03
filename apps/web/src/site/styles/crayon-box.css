@@ -137,7 +137,7 @@
 /* chữ "được viết" từ trái sang phải */
 .zz-sheet__write {
 	display: inline-block;
-	animation: zz-write 0.8s 0.7s steps(22, end) both; /* bắt đầu khi đầu sáp chạm giấy */
+	animation: zz-write 0.55s 0.45s steps(22, end) both; /* bắt đầu khi đầu sáp chạm giấy */
 }
 
 @keyframes zz-write {
@@ -149,10 +149,10 @@
 	max-width: 46ch;
 	font-size: clamp(16px, 1.5vw, 19px);
 	color: var(--zz-ink-2);
-	animation: zz-sheet-in 0.5s 1.75s ease-out backwards;
+	animation: zz-sheet-in 0.35s 1.16s ease-out backwards;
 }
 
-.zz-sheet__page > :last-child { animation: zz-sheet-in 0.5s 2.4s ease-out backwards; }
+.zz-sheet__page > :last-child { animation: zz-sheet-in 0.35s 1.58s ease-out backwards; }
 
 @keyframes zz-sheet-in {
 	from { opacity: 0; translate: 0 8px; }
