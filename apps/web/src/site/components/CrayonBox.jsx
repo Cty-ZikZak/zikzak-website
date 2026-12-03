@@ -17,8 +17,6 @@ const FLY = { out: 350, in: 700, title: 1100, move: 300, text: 1200, back: 900, 
 const SLOT_X = [14.5, 38.9, 61.7, 84.6];
 const HOVER = 0.45; // cây rút lên khỏi khe bằng ngần này chiều cao cây trước khi bay
 const PAD = 30; // chừa mép khi che/hiện chữ để không cắt nét
-const LETTER = 17; // bề ngang một chữ (px): bút nhấc lên rồi chạm xuống theo nhịp này
-const BOB = 5; // biên độ nhấc bút (px)
 const WRITE_TILT = 208; // góc cầm bút: đầu sáp chúc xuống, thân nghiêng sang phải
 const MATERIALS = ['Sáp màu', 'Màu nước', 'Màu poster', 'Chì', 'Thủ công', 'iPad'];
 const LEVELS = ['Starter', 'Junior', 'Master'];
@@ -356,19 +354,18 @@ export default function CrayonBox() {
 
 				add(gap, ox + r.left - 2, y, WRITE_TILT, 0.5, 'ease-in-out');
 				wipe.push({ at, css: wipePoly(L, i, r.left - 2) });
-				// bút chạy đều dọc dòng (cùng tốc độ với nét chữ hiện ra) nhưng nhấp nhẹ lên xuống theo từng chữ và hơi lắc cổ tay
+				// bút chạy đều tay dọc dòng (cùng tốc độ với nét chữ hiện ra), cao thấp trôi chậm không đều nhịp: hai sóng dài lệch nhau
 				const xa = ox + r.left - 2;
 				const span = r.right - r.left + 4;
-				const steps = Math.max(2, Math.round(span / 6));
+				const steps = Math.max(2, Math.round(span / 10));
 
 				for (let j = 1; j <= steps; j += 1) {
-					const phase = (span * j) / steps / LETTER;
-					const lift = (BOB + 1.6 * Math.sin(phase * 0.9)) * (0.5 - 0.5 * Math.cos(2 * Math.PI * phase));
+					const d = (span * j) / steps + i * 37; // lệch pha giữa các dòng
+					const drift = 3.6 * Math.sin(d / 83 + 0.7) + 2.2 * Math.sin(d / 131 + 2.1);
+					const tilt = 1.3 * Math.sin(d / 109 + 1.4);
 
-					add(dur / steps, xa + (span * j) / steps, y - lift, WRITE_TILT + 2.4 * Math.sin(2 * Math.PI * phase + 1), 0.5, 'linear');
+					add(dur / steps, xa + (span * j) / steps, y - 4 - drift, WRITE_TILT + tilt, 0.5, 'linear');
 				}
-				wipe.push({ at, css: wipePoly(L, i, i === L.rows.length - 1 ? L.w + PAD : r.right + 2) });
-				if (i < L.rows.length - 1) wipe.push({ at, css: wipePoly(L, i + 1, L.rows[i + 1].left - 2) });
 			});
 
 			const begin = wipe[0].at;
