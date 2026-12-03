@@ -16,7 +16,6 @@ const FLY = { out: 350, in: 700, title: 1100, move: 300, text: 1200, back: 900, 
 // vị trí tâm bốn khe trong hộp (phần trăm bề ngang hộp)
 const SLOT_X = [14.5, 38.9, 61.7, 84.6];
 const HOVER = 0.45; // cây rút lên khỏi khe bằng ngần này chiều cao cây trước khi bay
-const CLIP = 0.22; // phần đáy hộp che chân bút, tính theo bề ngang hộp (khớp crayon-box.css)
 const PAD = 30; // chừa mép khi che/hiện chữ để không cắt nét
 const WRITE_TILT = 208; // góc cầm bút: đầu sáp chúc xuống, thân nghiêng sang phải
 const MATERIALS = ['Sáp màu', 'Màu nước', 'Màu poster', 'Chì', 'Thủ công', 'iPad'];
@@ -172,7 +171,7 @@ export default function CrayonBox() {
 	const [flyingId, setFlyingId] = useState(null);
 	const [papers, setPapers] = useState([]); // tờ giấy đang hiện; tờ cũ (leaving) lật sang phải rồi bị bỏ
 	const rootRef = useRef(null);
-	const ghostRef = useRef(null);
+	const ghostRefs = useRef({});
 	const crayonRefs = useRef({});
 	const paperKey = useRef(0);
 
@@ -228,7 +227,7 @@ export default function CrayonBox() {
 	const liveKey = papers.find((x) => !x.leaving)?.k;
 
 	useLayoutEffect(() => {
-		const ghost = ghostRef.current;
+		const ghost = ghostRefs.current[activeId];
 		const box = rootRef.current;
 		const crayon = crayonRefs.current[activeId];
 		const paper = box?.querySelector('.zz-sheet__paper:not(.is-leaving)');
@@ -240,13 +239,10 @@ export default function CrayonBox() {
 		const extra = paper.lastElementChild;
 		const stage = box.getBoundingClientRect();
 		const slot = crayon.getBoundingClientRect();
-		const tray = crayon.parentElement.parentElement.getBoundingClientRect();
-		const clipY = tray.bottom - CLIP * tray.width; // mép che của hộp (khớp crayon-box.css)
 		const length = crayon.offsetHeight;
 		const width = crayon.offsetWidth;
 		const cx = slot.left - stage.left + slot.width / 2;
 		const homeY = slot.top - stage.top;
-		const hiddenPx = Math.max(0, slot.bottom - clipY);
 
 		ghost.style.setProperty('--gw', `${width}px`);
 		ghost.style.setProperty('--gl', `${length}px`);
@@ -311,12 +307,15 @@ export default function CrayonBox() {
 		anims.push(flight);
 
 		// phần chân bút nằm khuất trong hộp: bị che đúng như cây thật (che dần lúc rút ra và lúc cắm vào)
-		const f = Math.min(1, hiddenPx / (length * HOVER)); // chân bút ra khỏi mép che sau f phần đường rút lên
+		// bút nằm sau thành trước của hộp khi rút lên / cắm xuống; lúc bay đi viết thì nổi lên trên mọi thứ
+		const e = 0.0001;
 		anims.push(ghost.animate([
-			{ offset: 0, clipPath: `inset(0 0 ${hiddenPx}px 0)` },
-			{ offset: (outEnd * f) / total, clipPath: 'inset(0 0 0 0)' },
-			{ offset: (dropStart + FLY.drop * (1 - f)) / total, clipPath: 'inset(0 0 0 0)' },
-			{ offset: 1, clipPath: `inset(0 0 ${hiddenPx}px 0)` },
+			{ offset: 0, zIndex: 6 },
+			{ offset: outEnd / total, zIndex: 6 },
+			{ offset: outEnd / total + e, zIndex: 8 },
+			{ offset: dropStart / total - e, zIndex: 8 },
+			{ offset: dropStart / total, zIndex: 6 },
+			{ offset: 1, zIndex: 6 },
 		], { duration: total, easing: 'linear', fill: 'both' }));
 
 		// phần hình minh hoạ hiện ra khi bút viết xong
@@ -351,8 +350,6 @@ export default function CrayonBox() {
 		};
 	}, [liveKey, activeId]);
 
-	const active = BENEFITS.find((b) => b.id === activeId);
-
 	return (
 		<Reveal className="zz-crayons">
 			<div ref={rootRef} className="zz-crayons__stage">
@@ -373,6 +370,8 @@ export default function CrayonBox() {
 							</span>
 						))}
 					</div>
+					{/* thành trước của hộp phủ lên bút: bút chui xuống sau mép này */}
+					<img className="zz-crayonbox__front" src={img('tray.webp')} alt="" aria-hidden="true" draggable={false} />
 				</div>
 
 				<div className="zz-sheet" aria-live="polite">
@@ -387,7 +386,9 @@ export default function CrayonBox() {
 				</div>
 
 				{/* cây sáp đang bay: đầu sáp ở gốc toạ độ để dễ đặt đúng chỗ viết */}
-				<img ref={ghostRef} className="zz-flycrayon" src={active.img} alt="" aria-hidden="true" draggable={false} />
+				{BENEFITS.map((b) => (
+					<img key={b.id} ref={(el) => { ghostRefs.current[b.id] = el; }} className="zz-flycrayon" src={b.img} alt="" aria-hidden="true" draggable={false} />
+				))}
 			</div>
 		</Reveal>
 	);
