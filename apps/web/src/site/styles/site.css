@@ -161,39 +161,20 @@
 	text-align: left;
 }
 
+/* nhãn mục: một mẩu băng keo giấy dán lệch, hai đầu răng cưa, cùng motif băng keo của tờ giấy và tranh ghim */
 .zz-eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	margin-bottom: 14px;
-	padding: 6px 14px 6px 8px;
+	display: inline-block;
+	margin-bottom: 16px;
+	padding: 7px 22px;
 	font-size: 13px;
-	font-weight: 700;
-	letter-spacing: 0.06em;
+	font-weight: 800;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
-	color: var(--zz-blue);
-	background: var(--zz-glass);
-	border: 1px solid var(--zz-glass-border);
-	border-radius: 999px;
-	-webkit-backdrop-filter: blur(12px);
-	backdrop-filter: blur(12px);
-}
-
-.zz-eyebrow__dots {
-	display: inline-flex;
-	gap: 3px;
-}
-
-.zz-eyebrow__dots i {
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: var(--c);
-	box-shadow: inset 0 1px 1px rgb(255 255 255 / 70%);
-}
-
-.zz-eyebrow__dots i:nth-child(2) {
-	transform: translateY(3px);
+	color: var(--zz-indigo);
+	background: color-mix(in srgb, var(--zz-yellow) 88%, #fff);
+	box-shadow: 0 1px 2px rgb(20 10 90 / 16%);
+	clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 50%, 98% 75%, 100% 100%, 0 100%, 2% 75%, 0 50%, 2% 25%);
+	rotate: -1.5deg;
 }
 
 .zz-title {

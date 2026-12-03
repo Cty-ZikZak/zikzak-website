@@ -2481,7 +2481,7 @@ a.zz-tile:hover {
 }
 
 /* thẻ địa chỉ kính nổi ở góc dưới trái */
-.zz-map__card.zz-lg {
+.zz-map__card {
 	--lg-r: 26px;
 	position: absolute;
 	left: 22px;
@@ -2556,7 +2556,7 @@ a.zz-tile:hover {
 }
 
 @media (max-width: 700px) {
-	.zz-map__card.zz-lg {
+	.zz-map__card {
 		left: 12px;
 		right: 12px;
 		bottom: 12px;
@@ -2576,7 +2576,7 @@ a.zz-tile:hover {
 @media (prefers-reduced-motion: reduce) {
 	.zz-map__frame::before,
 	.zz-map__ripple i,
-	.zz-map__card.zz-lg,
+	.zz-map__card,
 	.zz-map__orb { animation: none; }
 }
 
@@ -2586,7 +2586,7 @@ a.zz-tile:hover {
 		height: 400px;
 	}
 
-	.zz-map__card.zz-lg {
+	.zz-map__card {
 		left: 14px;
 		right: 14px;
 		bottom: 14px;
@@ -2626,7 +2626,7 @@ a.zz-tile:hover {
 }
 
 @media (max-width: 640px) {
-	.zz-map__card.zz-lg .zz-btn {
+	.zz-map__card .zz-btn {
 		width: auto;
 		flex: 0 0 auto;
 		min-width: 0;
@@ -2993,4 +2993,88 @@ a.zz-tile:hover {
 		drop-shadow(0 -1px 0 rgb(255 255 255 / 85%))
 		drop-shadow(0 2px 0 rgb(26 0 200 / 45%))
 		drop-shadow(0 6px 5px rgb(26 0 200 / 35%));
+}
+
+
+/* ======================================================================
+   Ô LIÊN HỆ + THẺ ĐỊA CHỈ: tờ giấy ghim bằng băng keo, biểu tượng phẳng (không còn bong bóng bóng loáng)
+   ====================================================================== */
+
+.zz-contact__row,
+.zz-map__card {
+	background: #fffdf7;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 2px 3px rgb(20 10 90 / 10%), 0 18px 28px -16px rgb(20 10 90 / 36%);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.zz-contact__row {
+	position: relative;
+	min-height: 0;
+	padding: 14px 20px 14px 16px;
+	transition: translate 0.25s ease, rotate 0.25s ease;
+}
+
+.zz-contact__row:nth-child(odd) { rotate: -0.6deg; }
+.zz-contact__row:nth-child(even) { rotate: 0.5deg; }
+.zz-contact__row:hover { translate: 0 -3px; rotate: 0deg; }
+
+/* mẩu băng keo ở góc, màu theo biểu tượng */
+.zz-contact__row::before,
+.zz-map__card::before {
+	content: "";
+	position: absolute;
+	top: -9px;
+	right: 18px;
+	width: 46px;
+	height: 16px;
+	rotate: 4deg;
+	background: color-mix(in srgb, var(--tape, var(--zz-cyan)) 62%, rgb(255 255 255 / 45%));
+	box-shadow: 0 1px 2px rgb(20 10 90 / 14%);
+	clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
+}
+
+.zz-contact__row:nth-child(1) { --tape: var(--zz-yellow); }
+.zz-contact__row:nth-child(2) { --tape: var(--zz-cyan); }
+.zz-contact__row:nth-child(3) { --tape: var(--zz-lime); }
+.zz-contact__row:nth-child(4) { --tape: var(--zz-blue); }
+.zz-map__card { --tape: var(--zz-yellow); }
+
+.zz-chip {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	color: #fff;
+	background: var(--c);
+	box-shadow: 0 3px 0 rgb(20 10 90 / 18%);
+}
+
+.zz-chip svg { width: 22px; height: 22px; }
+
+/* nền vàng / xanh ngọc sáng: biểu tượng chàm cho dễ đọc */
+.zz-chip[style*="yellow"],
+.zz-chip[style*="cyan"] { color: var(--zz-indigo); }
+
+.zz-contact__row small,
+.zz-map__card small {
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--zz-ink-3);
+}
+
+.zz-map__card { animation: none; border-radius: 12px; }
+
+@media (max-width: 640px) {
+	.zz-map__card .zz-chip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-contact__row { transition: none; }
 }
