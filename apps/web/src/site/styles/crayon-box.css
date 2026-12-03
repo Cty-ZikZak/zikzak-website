@@ -55,7 +55,7 @@
 	position: absolute;
 	bottom: calc(var(--W) * 0.12);
 	left: var(--cx);
-	width: calc(var(--ph) * 0.364); /* cố định bề ngang: không để khe sát mép phải bị co lại (cây "ốm") */
+	width: calc(var(--ph) * 0.286); /* cố định bề ngang (đúng tỉ lệ ảnh 257×900): không để khe sát mép phải bị co lại (cây "ốm") */
 	height: var(--ph);
 	translate: -50% 0;
 }
@@ -74,7 +74,7 @@
 
 .zz-crayon img {
 	display: block;
-	width: 100%; /* ảnh bốn cây hơi khác bề ngang (309–343px / 900px): ép chung một cỡ để cây nào cũng cân */
+	width: 100%; /* bốn ảnh cùng tỉ lệ 257×900, ép chung một cỡ để cây nào cũng cân */
 	height: 100%;
 	user-select: none;
 	-webkit-user-drag: none;
