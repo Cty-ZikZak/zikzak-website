@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone } from 'lucide-react';
+import { MessageCircle, Phone, X } from 'lucide-react';
 import { ZaloIcon } from './icons.jsx';
 import { contact } from '../data/site.js';
 
@@ -49,6 +49,16 @@ function ZaloGlyph() {
 
 // Nút gọi / Zalo luôn hiển thị: viên kính lỏng trong vắt có biểu tượng nổi khối trên máy tính, thanh dưới cùng trên điện thoại.
 export default function QuickContact() {
+	const [open, setOpen] = useState(false);
+
+	useEffect(() => {
+		if (!open) return undefined;
+		const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+
+		window.addEventListener('keydown', onKey);
+		return () => window.removeEventListener('keydown', onKey);
+	}, [open]);
+
 	return (
 		<>
 			<div className="zz-quick">
@@ -62,10 +72,23 @@ export default function QuickContact() {
 				</a>
 			</div>
 
-			<div className="zz-mobilebar zz-glass">
-				<a href={`tel:${contact.hotline}`}><Phone /> Gọi</a>
-				<a href={contact.zalo} target="_blank" rel="noreferrer"><ZaloIcon /> Zalo</a>
-				<Link to="/dang-ky" className="zz-btn zz-btn--primary">Học thử</Link>
+			{/* điện thoại: một nút "Liên hệ", bấm thì xổ ra Gọi / Zalo / Học thử */}
+			<div className={`zz-mobilebar${open ? ' is-open' : ''}`}>
+				{open ? <button type="button" className="zz-mobilebar__scrim" aria-label="Đóng" onClick={() => setOpen(false)} /> : null}
+				<div className="zz-mobilebar__menu zz-glass" id="zz-quick-menu" aria-hidden={!open} inert={!open ? '' : undefined}>
+					<a href={`tel:${contact.hotline}`} onClick={() => setOpen(false)}><Phone /> Gọi {contact.hotlineDisplay}</a>
+					<a href={contact.zalo} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}><ZaloIcon /> Nhắn Zalo</a>
+					<Link to="/dang-ky" className="zz-btn zz-btn--primary" onClick={() => setOpen(false)}>Học thử miễn phí</Link>
+				</div>
+				<button
+					type="button"
+					className="zz-mobilebar__toggle zz-glass"
+					aria-expanded={open}
+					aria-controls="zz-quick-menu"
+					onClick={() => setOpen((v) => !v)}
+				>
+					{open ? <X /> : <MessageCircle />} {open ? 'Đóng' : 'Liên hệ'}
+				</button>
 			</div>
 		</>
 	);
