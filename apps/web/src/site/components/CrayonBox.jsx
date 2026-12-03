@@ -144,12 +144,61 @@ function wipePoly({ rows, w, h }, i, x) {
 	return `polygon(${-PAD}px ${-PAD}px, ${w + PAD}px ${-PAD}px, ${w + PAD}px ${top}px, ${x}px ${top}px, ${x}px ${bot}px, ${-PAD}px ${bot}px)`;
 }
 
+const BEND_STRIPS = 9; // tờ giấy lật được cắt thành ngần này dải nối nhau để uốn cong như giấy mềm
+
+// dựng tờ giấy "mềm" từ bản sao mặt giấy hiện có: các dải nối từ gáy (mép phải) sang trái, mỗi khớp uốn thêm một chút
+function buildBend(paper) {
+	const face = paper.querySelector('.zz-sheet__face');
+	const W = face.offsetWidth;
+	const H = face.offsetHeight;
+	const w = W / BEND_STRIPS;
+	const root = document.createElement('div');
+	root.className = 'zz-bend';
+	const shadow = document.createElement('div');
+	shadow.className = 'zz-bend__shadow';
+	root.appendChild(shadow);
+	let parent = root;
+
+	for (let k = 0; k < BEND_STRIPS; k += 1) {
+		const strip = document.createElement('div');
+		strip.className = 'zz-bend__strip';
+		strip.style.width = `${w}px`;
+		strip.style.height = `${H}px`;
+		strip.style.left = k === 0 ? `${W - w}px` : `${-w}px`;
+		if (k > 0) strip.classList.add('is-joint');
+
+		const front = document.createElement('div');
+		front.className = 'zz-bend__win';
+		front.style.width = `${w + 1}px`; // chồng 1px để không hở khe giữa các dải
+		const copy = face.cloneNode(true);
+		copy.removeAttribute('style');
+		copy.style.cssText = `position:absolute;top:0;margin:0;width:${W}px;height:${H}px;left:${-(W - (k + 1) * w)}px`;
+		front.appendChild(copy);
+
+		const back = document.createElement('div');
+		back.className = 'zz-bend__win is-back';
+		back.style.width = `${w + 1}px`;
+
+		strip.append(front, back);
+		parent.appendChild(strip);
+		parent = strip;
+	}
+
+	paper.appendChild(root);
+}
+
 function Paper({ b, leaving, onFlipped }) {
 	const { Extra } = b;
+	const ref = useRef(null);
 	const done = onFlipped ? (e) => { if (e.animationName === 'zz-flip') onFlipped(); } : undefined;
+
+	useLayoutEffect(() => {
+		if (leaving && ref.current && !ref.current.querySelector('.zz-bend')) buildBend(ref.current);
+	}, [leaving]);
 
 	return (
 		<div
+			ref={ref}
 			className={`zz-sheet__paper${leaving ? ' is-leaving' : ''}`}
 			style={{ '--c': b.color, '--pen': b.pen }}
 			aria-hidden={leaving ? 'true' : undefined}
@@ -162,7 +211,6 @@ function Paper({ b, leaving, onFlipped }) {
 				<p className="zz-sheet__text">{nb(b.text)}</p>
 				<Extra />
 			</div>
-			<div className="zz-sheet__back" aria-hidden="true" />
 		</div>
 	);
 }
@@ -378,6 +426,16 @@ export default function CrayonBox() {
 				</div>
 
 				<div className="zz-sheet" aria-live="polite">
+					{/* bản vô hình của cả bốn tờ: ô lưới luôn cao bằng tờ cao nhất, nên mọi tờ giấy cùng kích thước */}
+					{BENEFITS.map(({ id, title, text, Extra: X }) => (
+						<div key={id} className="zz-sheet__sizer" aria-hidden="true">
+							<div className="zz-sheet__face">
+								<h3 className="zz-sheet__title"><span className="zz-sheet__write"><Pen kind="swoosh" color="transparent">{title}</Pen></span></h3>
+								<p className="zz-sheet__text">{nb(text)}</p>
+								<X />
+							</div>
+						</div>
+					))}
 					{papers.map((p) => (
 						<Paper
 							key={p.k}
