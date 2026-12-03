@@ -1384,15 +1384,48 @@ a.zz-tile:hover {
 }
 
 .zz-smap__shape {
-	fill: #fffdf7;
-	stroke: rgb(20 10 90 / 8%);
-	stroke-width: 1.5;
+	fill: color-mix(in srgb, var(--c) 38%, #fff);
+	stroke: #fff; /* viền trắng dày như miếng sticker cắt rời */
+	stroke-width: 6;
+	paint-order: stroke;
 	filter: drop-shadow(0 8px 8px rgb(20 10 90 / 22%));
 	transition: fill 0.25s ease;
 }
 
+.zz-smap__doodle { pointer-events: none; }
+
+.zz-smap__trail {
+	fill: none;
+	stroke: var(--zz-indigo);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-dasharray: 2 10;
+	opacity: 0.55;
+	animation: zz-trail 2.4s linear infinite;
+}
+
+@keyframes zz-trail { to { stroke-dashoffset: -24; } }
+
+.zz-smap__cloud { fill: rgb(255 255 255 / 85%); animation: zz-cloud 9s ease-in-out infinite; }
+.zz-smap__cloud--b { animation-duration: 12s; animation-direction: reverse; }
+
+@keyframes zz-cloud {
+	0%, 100% { translate: -10px 0; }
+	50% { translate: 14px 0; }
+}
+
+.zz-smap__boat { animation: zz-boat 3.4s ease-in-out infinite; }
+.zz-smap__boat--b { animation-delay: -1.7s; }
+
+@keyframes zz-boat {
+	0%, 100% { translate: 0 0; rotate: -4deg; }
+	50% { translate: 0 -4px; rotate: 4deg; }
+}
+
+.zz-smap__plane { pointer-events: none; }
+
 .zz-smap__d.is-active { transform: translateY(-6px) scale(1.04); }
-.zz-smap__d.is-active .zz-smap__shape { fill: color-mix(in srgb, var(--zz-yellow) 42%, #fffdf7); }
+.zz-smap__d.is-active .zz-smap__shape { fill: color-mix(in srgb, var(--c) 82%, #fff); }
 .zz-smap__d:focus-visible .zz-smap__shape { stroke: var(--zz-indigo); stroke-width: 3; }
 
 .zz-smap__name {
@@ -1419,6 +1452,17 @@ a.zz-tile:hover {
 @keyframes zz-pin-drop {
 	0% { translate: 0 -18px; }
 	100% { translate: 0 0; }
+}
+
+/* nhân vật của cấp học nhô lên từ mép tờ giấy */
+.zz-smap__mascot {
+	position: absolute;
+	right: 14px;
+	top: -58px;
+	width: 92px;
+	height: auto;
+	pointer-events: none;
+	animation: zz-school-bob 2.1s ease-in-out infinite;
 }
 
 /* tờ giấy ghi danh sách trường của quận đang chọn */
@@ -1511,7 +1555,8 @@ a.zz-tile:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.zz-smap__d, .zz-smap__d.is-active .zz-smap__pin { animation: none; transition: none; }
+	.zz-smap__d, .zz-smap__d.is-active .zz-smap__pin, .zz-smap__trail, .zz-smap__cloud, .zz-smap__boat, .zz-smap__mascot { animation: none; transition: none; }
+	.zz-smap__plane { display: none; }
 }
 
 @media (max-width: 1000px) {
