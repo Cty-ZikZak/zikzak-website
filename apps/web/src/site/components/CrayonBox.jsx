@@ -146,7 +146,7 @@ function wipePoly({ rows, w, h }, i, x) {
 
 function Paper({ b, leaving, onFlipped }) {
 	const { Extra } = b;
-	const done = onFlipped ? (e) => { if (e.target === e.currentTarget) onFlipped(); } : undefined;
+	const done = onFlipped ? (e) => { if (e.animationName === 'zz-flip') onFlipped(); } : undefined;
 
 	return (
 		<div
@@ -155,11 +155,14 @@ function Paper({ b, leaving, onFlipped }) {
 			aria-hidden={leaving ? 'true' : undefined}
 			onAnimationEnd={leaving ? done : undefined}
 		>
-			<h3 className="zz-sheet__title">
-				<span className="zz-sheet__write"><Pen kind="swoosh" color={b.pen} delay={FLY.out + FLY.in + FLY.title}>{b.title}</Pen></span>
-			</h3>
-			<p className="zz-sheet__text">{nb(b.text)}</p>
-			<Extra />
+			<div className="zz-sheet__face">
+				<h3 className="zz-sheet__title">
+					<span className="zz-sheet__write"><Pen kind="swoosh" color={b.pen} delay={FLY.out + FLY.in + FLY.title}>{b.title}</Pen></span>
+				</h3>
+				<p className="zz-sheet__text">{nb(b.text)}</p>
+				<Extra />
+			</div>
+			<div className="zz-sheet__back" aria-hidden="true" />
 		</div>
 	);
 }
@@ -236,7 +239,7 @@ export default function CrayonBox() {
 
 		const title = paper.querySelector('.zz-sheet__write');
 		const text = paper.querySelector('.zz-sheet__text');
-		const extra = paper.lastElementChild;
+		const extra = paper.querySelector('.zz-sheet__face').lastElementChild;
 		const stage = box.getBoundingClientRect();
 		const slot = crayon.getBoundingClientRect();
 		const length = crayon.offsetHeight;
