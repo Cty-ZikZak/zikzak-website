@@ -104,32 +104,30 @@
 	inset: 0;
 	z-index: -1;
 	overflow: hidden;
-	background: linear-gradient(165deg, #eaf1ff 0%, #f4eeff 45%, #e6fbff 100%);
+	background: #fff;
 	pointer-events: none;
 }
 
-.zz-backdrop__blob {
+/* nền trắng, màu xanh aqua loang nhẹ và chuyển động rất chậm (không dùng hình tròn rõ nét) */
+.zz-backdrop::before {
+	content: "";
 	position: absolute;
-	width: var(--s);
-	height: var(--s);
-	border-radius: 50%;
-	background: radial-gradient(circle at 35% 35%, var(--c), transparent 68%);
-	/* không dùng filter: blur — gradient đã tự mềm, blur diện tích lớn làm nặng máy yếu */
-	opacity: 0.55;
+	inset: -30%;
+	background:
+		radial-gradient(60% 50% at 20% 25%, rgb(120 232 224 / 38%), transparent 70%),
+		radial-gradient(55% 50% at 80% 30%, rgb(160 240 236 / 32%), transparent 70%),
+		radial-gradient(65% 55% at 55% 85%, rgb(110 222 232 / 30%), transparent 72%);
 	will-change: transform;
-	animation: zz-drift var(--d, 30s) ease-in-out infinite alternate;
+	animation: zz-aqua 26s ease-in-out infinite alternate;
 }
 
-.zz-backdrop__pattern {
-	position: absolute;
-	inset: 0;
-	opacity: 0.35;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cpath d='M0 30 L20 10 L40 30 L60 10 L80 30 L100 10 L120 30' fill='none' stroke='%23176be0' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E");
+@keyframes zz-aqua {
+	from { transform: translate3d(-4%, -3%, 0) scale(1); }
+	to { transform: translate3d(4%, 3%, 0) scale(1.08); }
 }
 
-@keyframes zz-drift {
-	from { transform: translate3d(0, 0, 0) scale(1); }
-	to { transform: translate3d(var(--x, 40px), var(--y, -30px), 0) scale(1.12); }
+@media (prefers-reduced-motion: reduce) {
+	.zz-backdrop::before { animation: none; }
 }
 
 /* ---------- Bố cục chung ---------- */
