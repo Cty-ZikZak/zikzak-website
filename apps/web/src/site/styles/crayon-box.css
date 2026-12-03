@@ -32,11 +32,23 @@
 	pointer-events: none;
 }
 
-/* các cây bút nằm trên khay nhưng bị cắt ngang mép trước khay, nên trông như cắm trong khe */
+/* thành trước của khay (từ mép dưới của khe trở xuống, ~30% chiều cao ảnh) vẽ lại lên trên bút: bút chui xuống sau mép đó */
+.zz-crayonbox__front {
+	position: absolute;
+	z-index: 7;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: auto;
+	clip-path: inset(30% 0 0 0);
+	user-select: none;
+	pointer-events: none;
+}
+
+/* các cây bút nằm giữa khay (phía sau) và thành trước, nên trông như cắm trong khe */
 .zz-crayonbox__pencils {
 	position: absolute;
 	inset: 0;
-	clip-path: inset(0 0 calc(var(--W) * 0.22) 0);
 }
 
 .zz-crayon-slot {
