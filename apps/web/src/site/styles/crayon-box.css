@@ -124,9 +124,14 @@
 
 .zz-sheet__paper.is-leaving {
 	z-index: 5;
+	grid-area: auto;
+	position: absolute; /* ra khỏi lưới: tờ cũ chỉ còn là một lớp rơi riêng, không dính gì tới tờ mới bên dưới */
+	inset: 0;
+	isolation: isolate;
 	pointer-events: none;
 	will-change: transform, opacity;
 }
+
 
 /* miếng băng dính: đè lên mép trên của tờ giấy (cả tờ cũ đang rơi lẫn tờ mới bên dưới) */
 .zz-sheet__tape {
@@ -141,7 +146,7 @@
 	background: color-mix(in srgb, var(--c) 60%, rgb(255 255 255 / 45%));
 	box-shadow: 0 1px 2px rgb(20 10 90 / 18%);
 	clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
-	transition: background 0.3s ease 0.55s;
+	transition: background 0s linear 0.6s; /* đổi màu dứt khoát lúc băng dính mới dán lên tờ mới */
 	pointer-events: none;
 }
 

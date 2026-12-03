@@ -357,14 +357,14 @@ export default function CrayonBox() {
 				// bút chạy đều tay dọc dòng (cùng tốc độ với nét chữ hiện ra), cao thấp trôi chậm không đều nhịp: hai sóng dài lệch nhau
 				const xa = ox + r.left - 2;
 				const span = r.right - r.left + 4;
-				const steps = Math.max(2, Math.round(span / 10));
+				const steps = Math.max(2, Math.round(span / 7));
 
 				for (let j = 1; j <= steps; j += 1) {
 					const d = (span * j) / steps + i * 37; // lệch pha giữa các dòng
-					const drift = 3.6 * Math.sin(d / 83 + 0.7) + 2.2 * Math.sin(d / 131 + 2.1);
-					const tilt = 1.3 * Math.sin(d / 109 + 1.4);
+					const drift = 7.5 * Math.sin(d / 67 + 0.7) + 4.5 * Math.sin(d / 109 + 2.1) + 1.8 * Math.sin(d / 38 + 4);
+					const tilt = 2.2 * Math.sin(d / 91 + 1.4);
 
-					add(dur / steps, xa + (span * j) / steps, y - 4 - drift, WRITE_TILT + tilt, 0.5, 'linear');
+					add(dur / steps, xa + (span * j) / steps, y - 8 - drift, WRITE_TILT + tilt, 0.5, 'linear');
 				}
 			});
 
