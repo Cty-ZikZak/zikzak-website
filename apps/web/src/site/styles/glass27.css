@@ -3064,6 +3064,7 @@ a.zz-tile:hover {
 
 .zz-btn::after { z-index: 0; }
 .zz-mobilebar__toggle { position: relative; }
+<<<<<<< HEAD
 
 
 /* ======================================================================
@@ -3282,3 +3283,5 @@ a.zz-tile:hover {
 	.zz-news__tag { margin-left: 0; }
 	.zz-news__title { font-size: 24px; }
 }
+=======
+>>>>>>> parent of 1c9fb96 (Chọn độ tuổi: đổi ô kính thành miếng dán lớn, con số khổng lồ, nảy khi bấm)
