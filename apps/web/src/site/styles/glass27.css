@@ -3305,3 +3305,23 @@ a.zz-tile:hover {
 /* bản tin: tiêu đề gọn lại và cao thêm để nội dung dài không tràn khỏi ô */
 .zz-news__title { font-size: clamp(24px, 2.8vw, 40px); }
 .zz-news--long .zz-news__title { font-size: clamp(22px, 2.4vw, 34px); }
+
+/* Điện thoại: logo và cụm tiêu đề "Ươm mầm sáng tạo cho mọi lứa tuổi" nhỏ lại cho đỡ ngợp */
+@media (max-width: 640px) {
+	.zz-hero2__logo {
+		max-width: min(290px, 78%);
+		margin-bottom: 8px;
+	}
+
+	.zz-hero2 .zz-h1__big {
+		font-size: 19cqw;
+	}
+
+	.zz-hero2 .zz-h1__hand {
+		font-size: 25cqw;
+	}
+
+	.zz-hero2 .zz-h1__sub {
+		font-size: 11.6cqw;
+	}
+}
