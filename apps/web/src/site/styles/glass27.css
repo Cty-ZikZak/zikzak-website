@@ -3182,3 +3182,22 @@ a.zz-tile:hover {
 	.zz-schooltree__level { grid-template-columns: 1fr; }
 	.zz-schooltree__level dl { grid-template-columns: 1fr; }
 }
+
+/* ---- KÍNH KHÚC XẠ THẬT cho nút chính (chỉ Chrome/Edge/Android; Safari giữ kính mờ) ---- */
+.zz-lens .zz-btn--primary,
+.zz-lens .zz-mobilebar__toggle {
+	backdrop-filter: url(#zz-lens-pill) blur(1px) saturate(1.8) brightness(1.06);
+}
+
+.zz-lens .zz-quick__btn {
+	backdrop-filter: url(#zz-lens-round) saturate(1.8) brightness(1.08);
+}
+
+/* nút chính trong hơn để thấy nền bị bẻ cong phía sau */
+.zz-lens .zz-btn--primary {
+	background:
+		radial-gradient(90% 90% at 50% 120%, rgb(190 255 250 / calc(var(--zz-lit) * 85%)) 0%, rgb(190 255 250 / 0%) 70%),
+		linear-gradient(160deg, rgb(0 232 215 / calc(var(--zz-lit) * 95%)) 0%, rgb(30 245 226 / calc(var(--zz-lit) * 85%)) 100%),
+		radial-gradient(90% 80% at 50% 130%, rgb(80 220 255 / 45%) 0%, rgb(80 220 255 / 0%) 70%),
+		linear-gradient(160deg, rgb(26 10 200 / 72%) 0%, rgb(24 70 240 / 52%) 55%, rgb(40 150 255 / 40%) 100%);
+}

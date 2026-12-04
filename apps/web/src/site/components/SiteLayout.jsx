@@ -6,6 +6,7 @@ import SiteFooter from './SiteFooter.jsx';
 import QuickContact from './QuickContact.jsx';
 import usePauseOffscreen from '../lib/usePauseOffscreen.js';
 import { PenDefs } from './Pen.jsx';
+import LiquidLens from './LiquidLens.jsx';
 import '../styles/site.css';
 import '../styles/glass27.css';
 
@@ -68,6 +69,7 @@ export default function SiteLayout({ title, description, children, plain = false
 			</div>
 
 			<PenDefs />
+			<LiquidLens />
 			<SiteHeader />
 			<main id="main" key={pathname} className="zz-page-in">{children}</main>
 			<SiteFooter />
