@@ -4,7 +4,6 @@ import { ArrowRight, BookOpen, Palette, Smile, Trophy } from 'lucide-react';
 import MascotOrb from './MascotOrb.jsx';
 import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
-import SchoolMap from './SchoolMap.jsx';
 import SchoolMarquee from './SchoolMarquee.jsx';
 import { schoolLevels, schoolPillars } from '../data/site.js';
 
@@ -43,7 +42,6 @@ export default function SchoolPartners() {
 
 			<Reveal className="zz-school__partners">
 				<span className="zz-school__cap">Quý trường hợp tác cùng ZikZak</span>
-				<SchoolMap />
 			</Reveal>
 
 			<SchoolMarquee />
