@@ -3239,13 +3239,15 @@ a.zz-tile:hover {
 	margin: clamp(36px, 5vw, 64px) calc(50% - 50vw) 0;
 	padding: clamp(18px, 2.4vw, 30px) 0;
 	display: grid;
-	gap: clamp(10px, 1.6vw, 20px);
+	gap: 0;
 	overflow: hidden;
 	width: 100vw;
 }
 
 .zz-marquee__row {
 	overflow: hidden;
+	padding: 0.12em 0; /* chừa chỗ cho dấu trên (Ầ) và dấu dưới (Ạ), không bị cắt */
+	margin: -0.12em 0;
 }
 
 .zz-marquee__track {
@@ -3270,7 +3272,7 @@ a.zz-tile:hover {
 .zz-marquee__word {
 	font-family: var(--zz-display);
 	font-weight: 900;
-	line-height: 1.05;
+	line-height: 1.4;
 	letter-spacing: -0.02em;
 	white-space: nowrap;
 }
@@ -3290,7 +3292,7 @@ a.zz-tile:hover {
 .zz-marquee__level {
 	font-family: var(--zz-display);
 	font-weight: 900;
-	line-height: 1.05;
+	line-height: 1.4;
 	letter-spacing: -0.02em;
 	white-space: nowrap;
 	color: var(--zz-indigo);
