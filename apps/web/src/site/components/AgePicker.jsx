@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import MascotOrb from './MascotOrb.jsx';
 import Reveal from './Reveal.jsx';
 import { ageGroups, programById } from '../data/site.js';
@@ -22,12 +22,15 @@ export default function AgePicker({ openId: controlledId, onChange }) {
 						<button
 							type="button"
 							className="zz-agecard__head"
+							aria-label={group.label}
 							aria-expanded={open}
 							aria-controls={`age-list-${group.id}`}
 							onClick={() => setOpenId(open ? null : group.id)}
 						>
-							<span className="zz-agecard__label">{group.label}</span>
-							<ChevronDown aria-hidden="true" />
+							<span className="zz-agecard__pre">{group.pre}</span>
+							<span className="zz-agecard__big">{group.big}</span>
+							<span className="zz-agecard__post">{group.post}</span>
+							<Plus aria-hidden="true" />
 						</button>
 						<div id={`age-list-${group.id}`} className="zz-agecard__body" role="region" aria-label={`Chương trình cho ${group.label}`}>
 							<ul className="zz-agecard__list">
