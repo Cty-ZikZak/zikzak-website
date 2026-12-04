@@ -1,7 +1,8 @@
 import React from 'react';
 import { partnerSchools } from '../data/site.js';
 
-const FILLS = ['#fff', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
+// 5 màu thương hiệu sáng, đọc rõ trên nền chàm; tô tuần tự nên hai trường cạnh nhau luôn khác màu
+const FILLS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', '#fff', '#ff7ad9'];
 const SPARKS = ['#ff5bd6', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
 
 const items = partnerSchools.map((s) => ({ level: s.level.toLocaleUpperCase('vi'), name: s.name.toLocaleUpperCase('vi'), district: s.district.toLocaleUpperCase('vi') }));
@@ -13,17 +14,17 @@ const Spark = ({ color }) => (
 );
 
 // Hai dải tên trường chạy ngược chiều: "MẦM NON" chữ viền, tên trường chữ đặc nhiều màu; ngăn cách bằng ngôi sao lấp lánh.
-function Row({ list, reverse }) {
+function Row({ list, reverse, shift = 0 }) {
 	return (
 		<div className={`zz-marquee__row${reverse ? ' is-reverse' : ''}`} aria-hidden="true">
 			<div className="zz-marquee__track">
 				{[0, 1].map((copy) => (
 					<div className="zz-marquee__set" key={copy}>
-						{[...list, ...list].map((item, i) => (
+						{list.map((item, i) => (
 							<React.Fragment key={`${item.level}-${item.name}-${i}`}>
 								<span className="zz-marquee__item">
 									<span className="zz-marquee__level">{item.level}</span>
-									<span className="zz-marquee__word" style={{ color: FILLS[i % FILLS.length] }}>{item.name}</span>
+									<span className="zz-marquee__word" style={{ color: FILLS[(i + shift) % FILLS.length] }}>{item.name}</span>
 									<span className="zz-marquee__level">{item.district}</span>
 								</span>
 								<Spark color={SPARKS[i % SPARKS.length]} />
@@ -43,7 +44,7 @@ export default function SchoolMarquee() {
 	return (
 		<div className="zz-marquee" role="img" aria-label={`Các trường hợp tác: ${partnerSchools.map((s) => s.name).join(', ')}`}>
 			<Row list={items} />
-			<Row list={rotated} reverse />
+			<Row list={rotated} reverse shift={2} />
 		</div>
 	);
 }
