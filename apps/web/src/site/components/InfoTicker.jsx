@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { announcements } from '../data/site.js';
+import { announcements, brandColors } from '../data/site.js';
+
+// nền tối → chữ sáng; nền sáng → chữ tối (giữ độ tương phản)
+const DARK_BG = [brandColors.blue, brandColors.indigo];
 
 /*
   Dải thông tin dạng "bản tin phóng lớn":
@@ -55,7 +58,7 @@ function Slide({ item, gi, hidden }) {
 					{item.href ? <span className="zz-tile__go" aria-hidden="true"><ArrowRight /></span> : null}
 				</span>
 
-				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`} style={{ '--c': item.color }}>
+				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`} style={{ '--c': item.color, '--ink': DARK_BG.includes(item.color) ? '#fff' : 'var(--zz-indigo)' }}>
 					<span className="zz-news__img">
 						<img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} />
 					</span>
@@ -125,7 +128,7 @@ export default function InfoTicker({ items = announcements }) {
 			Hc = disc.offsetHeight || Wc;
 			const narrow = W <= 700;
 			Wx = Math.min(1120, W - (narrow ? 32 : 56));
-			Hx = narrow ? 470 : 310;
+			Hx = narrow ? 540 : 350;
 			G = W > 640 ? 30 : 22;
 			track.style.height = `${Hx}px`;
 			orbs.forEach((o) => { o.size = o.el.offsetWidth; });
