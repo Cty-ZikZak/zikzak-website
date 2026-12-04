@@ -3019,7 +3019,7 @@ a.zz-tile:hover {
 /* ---- DẢI TÊN TRƯỜNG CHẠY NGANG (hai hàng ngược chiều) ---- */
 .zz-marquee {
 	position: relative;
-	margin: clamp(36px, 5vw, 64px) calc(50% - 50vw) 0;
+	margin: calc(-1 * clamp(14px, 2vw, 26px)) calc(50% - 50vw) 0;
 	padding: clamp(18px, 2.4vw, 30px) 0;
 	display: grid;
 	gap: 0;
@@ -3101,3 +3101,35 @@ a.zz-tile:hover {
 .zz-school-band .zz-pillar h3 { color: var(--zz-indigo); }
 .zz-school-band .zz-school__cap { color: #fff; }
 .zz-school-band .zz-level2__name { color: #fff; }
+
+/* danh sách tên từng trường dưới dải chữ chạy */
+.zz-schoollist {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px clamp(10px, 1.6vw, 18px);
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+}
+
+.zz-schoollist li {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 8px 16px;
+	border: 1.5px solid rgb(255 255 255 / 55%);
+	border-radius: 999px;
+	color: #fff;
+	font-size: clamp(14px, 1.3vw, 16px);
+}
+
+.zz-schoollist b {
+	font-weight: 700;
+}
+
+.zz-schoollist span {
+	font-size: 0.86em;
+	color: rgb(255 255 255 / 72%);
+}

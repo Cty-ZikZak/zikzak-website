@@ -53,9 +53,19 @@ export default function SchoolMarquee() {
 	const rotated = [...items.slice(half), ...items.slice(0, half)];
 
 	return (
-		<div className="zz-marquee" role="img" aria-label={`Các trường hợp tác: ${partnerSchools.map((s) => s.name).join(', ')}`}>
-			<Row list={items} />
-			<Row list={rotated} reverse shift={2} />
-		</div>
+		<>
+			<div className="zz-marquee" role="img" aria-label={`Các trường hợp tác: ${partnerSchools.map((s) => s.name).join(', ')}`}>
+				<Row list={items} />
+				<Row list={rotated} reverse shift={2} />
+			</div>
+			<ul className="zz-schoollist">
+				{partnerSchools.map((s) => (
+					<li key={`${s.level}-${s.name}`}>
+						<b>{s.level} {s.name}</b>
+						<span>{s.district}</span>
+					</li>
+				))}
+			</ul>
+		</>
 	);
 }
