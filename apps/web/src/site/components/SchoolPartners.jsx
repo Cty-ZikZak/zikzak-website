@@ -31,7 +31,8 @@ export default function SchoolPartners() {
 					const Icon = PILLAR_ICONS[i];
 
 					return (
-						<Reveal key={pillar.title} delay={i * 90} className="zz-pillar" style={{ '--c': pillar.color, '--ic': pillar.iconColor }}>
+						<Reveal key={pillar.title} delay={i * 90} className="zz-pillar" style={{ '--c': pillar.color, '--ink': pillar.ink }}>
+							<span className="zz-pillar__num" aria-hidden="true">0{i + 1}</span>
 							<span className="zz-pillar__icon" aria-hidden="true"><Icon /></span>
 							<h3>{pillar.title}</h3>
 							<p>{nb(pillar.text)}</p>
