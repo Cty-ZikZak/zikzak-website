@@ -3145,3 +3145,19 @@ a.zz-tile:hover {
 		radial-gradient(90% 80% at 50% 130%, rgb(80 220 255 / 45%) 0%, rgb(80 220 255 / 0%) 70%),
 		linear-gradient(160deg, rgb(26 10 200 / 72%) 0%, rgb(24 70 240 / 52%) 55%, rgb(40 150 255 / 40%) 100%);
 }
+
+/* vệt bóng cong phía trên (giống nút Zalo) cho các nút kính dạng viên thuốc */
+.zz-btn::after,
+.zz-mobilebar__toggle::after {
+	content: "";
+	position: absolute;
+	inset: 5% 9% auto;
+	height: 46%;
+	border-radius: 50% 50% 50% 50% / 100% 100% 40% 40%;
+	background: linear-gradient(180deg, rgb(255 255 255 / 80%), rgb(255 255 255 / 8%));
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.zz-btn::after { z-index: 0; }
+.zz-mobilebar__toggle { position: relative; }
