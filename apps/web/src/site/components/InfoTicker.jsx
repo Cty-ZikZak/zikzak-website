@@ -128,7 +128,7 @@ export default function InfoTicker({ items = announcements }) {
 			Hc = disc.offsetHeight || Wc;
 			const narrow = W <= 700;
 			Wx = Math.min(1120, W - (narrow ? 32 : 56));
-			Hx = narrow ? 500 : 350;
+			Hx = narrow ? 540 : 350;
 			G = W > 640 ? 30 : 22;
 			track.style.height = `${Hx}px`;
 			orbs.forEach((o) => { o.size = o.el.offsetWidth; });
