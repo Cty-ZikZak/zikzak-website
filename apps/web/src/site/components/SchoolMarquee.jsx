@@ -1,8 +1,8 @@
 import React from 'react';
 import { partnerSchools } from '../data/site.js';
 
-// Màu thương hiệu (vàng, xanh ngọc, xanh lá, xanh dương nhạt) và trắng, đọc rõ trên nền chàm; tô tuần tự nên hai trường cạnh nhau luôn khác màu
-const FILLS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', 'color-mix(in srgb, var(--zz-blue) 50%, #fff)', '#fff'];
+// Màu thương hiệu (vàng, xanh ngọc, xanh lá, xanh dương nhạt), đọc rõ trên nền chàm; tô tuần tự nên hai trường cạnh nhau luôn khác màu
+const FILLS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', 'color-mix(in srgb, var(--zz-blue) 50%, #fff)'];
 const SPARKS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', '#fff'];
 
 const items = partnerSchools.map((s) => ({ level: s.level.toLocaleUpperCase('vi'), name: s.name.toLocaleUpperCase('vi'), district: s.district.toLocaleUpperCase('vi') }));
@@ -14,7 +14,17 @@ const Spark = ({ color }) => (
 );
 
 // Hai dải tên trường chạy ngược chiều: "MẦM NON" chữ viền, tên trường chữ đặc nhiều màu; ngăn cách bằng ngôi sao lấp lánh.
+// Tô tuần tự; mục cuối tránh trùng mục đầu vì dải nối vòng
+function pickColors(count, shift) {
+	const c = Array.from({ length: count }, (_, i) => (i + shift) % FILLS.length);
+	if (c[count - 1] === c[0]) c[count - 1] = (c[0] + 2) % FILLS.length;
+
+	return c;
+}
+
 function Row({ list, reverse, shift = 0 }) {
+	const colors = pickColors(list.length, shift);
+
 	return (
 		<div className={`zz-marquee__row${reverse ? ' is-reverse' : ''}`} aria-hidden="true">
 			<div className="zz-marquee__track">
@@ -24,7 +34,7 @@ function Row({ list, reverse, shift = 0 }) {
 							<React.Fragment key={`${item.level}-${item.name}-${i}`}>
 								<span className="zz-marquee__item">
 									<span className="zz-marquee__level">{item.level}</span>
-									<span className="zz-marquee__word" style={{ color: FILLS[(i + shift) % FILLS.length] }}>{item.name}</span>
+									<span className="zz-marquee__word" style={{ color: FILLS[colors[i]] }}>{item.name}</span>
 									<span className="zz-marquee__level">{item.district}</span>
 								</span>
 								<Spark color={SPARKS[i % SPARKS.length]} />
