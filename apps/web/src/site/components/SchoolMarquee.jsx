@@ -24,7 +24,7 @@ function Row({ list, reverse }) {
 								<span className="zz-marquee__item">
 									<span className="zz-marquee__level">{item.level}</span>
 									<span className="zz-marquee__word" style={{ color: FILLS[i % FILLS.length] }}>{item.name}</span>
-									<span className="zz-marquee__dist">{item.district}</span>
+									<span className="zz-marquee__level">{item.district}</span>
 								</span>
 								<Spark color={SPARKS[i % SPARKS.length]} />
 							</React.Fragment>

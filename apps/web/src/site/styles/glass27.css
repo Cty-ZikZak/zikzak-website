@@ -3319,19 +3319,3 @@ a.zz-tile:hover {
 .zz-school-band .zz-school__cap { color: #fff; }
 .zz-school-band .zz-level2__name { color: #fff; }
 .zz-school-band .zz-smap__riverlabel { fill: rgb(255 255 255 / 85%); }
-
-/* tên quận: nhãn nhỏ cạnh tên trường */
-.zz-marquee__dist {
-	align-self: center;
-	margin-left: 0.15em;
-	padding: 0.12em 0.55em;
-	border-radius: 999px;
-	background: #fff;
-	color: var(--zz-indigo);
-	font-family: var(--zz-display);
-	font-weight: 800;
-	font-size: 0.34em;
-	line-height: 1.2;
-	letter-spacing: 0.02em;
-	white-space: nowrap;
-}
