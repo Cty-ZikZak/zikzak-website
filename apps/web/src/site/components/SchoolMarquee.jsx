@@ -7,6 +7,19 @@ const SPARKS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', '#fff']
 
 const items = partnerSchools.map((s) => ({ level: s.level.toLocaleUpperCase('vi'), name: s.name.toLocaleUpperCase('vi'), district: s.district.toLocaleUpperCase('vi') }));
 
+// Phân cấp: cấp học → quận → tên trường (theo thứ tự xuất hiện trong dữ liệu)
+const tree = ['Mầm non', 'Tiểu học'].map((level) => {
+	const list = partnerSchools.filter((s) => s.level === level);
+	const districts = [];
+	list.forEach((s) => {
+		let d = districts.find((x) => x.name === s.district);
+		if (!d) districts.push((d = { name: s.district, schools: [] }));
+		d.schools.push(s.name);
+	});
+
+	return { level, count: list.length, districts };
+});
+
 const Spark = ({ color }) => (
 	<svg className="zz-marquee__spark" viewBox="0 0 24 24" aria-hidden="true">
 		<path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill={color} />
@@ -58,14 +71,21 @@ export default function SchoolMarquee() {
 				<Row list={items} />
 				<Row list={rotated} reverse shift={2} />
 			</div>
-			<ul className="zz-schoollist">
-				{partnerSchools.map((s) => (
-					<li key={`${s.level}-${s.name}`}>
-						<b>{s.level} {s.name}</b>
-						<span>{s.district}</span>
-					</li>
+			<div className="zz-schooltree">
+				{tree.map((group) => (
+					<section className="zz-schooltree__level" key={group.level}>
+						<h3>{group.level}<sup>{group.count}</sup></h3>
+						<dl>
+							{group.districts.map((d, i) => (
+								<div key={d.name} style={{ '--c': FILLS[i % FILLS.length] }}>
+									<dt>{d.name}</dt>
+									<dd>{d.schools.map((n, k) => (<span key={n}>{n}{k < d.schools.length - 1 ? <i aria-hidden="true">/</i> : null}</span>))}</dd>
+								</div>
+							))}
+						</dl>
+					</section>
 				))}
-			</ul>
+			</div>
 		</>
 	);
 }
