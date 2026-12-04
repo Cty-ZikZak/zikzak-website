@@ -3218,3 +3218,18 @@ a.zz-tile:hover {
 		radial-gradient(90% 70% at 50% 135%, rgb(255 255 255 / 30%) 0%, rgb(255 255 255 / 0%) 70%),
 		linear-gradient(160deg, color-mix(in srgb, var(--c) 92%, transparent) 0%, color-mix(in srgb, var(--c) 66%, transparent) 55%, color-mix(in srgb, var(--c) 78%, transparent) 100%);
 }
+
+/* nền vàng không còn ngả bẩn qua kính: lót một lớp trắng mờ dưới lớp màu, màu vẫn trong nhưng sạch */
+.zz-agecard.zz-lg {
+	background:
+		radial-gradient(90% 70% at 50% 135%, rgb(255 255 255 / 45%) 0%, rgb(255 255 255 / 0%) 70%),
+		linear-gradient(160deg, color-mix(in srgb, var(--c) 74%, transparent) 0%, color-mix(in srgb, var(--c) 50%, transparent) 55%, color-mix(in srgb, var(--c) 62%, transparent) 100%),
+		rgb(255 255 255 / 50%);
+}
+
+.zz-agecard.zz-lg:nth-child(n + 3) {
+	background:
+		radial-gradient(90% 70% at 50% 135%, rgb(255 255 255 / 30%) 0%, rgb(255 255 255 / 0%) 70%),
+		linear-gradient(160deg, color-mix(in srgb, var(--c) 94%, transparent) 0%, color-mix(in srgb, var(--c) 78%, transparent) 55%, color-mix(in srgb, var(--c) 88%, transparent) 100%),
+		rgb(255 255 255 / 50%);
+}
