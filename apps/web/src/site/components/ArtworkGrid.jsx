@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { programById } from '../data/site.js';
 
@@ -72,41 +72,86 @@ export default function ArtworkGrid({ items }) {
 	const move = useCallback((step) => {
 		setOpenIndex((i) => (i + step + items.length) % items.length);
 	}, [items.length]);
+	const gridRef = useRef(null);
+	const [cols, setCols] = useState(4);
+	const [ratios, setRatios] = useState({});
+
+	// số cột theo bề ngang khung (2 cột trên điện thoại, tối đa 4 cột, mỗi cột tối thiểu 220px)
+	useEffect(() => {
+		const el = gridRef.current;
+		const measure = () => {
+			const w = el.clientWidth;
+			setCols(w < 640 ? 2 : Math.max(2, Math.min(4, Math.floor((w + 16) / 236))));
+		};
+		const ro = new ResizeObserver(measure);
+
+		measure();
+		ro.observe(el);
+
+		return () => ro.disconnect();
+	}, []);
+
+	// đo tỉ lệ thật của từng ảnh để xếp mỗi tranh vào cột đang thấp nhất → các cột luôn cân, không bị rỗng ở giữa
+	useEffect(() => {
+		let alive = true;
+
+		items.forEach((art) => {
+			const img = new Image();
+
+			img.onload = () => alive && setRatios((r) => (r[art.id] ? r : { ...r, [art.id]: img.naturalHeight / img.naturalWidth }));
+			img.src = art.thumb;
+		});
+
+		return () => { alive = false; };
+	}, [items]);
+
+	const columns = Array.from({ length: cols }, () => []);
+	const heights = Array(cols).fill(0);
+
+	items.forEach((art, i) => {
+		const c = heights.indexOf(Math.min(...heights));
+
+		columns[c].push({ art, i });
+		heights[c] += (ratios[art.id] || 0.75) + 0.3;
+	});
 
 	return (
 		<>
-			<div className="zz-masonry">
-				{items.map((art, i) => {
-					const program = programById[art.program];
-					const text = describe(art);
+			<div className="zz-masonry" ref={gridRef} style={{ '--cols': cols }}>
+				{columns.map((col, k) => (
+					<div className="zz-masonry__col" key={k}>
+						{col.map(({ art, i }) => {
+							const program = programById[art.program];
+							const text = describe(art);
 
-					return (
-						<button
-							key={art.id}
-							type="button"
-							className="zz-art zz-glass"
-							style={{ '--c': program?.color || 'var(--zz-cyan)' }}
-							onClick={() => setOpenIndex(i)}
-							aria-label={`Phóng to tranh${text ? ` ${text}` : ''}`}
-						>
-							<img
-								className="zz-art__img"
-								src={art.thumb}
-								alt={text || 'Tranh của học viên ZikZak'}
-								loading="lazy"
-								decoding="async"
-								style={{ aspectRatio: i % 3 === 1 ? '3 / 4' : i % 3 === 2 ? '1 / 1' : '4 / 3' }}
-								onLoad={(e) => { e.currentTarget.style.aspectRatio = 'auto'; }}
-							/>
-							{text || program ? (
-								<span className="zz-art__meta">
-									<i aria-hidden="true" />
-									<span>{text ? <strong>{text}</strong> : null}{text && program ? ' · ' : ''}{program?.short}</span>
-								</span>
-							) : null}
-						</button>
-					);
-				})}
+							return (
+								<button
+									key={art.id}
+									type="button"
+									className="zz-art zz-glass"
+									style={{ '--c': program?.color || 'var(--zz-cyan)' }}
+									onClick={() => setOpenIndex(i)}
+									aria-label={`Phóng to tranh${text ? ` ${text}` : ''}`}
+								>
+									<img
+										className="zz-art__img"
+										src={art.thumb}
+										alt={text || 'Tranh của học viên ZikZak'}
+										loading="lazy"
+										decoding="async"
+										style={{ aspectRatio: ratios[art.id] ? `1 / ${ratios[art.id]}` : '4 / 3' }}
+									/>
+									{text || program ? (
+										<span className="zz-art__meta">
+											<i aria-hidden="true" />
+											<span>{text ? <strong>{text}</strong> : null}{text && program ? ' · ' : ''}{program?.short}</span>
+										</span>
+									) : null}
+								</button>
+							);
+						})}
+					</div>
+				))}
 			</div>
 			{openIndex >= 0 ? <Lightbox items={items} index={openIndex} onClose={close} onMove={move} /> : null}
 		</>
