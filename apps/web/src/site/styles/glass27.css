@@ -1278,25 +1278,47 @@ a.zz-tile:hover {
 	pointer-events: none;
 }
 
-.zz-pillar__icon {
-	display: grid;
-	place-items: center;
-	width: 60px;
-	height: 60px;
-	color: var(--c);
-	border-radius: 18px;
-	background: var(--zz-indigo);
-	rotate: -10deg;
-	box-shadow: 4px 5px 0 rgb(255 255 255 / 55%);
-	transition: rotate 0.45s cubic-bezier(0.2, 1.6, 0.4, 1), scale 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+/* hình vẽ tay nét sáp: mảng màu nổi lệch như in lụa, đung đưa nhẹ; rê chuột thì nét được vẽ lại */
+.zz-pillar__art {
+	width: clamp(104px, 9vw, 128px);
+	height: auto;
+	margin: -6px 0 0 -6px;
+	overflow: visible;
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transform-origin: 50% 80%;
+	animation: zz-pillar-wobble 3.2s ease-in-out infinite;
 }
 
-.zz-pillar:hover .zz-pillar__icon { rotate: 8deg; scale: 1.1; }
+.zz-pillar:nth-child(even) .zz-pillar__art { animation-delay: -1.6s; }
 
-.zz-pillar__icon svg {
-	width: 30px;
-	height: 30px;
-	stroke-width: 2.4;
+.zz-pillar__art .is-fill {
+	fill: var(--pop);
+	stroke: var(--ink);
+	filter: drop-shadow(6px 6px 0 rgb(255 255 255 / 55%));
+}
+
+.zz-pillar:nth-child(1) { --pop: var(--zz-yellow); }
+.zz-pillar:nth-child(2) { --pop: #fff; }
+.zz-pillar:nth-child(3) { --pop: var(--zz-yellow); }
+.zz-pillar:nth-child(4) { --pop: var(--zz-yellow); }
+
+.zz-pillar:hover .zz-pillar__art path {
+	stroke-dasharray: 1;
+	animation: zz-pillar-draw 0.9s ease-out both;
+}
+
+@keyframes zz-pillar-wobble {
+	0%, 100% { rotate: -5deg; }
+	50% { rotate: 5deg; }
+}
+
+@keyframes zz-pillar-draw {
+	from { stroke-dashoffset: 1; }
+	to { stroke-dashoffset: 0; }
 }
 
 .zz-pillar h3 {
@@ -1318,7 +1340,8 @@ a.zz-tile:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.zz-pillar, .zz-pillar__icon { transition: none; }
+	.zz-pillar { transition: none; }
+	.zz-pillar__art, .zz-pillar:hover .zz-pillar__art path { animation: none; }
 }
 
 /* Tầng 3: bản đồ TP.HCM cách điệu — mỗi quận là mảnh giấy cắt, ghim cắm ở quận có trường hợp tác; danh sách trường hiện ở tờ giấy bên cạnh */
