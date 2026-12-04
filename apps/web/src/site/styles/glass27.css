@@ -3223,22 +3223,6 @@ a.zz-tile:hover {
 	box-shadow: 0 24px 34px -18px rgb(25 20 110 / 50%), 0 3px 6px rgb(25 20 110 / 14%);
 }
 
-/* băng keo dán đầu ảnh */
-.zz-news__img::before {
-	content: "";
-	position: absolute;
-	top: -13px;
-	left: 50%;
-	z-index: 2;
-	width: 110px;
-	height: 28px;
-	translate: -50% 0;
-	rotate: 3deg;
-	background: color-mix(in srgb, var(--c, #53e2ff) 70%, rgb(255 255 255 / 40%));
-	box-shadow: 0 1px 2px rgb(20 10 90 / 18%);
-	clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
-}
-
 .zz-news__body {
 	justify-content: center;
 	gap: 12px;
