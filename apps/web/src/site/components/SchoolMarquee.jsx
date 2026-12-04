@@ -4,7 +4,7 @@ import { partnerSchools } from '../data/site.js';
 const FILLS = ['#fff', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
 const SPARKS = ['#ff5bd6', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
 
-const items = partnerSchools.map((s) => ({ level: s.level.toLocaleUpperCase('vi'), name: s.name.toLocaleUpperCase('vi') }));
+const items = partnerSchools.map((s) => ({ level: s.level.toLocaleUpperCase('vi'), name: s.name.toLocaleUpperCase('vi'), district: s.district.toLocaleUpperCase('vi') }));
 
 const Spark = ({ color }) => (
 	<svg className="zz-marquee__spark" viewBox="0 0 24 24" aria-hidden="true">
@@ -24,6 +24,7 @@ function Row({ list, reverse }) {
 								<span className="zz-marquee__item">
 									<span className="zz-marquee__level">{item.level}</span>
 									<span className="zz-marquee__word" style={{ color: FILLS[i % FILLS.length] }}>{item.name}</span>
+									<span className="zz-marquee__dist">{item.district}</span>
 								</span>
 								<Spark color={SPARKS[i % SPARKS.length]} />
 							</React.Fragment>
