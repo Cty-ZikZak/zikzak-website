@@ -55,7 +55,7 @@ function Slide({ item, gi, hidden }) {
 					{item.href ? <span className="zz-tile__go" aria-hidden="true"><ArrowRight /></span> : null}
 				</span>
 
-				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`}>
+				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`} style={{ '--c': item.color }}>
 					<span className="zz-news__img">
 						<img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} />
 					</span>
@@ -76,8 +76,6 @@ export default function InfoTicker({ items = announcements }) {
 	const viewRef = useRef(null);
 	const trackRef = useRef(null);
 	const bgRef = useRef(null);
-	const goRef = useRef(null);
-	const [current, setCurrent] = useState(0);
 	const [still] = useState(() => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches));
 
 	useEffect(() => {
@@ -174,8 +172,6 @@ export default function InfoTicker({ items = announcements }) {
 
 		const goTo = (g) => goKey(((g % n) + n) % n);
 
-		goRef.current = (key) => goKey(key);
-
 		const render = () => {
 			const lefts = new Array(total);
 			const ws = new Array(total);
@@ -252,7 +248,6 @@ export default function InfoTicker({ items = announcements }) {
 					active = mv.toKey;
 					mv = null;
 					holdT = 0;
-					setCurrent(active);
 
 					if (pendKey !== null) {
 						const k = pendKey;
@@ -459,7 +454,6 @@ export default function InfoTicker({ items = announcements }) {
 			view.removeEventListener('focusout', onFocusOut);
 			view.removeEventListener('dragstart', noDrag);
 			document.removeEventListener('visibilitychange', sync);
-			goRef.current = null;
 		};
 	}, [items, still]);
 
@@ -485,21 +479,6 @@ export default function InfoTicker({ items = announcements }) {
 				</ul>
 			</div>
 
-			{still ? null : (
-				<div className="zz-ticker__dots" role="tablist" aria-label="Chọn bản tin">
-					{items.map((item, k) => (
-						<button
-							key={item.id}
-							type="button"
-							role="tab"
-							aria-selected={k === current}
-							aria-label={item.title}
-							className={k === current ? 'is-on' : ''}
-							onClick={() => goRef.current?.(k)}
-						/>
-					))}
-				</div>
-			)}
 		</section>
 	);
 }
