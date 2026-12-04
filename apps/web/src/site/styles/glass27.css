@@ -3127,7 +3127,8 @@ a.zz-tile:hover {
 	margin-left: clamp(-70px, -4vw, -28px);
 	padding: 7px 16px;
 	font-size: 13px;
-	color: var(--zz-indigo);
+	font-weight: 800;
+	color: var(--ink, var(--zz-indigo));
 	border-radius: 8px;
 	background: var(--c, #fef100);
 	box-shadow: 3px 4px 0 rgb(26 0 200 / 28%);
