@@ -136,26 +136,22 @@ export const schoolLevels = [
 export const schoolPillars = [
 	{
 		title: 'Chương trình bài bản',
-		color: brandColors.blue,
-		iconColor: '#fff',
+		color: brandColors.yellow,
 		text: 'Giáo án độc quyền của ZikZak, hoặc theo sách giáo khoa Mỹ thuật chuẩn của Bộ Giáo dục & Đào tạo.',
 	},
 	{
 		title: 'Giáo viên chuyên nghiệp',
-		color: brandColors.yellow,
-		iconColor: 'var(--zz-indigo)',
+		color: brandColors.cyan,
 		text: 'Nhiều năm kinh nghiệm, chuyên môn bài bản, thân thiện và am hiểu tâm lý từng lứa tuổi.',
 	},
 	{
 		title: 'Đào tạo đội tuyển',
 		color: brandColors.green,
-		iconColor: 'var(--zz-indigo)',
 		text: 'Hơn 10 năm rèn luyện học sinh tham gia hội thi mỹ thuật từ cấp thành phố đến cấp quốc gia.',
 	},
 	{
 		title: 'Hỗ trợ công tác nghệ thuật',
-		color: brandColors.indigo,
-		iconColor: '#fff',
+		color: brandColors.lime,
 		text: 'Tư vấn, thực hiện trang trí, tạo hình và các hoạt động mỹ thuật trong trường.',
 	},
 ];

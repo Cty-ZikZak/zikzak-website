@@ -1,14 +1,42 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Palette, Smile, Trophy } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import MascotOrb from './MascotOrb.jsx';
 import Reveal from './Reveal.jsx';
 import { nb } from '../lib/text.js';
 import SchoolMarquee from './SchoolMarquee.jsx';
 import { schoolLevels, schoolPillars } from '../data/site.js';
 
-// Màu tên trường: các sắc thương hiệu đã làm đậm vừa đủ để đọc rõ trên nền xanh ngọc nhạt (xanh dương sáng, xanh lá, xanh ngọc đậm), không dùng xanh tím đậm của chữ cấp học
-const PILLAR_ICONS = [BookOpen, Smile, Trophy, Palette];
+const PILLAR_MS = 4200;
+
+// 4 điểm mạnh: lần lượt hiện từng mục (tiêu đề màu + nội dung bên dưới, căn giữa), hiện rồi mờ đi để mục kế tiếp xuất hiện; chấm bên dưới để chọn
+function PillarRotator() {
+	const [active, setActive] = useState(0);
+
+	useEffect(() => {
+		const t = setTimeout(() => setActive((a) => (a + 1) % schoolPillars.length), PILLAR_MS);
+
+		return () => clearTimeout(t);
+	}, [active]);
+
+	return (
+		<div className="zz-pillars" style={{ '--ms': `${PILLAR_MS}ms` }}>
+			<div className="zz-pillars__stage" aria-live="polite">
+				{schoolPillars.map((pillar, i) => (
+					<div key={i === active ? `on-${active}` : pillar.title} className={`zz-pillars__item${i === active ? ' is-on' : ''}`} style={{ '--c': pillar.color }} aria-hidden={i !== active}>
+						<h3>{pillar.title}</h3>
+						<p>{nb(pillar.text)}</p>
+					</div>
+				))}
+			</div>
+			<div className="zz-pillars__dots">
+				{schoolPillars.map((pillar, i) => (
+					<button key={pillar.title} type="button" className={i === active ? 'is-on' : undefined} style={{ '--c': pillar.color }} aria-label={pillar.title} aria-current={i === active} onClick={() => setActive(i)} />
+				))}
+			</div>
+		</div>
+	);
+}
 
 // Hợp đồng ngoại khoá với nhà trường: 4 cấp học → 4 điểm mạnh → các trường đang hợp tác → nút liên hệ.
 export default function SchoolPartners() {
@@ -26,19 +54,7 @@ export default function SchoolPartners() {
 				))}
 			</div>
 
-			<div className="zz-school__pillars">
-				{schoolPillars.map((pillar, i) => {
-					const Icon = PILLAR_ICONS[i];
-
-					return (
-						<Reveal key={pillar.title} delay={i * 90} className="zz-pillar" style={{ '--c': pillar.color, '--ic': pillar.iconColor }}>
-							<span className="zz-pillar__icon" aria-hidden="true"><Icon /></span>
-							<h3>{pillar.title}</h3>
-							<p>{nb(pillar.text)}</p>
-						</Reveal>
-					);
-				})}
-			</div>
+			<PillarRotator />
 
 			<Reveal className="zz-school__partners">
 				<span className="zz-school__cap">Quý trường hợp tác cùng ZikZak</span>
