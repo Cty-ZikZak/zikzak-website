@@ -3348,3 +3348,204 @@ a.zz-tile:hover {
 		linear-gradient(160deg, color-mix(in srgb, var(--c) 96%, transparent) 0%, color-mix(in srgb, var(--c) 82%, transparent) 60%, color-mix(in srgb, var(--c) 92%, transparent) 100%);
 	text-shadow: 0 1px 2px rgb(10 10 100 / 45%);
 }
+
+/* Ô liên hệ + thẻ địa chỉ: tờ giấy thành kính mờ trong suốt để các nút tròn bên trong cũng là kính thật, không còn nằm trên nền kem đục */
+.zz-contact__row,
+.zz-map__card {
+	background:
+		linear-gradient(135deg, rgb(255 255 255 / 62%) 0%, rgb(255 255 255 / 30%) 100%);
+	-webkit-backdrop-filter: blur(14px) saturate(180%);
+	backdrop-filter: blur(14px) saturate(180%);
+	box-shadow:
+		inset 0 1px 1px rgb(255 255 255 / 90%),
+		inset 0 0 0 1px rgb(255 255 255 / 35%),
+		0 18px 28px -16px rgb(20 10 90 / 30%);
+}
+
+.zz-contact__row .zz-chip,
+.zz-map__card .zz-chip {
+	--cm: 88%;
+	background:
+		radial-gradient(70% 55% at 35% 10%, rgb(255 255 255 / 80%) 0%, rgb(255 255 255 / 0%) 70%),
+		linear-gradient(160deg, color-mix(in srgb, var(--c) var(--cm), transparent) 0%, color-mix(in srgb, var(--c) 60%, transparent) 55%, color-mix(in srgb, var(--c) 75%, transparent) 100%),
+		rgb(255 255 255 / 25%);
+}
+
+/* Nút tròn "trong vắt" như bong bóng kính: gần như không tô màu, chỉ có viền sáng, vệt phản chiếu và ánh màu ở đáy; biểu tượng mang màu */
+.zz-chip,
+.zz-contact__row .zz-chip,
+.zz-map__card .zz-chip,
+.zz-faq__icon {
+	background:
+		radial-gradient(52% 34% at 32% 17%, rgb(255 255 255 / 95%) 0%, rgb(255 255 255 / 0%) 100%),
+		radial-gradient(75% 55% at 50% 118%, color-mix(in srgb, var(--c) 60%, transparent) 0%, rgb(255 255 255 / 0%) 72%),
+		radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0%) 52%, color-mix(in srgb, var(--c) 34%, transparent) 100%),
+		rgb(255 255 255 / 14%);
+	-webkit-backdrop-filter: blur(2px) saturate(170%);
+	backdrop-filter: blur(2px) saturate(170%);
+	box-shadow:
+		inset 0 0 0 1.5px rgb(255 255 255 / 70%),
+		inset 0 2px 3px rgb(255 255 255 / 85%),
+		inset 0 -7px 11px -3px color-mix(in srgb, var(--c) 42%, transparent),
+		0 9px 14px -9px color-mix(in srgb, var(--c) 75%, rgb(25 20 110));
+}
+
+.zz-chip[style] {
+	color: color-mix(in srgb, var(--c) 55%, var(--zz-indigo));
+}
+
+.zz-chip[style*="yellow"],
+.zz-chip[style*="cyan"],
+.zz-chip[style*="indigo"] {
+	color: var(--zz-indigo);
+}
+
+.zz-chip svg { filter: none !important; }
+
+/* Nút tròn kính màu: trong suốt nhưng vẫn có màu, vệt sáng cong rõ phía trên như nút "Học thử miễn phí" */
+.zz-chip,
+.zz-contact__row .zz-chip,
+.zz-map__card .zz-chip,
+.zz-faq__icon {
+	position: relative;
+	background:
+		radial-gradient(75% 55% at 50% 118%, rgb(255 255 255 / 40%) 0%, rgb(255 255 255 / 0%) 70%),
+		linear-gradient(165deg, color-mix(in srgb, var(--c) 86%, transparent) 0%, color-mix(in srgb, var(--c) 58%, transparent) 55%, color-mix(in srgb, var(--c) 74%, transparent) 100%),
+		rgb(255 255 255 / 22%);
+	-webkit-backdrop-filter: blur(4px) saturate(190%);
+	backdrop-filter: blur(4px) saturate(190%);
+	box-shadow:
+		inset 0 0 0 1.5px rgb(255 255 255 / 55%),
+		inset 0 -3px 6px rgb(255 255 255 / 30%),
+		0 9px 14px -8px color-mix(in srgb, var(--c) 75%, rgb(25 20 110));
+}
+
+.zz-chip::after,
+.zz-faq__icon::after {
+	content: "";
+	position: absolute;
+	inset: 3px 16% auto;
+	height: 44%;
+	border-radius: 999px;
+	background: linear-gradient(180deg, rgb(255 255 255 / 88%) 0%, rgb(255 255 255 / 14%) 100%);
+	opacity: 0.8;
+	pointer-events: none;
+}
+
+.zz-faq__item[open] .zz-faq__icon::after { rotate: -45deg; }
+
+.zz-chip svg,
+.zz-faq__icon svg { position: relative; z-index: 1; }
+
+.zz-chip[style] { color: #fff; }
+
+.zz-chip[style*="yellow"],
+.zz-chip[style*="cyan"] { color: var(--zz-indigo); }
+
+.zz-chip:not([style*="yellow"]):not([style*="cyan"]) svg { filter: drop-shadow(0 1px 2px rgb(10 10 100 / 40%)) !important; }
+
+/* vệt sáng của nút tròn: hình vòm theo đường cong phía trên của nút, mờ dần xuống dưới, không có mép cứng */
+.zz-chip::after,
+.zz-faq__icon::after {
+	inset: 4% 20% auto;
+	height: 38%;
+	border-radius: 50% 50% 45% 45% / 85% 85% 40% 40%;
+	background: linear-gradient(180deg, rgb(255 255 255 / 90%) 0%, rgb(255 255 255 / 38%) 45%, rgb(255 255 255 / 0%) 100%);
+	opacity: 1;
+}
+
+/* Menu điện thoại: tiêu đề nhóm (ZikZak Art, Đồ hoạ & Kỹ thuật số) thay bằng dấu gạch ngăn */
+@media (max-width: 1240px) {
+	.zz-mobile-nav .zz-mobile-nav__group {
+		height: 2px;
+		margin: 8px 14px;
+		padding: 0;
+		border-radius: 2px;
+		background: linear-gradient(90deg, rgb(26 0 200 / 22%), rgb(26 0 200 / 6%));
+		font-size: 0;
+		text-shadow: none;
+	}
+
+	.zz-mobile-nav .zz-mobile-nav__group:first-child { display: none; }
+}
+
+/* vệt sáng phủ sát tới mép trên của nút tròn (cắt theo hình tròn), không để lộ dải màu sẫm giữa viền và vệt sáng */
+.zz-chip,
+.zz-faq__icon {
+	overflow: hidden;
+}
+
+.zz-chip::after,
+.zz-faq__icon::after {
+	inset: 0 0 auto;
+	height: 52%;
+	border-radius: 0;
+	background: linear-gradient(180deg, rgb(255 255 255 / 94%) 0%, rgb(255 255 255 / 58%) 42%, rgb(255 255 255 / 0%) 100%);
+}
+
+/* dấu "×" của FAQ (nút xoay 45°): xoay ngược vệt sáng quanh tâm nút và nới rộng để vẫn phủ kín mép trên */
+.zz-faq__item[open] .zz-faq__icon::after {
+	inset: -30% -30% auto;
+	height: 80%;
+	transform-origin: 50% 87.5%;
+	rotate: -45deg;
+}
+
+/* vệt sáng hình vòm như trước, nhưng đỉnh vòm nhô lên rồi bị cắt theo hình tròn của nút → ấp sát đường viền phía trên, không lộ dải màu sẫm */
+.zz-chip::after,
+.zz-faq__icon::after {
+	inset: -8% 9% auto;
+	height: 50%;
+	border-radius: 50% 50% 45% 45% / 80% 80% 40% 40%;
+	background: linear-gradient(180deg, rgb(255 255 255 / 92%) 0%, rgb(255 255 255 / 45%) 55%, rgb(255 255 255 / 0%) 100%);
+}
+
+.zz-faq__item[open] .zz-faq__icon::after {
+	inset: -30% -4% auto;
+	height: 82%;
+	transform-origin: 50% 80%;
+	border-radius: 50% 50% 45% 45% / 80% 80% 40% 40%;
+}
+
+.zz-chip::after,
+.zz-faq__icon::after {
+	inset: -6% 16% auto;
+	height: 44%;
+	background: linear-gradient(180deg, rgb(255 255 255 / 90%) 0%, rgb(255 255 255 / 38%) 45%, rgb(255 255 255 / 0%) 100%);
+}
+
+/* biểu tượng nằm chính giữa nút tròn: bỏ phần đệm kế thừa từ kiểu "chip" dạng viên thuốc cũ (đang đẩy biểu tượng lệch trái 3px) */
+.zz-chip {
+	padding: 0;
+	gap: 0;
+}
+
+/* Tranh học viên: các cột do React chia theo chiều cao thật của từng tranh (không còn khoảng rỗng ở giữa) */
+.zz-masonry {
+	display: grid;
+	grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+	align-items: start;
+	columns: auto;
+	column-gap: 16px;
+	gap: 16px;
+}
+
+.zz-masonry__col {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.zz-masonry .zz-art { margin: 0; }
+
+@media (max-width: 640px) {
+	.zz-masonry,
+	.zz-masonry__col { gap: 10px; }
+}
+
+/* biểu tượng Zalo / Gọi to hơn một chút cho cân với viên kính */
+.zz-quick .zz-quick__icon {
+	width: 50px;
+	height: 50px;
+}

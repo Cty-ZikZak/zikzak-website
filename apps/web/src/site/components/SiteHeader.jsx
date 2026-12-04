@@ -92,7 +92,7 @@ export default function SiteHeader() {
 			<nav id="zz-mobile-nav" ref={navRef} className={`zz-mobile-nav zz-lg${isOpen ? ' is-open' : ''}`} aria-hidden={!isOpen} aria-label="Điều hướng">
 				{nav.map((item) => (item.children ? (
 					<React.Fragment key={item.label}>
-						<div className="zz-mobile-nav__group" style={{ '--i': k += 1 }}>{item.label}</div>
+						<div className="zz-mobile-nav__group" aria-hidden="true" style={{ '--i': k += 1 }} />
 						{item.children.map((child) => (
 							<NavLink key={child.href} to={child.href} className="zz-mobile-nav__child" style={{ '--i': k += 1 }}>
 								{child.label}
