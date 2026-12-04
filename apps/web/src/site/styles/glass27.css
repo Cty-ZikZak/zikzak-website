@@ -3233,3 +3233,43 @@ a.zz-tile:hover {
 		linear-gradient(160deg, color-mix(in srgb, var(--c) 94%, transparent) 0%, color-mix(in srgb, var(--c) 78%, transparent) 55%, color-mix(in srgb, var(--c) 88%, transparent) 100%),
 		rgb(255 255 255 / 50%);
 }
+
+/* nhãn độ tuổi, nút mũi tên và các chương trình sổ xuống: kính trong suốt kiểu mới (viền sáng, vệt bóng cong phía trên) */
+.zz-agecard__head .zz-agecard__label,
+.zz-agecard__head > svg,
+.zz-agecard__program {
+	position: relative;
+	background:
+		linear-gradient(180deg, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 0%) 46%),
+		linear-gradient(160deg, rgb(255 255 255 / 34%) 0%, rgb(255 255 255 / 12%) 55%, rgb(255 255 255 / 26%) 100%);
+	box-shadow:
+		inset 0 1px 1px rgb(255 255 255 / 90%),
+		inset 0 -1.5px 2px rgb(255 255 255 / 30%),
+		inset 0 0 14px rgb(255 255 255 / 20%),
+		0 8px 14px -8px rgb(25 20 110 / 38%);
+	-webkit-backdrop-filter: blur(6px) saturate(170%);
+	backdrop-filter: blur(6px) saturate(170%);
+}
+
+.zz-agecard__head > svg {
+	box-sizing: border-box;
+	background:
+		radial-gradient(70% 55% at 35% 12%, rgb(255 255 255 / 70%) 0%, rgb(255 255 255 / 0%) 70%),
+		linear-gradient(160deg, rgb(255 255 255 / 34%) 0%, rgb(255 255 255 / 12%) 55%, rgb(255 255 255 / 26%) 100%);
+}
+
+.zz-agecard__program:hover {
+	background:
+		linear-gradient(180deg, rgb(255 255 255 / 70%) 0%, rgb(255 255 255 / 4%) 50%),
+		linear-gradient(160deg, rgb(255 255 255 / 44%) 0%, rgb(255 255 255 / 18%) 55%, rgb(255 255 255 / 34%) 100%);
+}
+
+/* ô xanh dương và chàm: chữ trắng để đọc rõ trên kính màu đậm */
+.zz-agecard.zz-lg:nth-child(n + 3) .zz-agecard__label,
+.zz-agecard.zz-lg:nth-child(n + 3) .zz-agecard__program strong,
+.zz-agecard.zz-lg:nth-child(n + 3) .zz-agecard__head > svg {
+	color: #fff;
+	text-shadow: 0 1px 2px rgb(10 10 100 / 35%);
+}
+
+.zz-agecard.zz-lg:nth-child(n + 3) .zz-agecard__program > svg { color: var(--zz-cyan); }
