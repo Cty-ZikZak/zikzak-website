@@ -1,8 +1,8 @@
 import React from 'react';
 import { partnerSchools } from '../data/site.js';
 
-// Màu thương hiệu (vàng, xanh ngọc, xanh lá, xanh dương nhạt), đọc rõ trên nền chàm; tô tuần tự nên hai trường cạnh nhau luôn khác màu
-const FILLS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', 'color-mix(in srgb, var(--zz-blue) 50%, #fff)'];
+// Màu thương hiệu (vàng, xanh ngọc, xanh lá), đọc rõ trên nền chàm; tô tuần tự nên hai trường cạnh nhau luôn khác màu
+const FILLS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
 const SPARKS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', '#fff'];
 
 const items = partnerSchools.map((s) => ({ level: s.level.toLocaleUpperCase('vi'), name: s.name.toLocaleUpperCase('vi'), district: s.district.toLocaleUpperCase('vi') }));
@@ -17,7 +17,8 @@ const Spark = ({ color }) => (
 // Tô tuần tự; mục cuối tránh trùng mục đầu vì dải nối vòng
 function pickColors(count, shift) {
 	const c = Array.from({ length: count }, (_, i) => (i + shift) % FILLS.length);
-	if (c[count - 1] === c[0]) c[count - 1] = (c[0] + 2) % FILLS.length;
+	const last = count - 1;
+	if (c[last] === c[0]) c[last] = FILLS.findIndex((_, k) => k !== c[0] && k !== c[last - 1]);
 
 	return c;
 }
