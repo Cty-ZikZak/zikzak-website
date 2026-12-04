@@ -2953,9 +2953,11 @@ a.zz-tile:hover {
 }
 
 .zz-marquee__row {
+	/* cỡ chữ đặt ở hàng để phần chừa chỗ (em) tính theo chữ lớn của dải, không theo cỡ chữ gốc */
+	font-size: clamp(34px, 5.6vw, 76px);
 	overflow: hidden;
-	padding: 0.12em 0; /* chừa chỗ cho dấu trên (Ầ) và dấu dưới (Ạ), không bị cắt */
-	margin: -0.12em 0;
+	padding: 0.32em 0; /* chừa chỗ cho dấu chồng cao (Ể, Ầ) ở trên và dấu chấm dưới (Ạ), không bị cắt */
+	margin: -0.16em 0;
 }
 
 .zz-marquee__track {
@@ -2989,7 +2991,7 @@ a.zz-tile:hover {
 	display: flex;
 	align-items: baseline;
 	gap: 0.28em;
-	font-size: clamp(34px, 5.6vw, 76px);
+	font-size: 1em;
 }
 
 .zz-marquee__item > * {
