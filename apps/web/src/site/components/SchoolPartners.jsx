@@ -29,11 +29,6 @@ function PillarRotator() {
 					</div>
 				))}
 			</div>
-			<div className="zz-pillars__dots">
-				{schoolPillars.map((pillar, i) => (
-					<button key={pillar.title} type="button" className={i === active ? 'is-on' : undefined} style={{ '--c': pillar.color }} aria-label={pillar.title} aria-current={i === active} onClick={() => setActive(i)} />
-				))}
-			</div>
 		</div>
 	);
 }

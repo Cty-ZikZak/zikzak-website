@@ -18,9 +18,9 @@ const MOVE = 1.15; // giây chạy sang ô kế tiếp
 
 // f: hệ số trôi theo vị trí (hiệu ứng chiều sâu); l: vị trí ngang ban đầu (0–1)
 const BACKDROP = [
-	{ c: '#FEF100', s: 'clamp(90px, 9vw, 130px)', t: '34%', l: 0.1, f: 1.5 },
-	{ c: '#53E2FF', s: 'clamp(120px, 12vw, 170px)', t: '22%', l: 0.5, f: 0.8 },
-	{ c: '#0067FF', s: 'clamp(90px, 9vw, 135px)', t: '28%', l: 0.86, f: 1.1 },
+	{ c: '#FEF100', s: 'clamp(40px, 4vw, 58px)', t: '8%', l: 0.1, f: 1.5 },
+	{ c: '#53E2FF', s: 'clamp(54px, 5.4vw, 76px)', t: '82%', l: 0.5, f: 0.8 },
+	{ c: '#0067FF', s: 'clamp(40px, 4vw, 60px)', t: '6%', l: 0.86, f: 1.1 },
 ];
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -55,7 +55,7 @@ function Slide({ item, gi, hidden }) {
 					{item.href ? <span className="zz-tile__go" aria-hidden="true"><ArrowRight /></span> : null}
 				</span>
 
-				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`}>
+				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`} style={{ '--c': item.color }}>
 					<span className="zz-news__img">
 						<img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} />
 					</span>
@@ -76,8 +76,6 @@ export default function InfoTicker({ items = announcements }) {
 	const viewRef = useRef(null);
 	const trackRef = useRef(null);
 	const bgRef = useRef(null);
-	const goRef = useRef(null);
-	const [current, setCurrent] = useState(0);
 	const [still] = useState(() => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches));
 
 	useEffect(() => {
@@ -174,8 +172,6 @@ export default function InfoTicker({ items = announcements }) {
 
 		const goTo = (g) => goKey(((g % n) + n) % n);
 
-		goRef.current = (key) => goKey(key);
-
 		const render = () => {
 			const lefts = new Array(total);
 			const ws = new Array(total);
@@ -252,7 +248,6 @@ export default function InfoTicker({ items = announcements }) {
 					active = mv.toKey;
 					mv = null;
 					holdT = 0;
-					setCurrent(active);
 
 					if (pendKey !== null) {
 						const k = pendKey;
@@ -459,7 +454,6 @@ export default function InfoTicker({ items = announcements }) {
 			view.removeEventListener('focusout', onFocusOut);
 			view.removeEventListener('dragstart', noDrag);
 			document.removeEventListener('visibilitychange', sync);
-			goRef.current = null;
 		};
 	}, [items, still]);
 
@@ -485,21 +479,6 @@ export default function InfoTicker({ items = announcements }) {
 				</ul>
 			</div>
 
-			{still ? null : (
-				<div className="zz-ticker__dots" role="tablist" aria-label="Chọn bản tin">
-					{items.map((item, k) => (
-						<button
-							key={item.id}
-							type="button"
-							role="tab"
-							aria-selected={k === current}
-							aria-label={item.title}
-							className={k === current ? 'is-on' : ''}
-							onClick={() => goRef.current?.(k)}
-						/>
-					))}
-				</div>
-			)}
 		</section>
 	);
 }
