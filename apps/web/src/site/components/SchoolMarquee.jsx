@@ -1,9 +1,9 @@
 import React from 'react';
 import { partnerSchools } from '../data/site.js';
 
-// 5 màu thương hiệu sáng, đọc rõ trên nền chàm; tô tuần tự nên hai trường cạnh nhau luôn khác màu
-const FILLS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', '#fff', '#ff7ad9'];
-const SPARKS = ['#ff5bd6', 'var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)'];
+// Màu thương hiệu (vàng, xanh ngọc, xanh lá, xanh dương nhạt) và trắng, đọc rõ trên nền chàm; tô tuần tự nên hai trường cạnh nhau luôn khác màu
+const FILLS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', 'color-mix(in srgb, var(--zz-blue) 50%, #fff)', '#fff'];
+const SPARKS = ['var(--zz-yellow)', 'var(--zz-cyan)', 'var(--zz-green)', '#fff'];
 
 const items = partnerSchools.map((s) => ({ level: s.level.toLocaleUpperCase('vi'), name: s.name.toLocaleUpperCase('vi'), district: s.district.toLocaleUpperCase('vi') }));
 
