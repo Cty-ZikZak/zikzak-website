@@ -2850,15 +2850,13 @@ a.zz-tile:hover {
 .zz-quick .zz-quick__icon {
 	position: relative;
 	z-index: 1;
-	width: 30px;
-	height: 30px;
-	color: inherit;
-	filter:
-		drop-shadow(0 -1px 0 rgb(255 255 255 / 85%))
-		drop-shadow(0 2px 0 rgb(26 0 200 / 45%))
-		drop-shadow(0 6px 5px rgb(26 0 200 / 35%));
+	width: 44px;
+	height: 44px;
+	filter: drop-shadow(0 3px 4px rgb(10 10 90 / 40%));
+	transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 
+.zz-quick__btn:hover .zz-quick__icon { transform: rotate(-8deg) scale(1.06); }
 
 /* ======================================================================
    Ô LIÊN HỆ + THẺ ĐỊA CHỈ: tờ giấy ghim bằng băng keo, biểu tượng phẳng (không còn bong bóng bóng loáng)
