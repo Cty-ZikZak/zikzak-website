@@ -4022,3 +4022,38 @@ span.zz-cap {
 
 .zz-music:hover { transform: scale(1.08); }
 .zz-music:active { transform: scale(0.92); }
+
+/* Khi trình duyệt chặn tự phát nhạc: nút loa nhấp nháy nhẹ và có lời mời bấm */
+.zz-music--nudge::before {
+	content: "";
+	position: absolute;
+	inset: -4px;
+	border-radius: 50%;
+	border: 2px solid rgb(0 225 255 / 80%);
+	animation: zz-music-ping 1.8s ease-out infinite;
+	pointer-events: none;
+}
+
+.zz-music__hint {
+	position: absolute;
+	left: calc(100% + 10px);
+	top: 50%;
+	translate: 0 -50%;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font: 700 13px/1.2 var(--zz-font);
+	white-space: nowrap;
+	color: var(--zz-indigo, #1a00c8);
+	background: rgb(255 255 255 / 85%);
+	box-shadow: 0 6px 14px -6px rgb(26 0 200 / 35%);
+	pointer-events: none;
+}
+
+@keyframes zz-music-ping {
+	0% { transform: scale(0.9); opacity: 1; }
+	100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-music--nudge::before { animation: none; }
+}
