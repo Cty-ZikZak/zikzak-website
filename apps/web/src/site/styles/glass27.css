@@ -3646,8 +3646,8 @@ a.zz-tile:hover {
 @media (prefers-reduced-motion: reduce) {
 	.zz-program::before,
 	.zz-program::after,
-	.zz-program:hover .zz-program__more,
-	.zz-program:active .zz-program__more,
+	.zz-program .zz-program__more:hover,
+	.zz-program .zz-program__more:active,
 	.zz-program:hover::before,
 	.zz-program:active::before { animation: none; }
 }
@@ -3718,8 +3718,8 @@ a.zz-tile:hover {
 
 .zz-program .zz-program__more > * { position: relative; z-index: 1; }
 
-.zz-program:hover .zz-program__more,
-.zz-program:active .zz-program__more { animation: zz-jelly 1.2s cubic-bezier(0.3, 0, 0.3, 1); }
+.zz-program .zz-program__more:hover,
+.zz-program .zz-program__more:active { animation: zz-jelly 1.2s cubic-bezier(0.3, 0, 0.3, 1); }
 
 @media (max-width: 560px) {
 	.zz-program { padding: 0 6px; }
