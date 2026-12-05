@@ -3860,3 +3860,20 @@ a.zz-tile:hover {
 		inset 0 0 0 1px rgb(255 255 255 / 55%),
 		0 22px 40px -14px rgb(26 0 200 / 35%);
 }
+
+/* Điện thoại: ảnh bản tin nằm trong luồng bình thường, cao theo tỉ lệ 16:9.
+   Không dùng height:100% / absolute vì Safari iOS thu ảnh về 0×0 (chỉ còn viền trắng thành chấm). */
+@media (max-width: 700px) {
+	.zz-news__img {
+		aspect-ratio: auto;
+	}
+
+	.zz-news__img img {
+		position: static;
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+}
