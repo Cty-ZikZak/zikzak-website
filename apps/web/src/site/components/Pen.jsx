@@ -37,7 +37,8 @@ export function PenDefs() {
 	);
 }
 
-const DRAW_THRESHOLD_MARGIN = '0px 0px -12% 0px';
+// bắt đầu vẽ ngay khi chữ sắp lọt vào khung nhìn (dương = sớm hơn một chút), để bút đã chạy khi chữ hiện ra
+const DRAW_THRESHOLD_MARGIN = '0px 0px 6% 0px';
 
 export function useDrawnOnView() {
 	const ref = useRef(null);
@@ -62,7 +63,7 @@ export function useDrawnOnView() {
 	return [ref, drawn];
 }
 
-export default function Pen({ kind = 'swoosh', color, delay = 300, className: extraClass = '', children }) {
+export default function Pen({ kind = 'swoosh', color, delay = 60, className: extraClass = '', children }) {
 	const [ref, drawn] = useDrawnOnView();
 	const paths = PATHS[kind];
 	const className = ['zz-pen', `zz-pen--${kind}`, kind === 'zigzag' ? 'zz-scribble' : '', drawn ? 'is-drawn' : '', extraClass].filter(Boolean).join(' ');
