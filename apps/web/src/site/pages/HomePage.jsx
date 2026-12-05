@@ -79,7 +79,7 @@ export default function HomePage() {
 				<div className="zz-container">
 					<SectionHead
 						eyebrow="Dành cho nhà trường"
-						title={<>Hợp đồng giảng dạy ngoại khoá <Pen kind="swoosh" color="var(--zz-blue)">tại các trường</Pen></>}
+						title={<>Hợp đồng giảng dạy ngoại khoá <Pen kind="swoosh" color="var(--zz-cyan)">tại các trường</Pen></>}
 						lead="ZikZak đồng hành cùng trường xây dựng chương trình, tổ chức lớp ngoại khoá và hoạt động nghệ thuật cho học sinh tại TP.HCM."
 					/>
 					<SchoolPartners />
