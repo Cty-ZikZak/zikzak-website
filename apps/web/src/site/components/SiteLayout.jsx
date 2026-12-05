@@ -32,22 +32,31 @@ export default function SiteLayout({ title, description, children, plain = false
 			el.addEventListener('animationend', () => el.remove(), { once: true });
 			box.appendChild(el);
 		};
+		// giọt mưa thưa, vòng lan rộng; chọn chỗ rơi sao cho các vòng không chồng lên nhau
+		const drops = [];
 		const ambient = () => {
 			if (document.hidden) return;
-			const x = Math.random() * window.innerWidth;
-			const y = Math.random() * window.innerHeight;
-			const size = 150 + Math.random() * 150;
-			const ms = 2800 + Math.random() * 1200;
-			ring(x, y, `${size}px`, ms);
-			ring(x, y, `${size * 0.72}px`, ms, 260);
-			ring(x, y, `${size * 0.46}px`, ms, 520);
+			const now = performance.now();
+			while (drops.length && drops[0].end < now) drops.shift();
+			const size = 320 + Math.random() * 200;
+			for (let i = 0; i < 12; i += 1) {
+				const x = Math.random() * window.innerWidth;
+				const y = Math.random() * window.innerHeight;
+				if (drops.some((d) => Math.hypot(d.x - x, d.y - y) < (d.size + size) / 2)) continue;
+				const ms = 4200 + Math.random() * 1000;
+				drops.push({ x, y, size, end: now + ms + 520 });
+				ring(x, y, `${size}px`, ms);
+				ring(x, y, `${size * 0.72}px`, ms, 260);
+				ring(x, y, `${size * 0.46}px`, ms, 520);
+				return;
+			}
 		};
 		const onClick = (e) => {
 			ring(e.clientX, e.clientY, '100vmax', 2400, 0, true);
 			ring(e.clientX, e.clientY, '80vmax', 2400, 200, true);
 			ring(e.clientX, e.clientY, '60vmax', 2400, 400, true);
 		};
-		const timer = setInterval(ambient, 650);
+		const timer = setInterval(ambient, 1800);
 		ambient();
 		window.addEventListener('click', onClick);
 		return () => {
