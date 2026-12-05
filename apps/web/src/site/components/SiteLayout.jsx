@@ -19,12 +19,13 @@ export default function SiteLayout({ title, description, children, plain = false
 	usePauseOffscreen(rootRef);
 	const backdropRef = useRef(null);
 
-	// Gợn nước trên nền: nhẹ nhàng tự lan toả, mạnh hơn tại chỗ khi click/chạm
+	// Gợn nước trên nền như mưa rơi nhìn từ trên xuống: giọt rơi ngẫu nhiên, mỗi giọt toả ra vài vòng đồng tâm;
+	// click/chạm tạo sóng lớn hơn tại chỗ
 	useEffect(() => {
 		const box = backdropRef.current;
 		if (plain || !box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 		const ring = (x, y, size, ms, delay = 0, strong = false) => {
-			if (box.childElementCount > 12) return;
+			if (box.childElementCount > 36) return;
 			const el = document.createElement('span');
 			el.className = `zz-ripple${strong ? ' zz-ripple--strong' : ''}`;
 			el.style.cssText = `left:${x}px;top:${y}px;--r:${size};animation-duration:${ms}ms;animation-delay:${delay}ms`;
@@ -33,14 +34,20 @@ export default function SiteLayout({ title, description, children, plain = false
 		};
 		const ambient = () => {
 			if (document.hidden) return;
-			ring(Math.random() * window.innerWidth, Math.random() * window.innerHeight, '60vmax', 9000);
+			const x = Math.random() * window.innerWidth;
+			const y = Math.random() * window.innerHeight;
+			const size = 150 + Math.random() * 150;
+			const ms = 2800 + Math.random() * 1200;
+			ring(x, y, `${size}px`, ms);
+			ring(x, y, `${size * 0.72}px`, ms, 260);
+			ring(x, y, `${size * 0.46}px`, ms, 520);
 		};
 		const onClick = (e) => {
 			ring(e.clientX, e.clientY, '100vmax', 2400, 0, true);
 			ring(e.clientX, e.clientY, '80vmax', 2400, 200, true);
 			ring(e.clientX, e.clientY, '60vmax', 2400, 400, true);
 		};
-		const timer = setInterval(ambient, 4200);
+		const timer = setInterval(ambient, 650);
 		ambient();
 		window.addEventListener('click', onClick);
 		return () => {
