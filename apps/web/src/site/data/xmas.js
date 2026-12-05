@@ -31,12 +31,14 @@ export const HATS = RAW.map(([w, h, ax, ay, band], i) => ({
 }));
 
 /*
-  Chỗ đội nón trên từng nhân vật (nhân vật đã đội mũ sẵn như sketch, digital thì không đội thêm) (tỉ lệ so với ảnh nhân vật):
+  Chỗ đội nón trên từng nhân vật (nón Giáng sinh phải phủ kín mũ cũ của nhân vật đội mũ sẵn như sketch, digital) (tỉ lệ so với ảnh nhân vật):
   kind = kiểu nón (cố định cho từng nhân vật), x, y = điểm đặt nón (trên tóc), w = bề ngang dải lông, r = độ nghiêng (độ), flip = lật đối xứng nón.
 */
 export const HAT_SPOTS = {
-	'kid-brush.webp': { kind: 0, x: 0.56, y: 0.19, w: 0.44, r: -3 },
+	'kid-brush.webp': { kind: 0, x: 0.56, y: 0.19, w: 0.44, r: 3, flip: true },
+	'sketch.webp': { kind: 2, x: 0.32, y: 0.17, w: 0.42, r: -4 },
+	'digital.webp': { kind: 12, x: 0.56, y: 0.255, w: 0.45, r: 10, flip: true },
 	'painter.webp': { kind: 4, x: 0.53, y: 0.15, w: 0.46, r: 3 },
-	'craft.webp': { kind: 8, x: 0.64, y: 0.16, w: 0.38, r: -6 },
+	'craft.webp': { kind: 8, x: 0.64, y: 0.16, w: 0.38, r: 18 },
 	'designer.webp': { kind: 11, x: 0.39, y: 0.14, w: 0.66, r: 3, flip: true },
 };
