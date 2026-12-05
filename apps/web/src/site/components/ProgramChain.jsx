@@ -17,7 +17,7 @@ export default function ProgramChain({ items }) {
 							<span className="zz-program__group">{program.group}</span>
 							<h3>{program.name}</h3>
 							<p>{program.blurb}</p>
-							<span className="zz-program__more">Xem khoá học <ArrowRight /></span>
+							<span className="zz-program__more"><span>Xem<br />khoá học</span><ArrowRight /></span>
 						</div>
 					</Link>
 				</Reveal>
