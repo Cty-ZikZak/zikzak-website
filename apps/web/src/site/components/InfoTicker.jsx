@@ -43,6 +43,7 @@ function Slide({ item, gi, hidden }) {
 	return (
 		<li className="zz-slide" data-gi={gi} aria-hidden={hidden ? 'true' : undefined}>
 			<Shell {...shellProps} className="zz-slide__shell zz-lg" tabIndex={hidden ? -1 : undefined} draggable={false}>
+				<span className="zz-cap" aria-hidden="true" />
 				<span className="zz-tile zz-disc" style={{ '--c': item.color }}>
 					<span className="zz-tile__stack" aria-hidden="true">
 						{images.map((src, n) => (

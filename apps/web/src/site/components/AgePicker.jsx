@@ -19,6 +19,7 @@ export default function AgePicker({ openId: controlledId, onChange }) {
 
 				return (
 					<Reveal key={group.id} delay={i * 0.08} className={`zz-agecard zz-lg${open ? ' is-open' : ''}`} style={{ '--c': group.color }}>
+						<span className="zz-cap" aria-hidden="true" />
 						<button
 							type="button"
 							className="zz-agecard__head"

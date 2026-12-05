@@ -871,7 +871,7 @@
 	z-index: 2;
 }
 
-.zz-program:hover .zz-mascot__img {
+.zz-program:hover .zz-mascot__fig {
 	transform: translate(-50%, -8px) rotate(-3deg);
 }
 
@@ -2103,22 +2103,28 @@ select.zz-input {
 	--size: inherit;
 }
 
-.zz-mascot__img {
+.zz-mascot__fig {
 	position: absolute;
 	left: 50%;
 	bottom: 4%;
 	z-index: 1;
-	width: auto;
+	display: block;
 	height: calc(var(--size) * 1.14);
-	max-width: calc(var(--size) * 1.35) !important;
-	object-fit: contain;
 	transform: translate(-50%, 0);
-	filter: drop-shadow(0 14px 16px rgb(26 0 200 / 22%));
 	transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 	pointer-events: none;
 }
 
-.zz-mascot--float .zz-mascot__img {
+.zz-mascot__img {
+	display: block;
+	width: auto;
+	height: 100%;
+	max-width: calc(var(--size) * 1.35) !important;
+	object-fit: contain;
+	filter: drop-shadow(0 14px 16px rgb(26 0 200 / 22%));
+}
+
+.zz-mascot--float .zz-mascot__fig {
 	animation: zz-bob 5s ease-in-out infinite;
 	animation-delay: var(--delay, 0s);
 }

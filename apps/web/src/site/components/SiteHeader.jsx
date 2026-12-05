@@ -45,6 +45,7 @@ export default function SiteHeader() {
 	return (
 		<header className="zz-header">
 			<div className="zz-header__bar zz-lg">
+				<span className="zz-cap" aria-hidden="true" />
 				<Logo />
 
 				<nav className="zz-nav" aria-label="Điều hướng chính">
