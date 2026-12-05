@@ -22,7 +22,7 @@ export const contact = {
 	brand: 'ZikZak',
 	tagline: 'Mỹ thuật các lứa tuổi',
 	hotline: '0522552289',
-	hotlineDisplay: '0522 552 289',
+	hotlineDisplay: '0522 55 22 89',
 	zalo: 'https://zalo.me/0522552289',
 	email: 'cskh@zikzakart.com',
 	address: '174 Tân Mỹ, Tân Thuận Tây, Quận 7, TP.HCM',
@@ -269,7 +269,7 @@ export const faqs = [
 	},
 	{
 		q: 'ZikZak ở đâu?',
-		a: '174 Tân Mỹ, Tân Thuận Tây, Quận 7, TP.HCM. Gọi 0522 552 289 hoặc nhắn Zalo để được tư vấn lịch học.',
+		a: '174 Tân Mỹ, Tân Thuận Tây, Quận 7, TP.HCM. Gọi 0522 55 22 89 hoặc nhắn Zalo để được tư vấn lịch học.',
 	},
 ];
 

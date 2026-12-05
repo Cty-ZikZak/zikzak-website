@@ -3800,3 +3800,14 @@ a.zz-tile:hover {
 	.zz-quick__btn:hover::after,
 	.zz-quick__btn:active::after { animation: none; }
 }
+
+/* biểu tượng Zalo trong vòng tròn kính: to hơn để cân với điện thoại, thư, định vị */
+.zz-chip svg.zz-zalo-ico {
+	width: 30px;
+	height: 30px;
+}
+
+.zz-socials .zz-chip svg.zz-zalo-ico {
+	width: 27px;
+	height: 27px;
+}
