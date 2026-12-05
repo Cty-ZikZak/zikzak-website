@@ -3803,11 +3803,11 @@ a.zz-tile:hover {
 
 /* biểu tượng Zalo trong vòng tròn kính: to hơn để cân với điện thoại, thư, định vị */
 .zz-chip svg.zz-zalo-ico {
-	width: 30px;
-	height: 30px;
+	width: 26px;
+	height: 26px;
 }
 
 .zz-socials .zz-chip svg.zz-zalo-ico {
-	width: 27px;
-	height: 27px;
+	width: 24px;
+	height: 24px;
 }
