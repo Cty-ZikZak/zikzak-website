@@ -3738,6 +3738,26 @@ a.zz-tile:hover {
 	.zz-program h3 { font-size: 22px; }
 }
 
+/* Điện thoại: khối nước đổi hình mạnh hơn (méo, dẹt, phình lệch) nhưng chỉ trôi nhẹ tại chỗ; chữ và hình bên trong đứng yên.
+   Định nghĩa lại zz-liquid trong media query nên hover/chạm (nảy thạch) vẫn dùng chung. */
+@media (max-width: 560px) {
+	@keyframes zz-liquid {
+		0%, 100% { border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; translate: 0 0; rotate: 0deg; scale: 1 1; }
+		14% { border-radius: 38% 62% 66% 34% / 60% 36% 64% 40%; translate: 8px -6px; rotate: 1.4deg; scale: 1.03 0.97; }
+		30% { border-radius: 64% 36% 38% 62% / 36% 62% 38% 64%; translate: -9px 4px; rotate: -1.6deg; scale: 0.98 1.03; }
+		46% { border-radius: 42% 58% 60% 40% / 66% 40% 60% 34%; translate: 6px 8px; rotate: 1.8deg; scale: 1.04 0.98; }
+		62% { border-radius: 68% 32% 44% 56% / 40% 58% 42% 60%; translate: -7px -5px; rotate: -1.2deg; scale: 0.97 1.02; }
+		80% { border-radius: 34% 66% 58% 42% / 56% 34% 66% 44%; translate: 5px -3px; rotate: 1deg; scale: 1.02 1; }
+	}
+
+	.zz-programs > :nth-child(1) .zz-program { --ld: 13s; --ll: 0s; }
+	.zz-programs > :nth-child(2) .zz-program { --ld: 16s; --ll: -5s; }
+	.zz-programs > :nth-child(3) .zz-program { --ld: 11s; --ll: -8s; }
+	.zz-programs > :nth-child(4) .zz-program { --ld: 17s; --ll: -3s; }
+	.zz-programs > :nth-child(5) .zz-program { --ld: 12s; --ll: -10s; }
+	.zz-programs > :nth-child(6) .zz-program { --ld: 15s; --ll: -6s; }
+}
+
 /* Nút Zalo / Gọi: khối nước trong như các khối chương trình học (tint theo màu thương hiệu, đổi hình chậm, nảy thạch khi rê chuột).
    Chỉ lớp kính chuyển động; biểu tượng bên trong đứng yên. */
 .zz-quick__btn,
