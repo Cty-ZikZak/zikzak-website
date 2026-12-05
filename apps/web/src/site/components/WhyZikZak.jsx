@@ -22,6 +22,7 @@ export default function WhyZikZak() {
 	return (
 		<div className="zz-why">
 			<Reveal className="zz-why__tile zz-why__tile--a zz-lg" style={{ '--c': brandColors.yellow }}>
+				<span className="zz-cap" aria-hidden="true" />
 				<div className="zz-why__main">
 					<span className="zz-why__no">01</span>
 					<h3>Kích thích tưởng tượng</h3>
@@ -43,6 +44,7 @@ export default function WhyZikZak() {
 			</Reveal>
 
 			<Reveal delay={90} className="zz-why__tile zz-why__tile--b zz-why__tile--dark zz-lg" style={{ '--c': brandColors.blue }}>
+				<span className="zz-cap" aria-hidden="true" />
 				<div className="zz-why__main">
 					<span className="zz-why__no">02</span>
 					<h3>Đồng hành từng bạn</h3>
@@ -58,6 +60,7 @@ export default function WhyZikZak() {
 			</Reveal>
 
 			<Reveal delay={180} className="zz-why__tile zz-why__tile--c zz-lg" style={{ '--c': brandColors.green }}>
+				<span className="zz-cap" aria-hidden="true" />
 				<div className="zz-why__main">
 					<span className="zz-why__no">03</span>
 					<h3>Nhiều chất liệu</h3>
@@ -78,6 +81,7 @@ export default function WhyZikZak() {
 			</Reveal>
 
 			<Reveal delay={270} className="zz-why__tile zz-why__tile--d zz-lg" style={{ '--c': brandColors.cyan }}>
+				<span className="zz-cap" aria-hidden="true" />
 				<div className="zz-why__main">
 					<span className="zz-why__no">04</span>
 					<h3>Thấy rõ tiến bộ</h3>

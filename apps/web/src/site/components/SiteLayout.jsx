@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import QuickContact from './QuickContact.jsx';
+import ChristmasSnow from './ChristmasSnow.jsx';
 import usePauseOffscreen from '../lib/usePauseOffscreen.js';
 import { PenDefs } from './Pen.jsx';
 import LiquidLens from './LiquidLens.jsx';
@@ -90,6 +91,7 @@ export default function SiteLayout({ title, description, children, plain = false
 			<main id="main" key={pathname} className="zz-page-in">{children}</main>
 			<SiteFooter />
 			<QuickContact />
+			<ChristmasSnow />
 		</div>
 	);
 }
