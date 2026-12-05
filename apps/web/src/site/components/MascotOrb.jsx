@@ -29,7 +29,7 @@ function MascotHat({ spot }) {
 }
 
 // Nhân vật nào trông lớn hơn các bạn khác thì thu nhỏ bằng hệ số này (nón đội theo luôn).
-const FIG_SCALE = { 'kid-brush.webp': 0.5, 'sketch.webp': 1.38 };
+const FIG_SCALE = { 'kid-brush.webp': 1, 'sketch.webp': 1.38 };
 
 export default function MascotOrb({ src, color, size = 140, className = '', float = false, delay = 0 }) {
 	const [hasImage, setHasImage] = useState(Boolean(src));
