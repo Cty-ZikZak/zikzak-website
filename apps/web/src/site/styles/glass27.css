@@ -3811,3 +3811,23 @@ a.zz-tile:hover {
 	width: 24px;
 	height: 24px;
 }
+
+/* Menu: rê chuột / mục đang chọn hiện một viên kính trong vắt long lanh (thấy nền phía sau, vệt sáng trên đỉnh, viền khúc xạ xanh ngọc - vàng) */
+.zz-header .zz-nav__link:hover,
+.zz-header .zz-nav__link[aria-current="page"],
+.zz-header .zz-nav__item:focus-within > .zz-nav__link,
+.zz-nav__menu.zz-lg .zz-nav__sub:hover {
+	background:
+		radial-gradient(75% 36% at 38% 9%, rgb(255 255 255 / 90%) 0%, rgb(255 255 255 / 0%) 100%),
+		radial-gradient(60% 50% at 82% 100%, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 0%) 100%),
+		linear-gradient(160deg, rgb(0 225 255 / 20%) 0%, rgb(255 255 255 / 4%) 55%, rgb(255 230 0 / 16%) 100%),
+		rgb(255 255 255 / 12%);
+	-webkit-backdrop-filter: blur(6px) saturate(190%) brightness(1.06);
+	backdrop-filter: blur(6px) saturate(190%) brightness(1.06);
+	box-shadow:
+		inset 2px 2px 4px -1px rgb(255 255 255 / 100%),
+		inset -2px -3px 6px -1px rgb(0 225 255 / 45%),
+		inset 3px -2px 7px -3px rgb(255 230 0 / 35%),
+		inset 0 0 0 1px rgb(255 255 255 / 60%),
+		0 8px 16px -8px rgb(26 0 200 / 35%);
+}
