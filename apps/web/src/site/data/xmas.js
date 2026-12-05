@@ -37,6 +37,6 @@ export const HATS = RAW.map(([w, h, ax, ay, band], i) => ({
 export const HAT_SPOTS = {
 	'kid-brush.webp': { kind: 0, x: 0.56, y: 0.19, w: 0.44, r: -3 },
 	'painter.webp': { kind: 4, x: 0.53, y: 0.15, w: 0.46, r: 3 },
-	'craft.webp': { kind: 8, x: 0.58, y: 0.225, w: 0.38, r: 4 },
-	'designer.webp': { kind: 11, x: 0.46, y: 0.15, w: 0.54, r: -3 },
+	'craft.webp': { kind: 8, x: 0.58, y: 0.19, w: 0.38, r: -6 },
+	'designer.webp': { kind: 11, x: 0.46, y: 0.15, w: 0.66, r: -3 },
 };
