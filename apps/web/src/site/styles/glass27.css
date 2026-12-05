@@ -3126,7 +3126,7 @@ a.zz-tile:hover {
 
 /* nhãn: tem dán nghiêng, màu của bản tin, đè lên góc ảnh */
 .zz-news__tag {
-	margin-left: clamp(-70px, -4vw, -28px);
+	margin-left: 0;
 	padding: 7px 16px;
 	font-size: 13px;
 	font-weight: 800;
