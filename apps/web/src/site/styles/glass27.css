@@ -3833,11 +3833,16 @@ a.zz-tile:hover {
 }
 
 /* Menu thả xuống: kính trong vắt, làm mờ nhẹ chi tiết phía dưới.
-   Thanh menu tạm bỏ backdrop-filter khi đang mở menu để menu con còn làm mờ được nội dung trang. */
-.zz-header__bar.zz-lg:has(.zz-nav__item:hover .zz-nav__menu, .zz-nav__item:focus-within .zz-nav__menu) {
+   Lớp làm mờ của thanh menu nằm ở ::before (không phải chính thanh) để menu con, vốn là con của thanh,
+   vẫn làm mờ được nội dung trang phía sau mà thanh không bị đổi nền khi mở menu. */
+.zz-header__bar.zz-lg {
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
-	background: linear-gradient(135deg, rgb(255 255 255 / 62%) 0%, rgb(255 255 255 / 44%) 100%);
+}
+
+.zz-header__bar.zz-lg::before {
+	-webkit-backdrop-filter: blur(22px) saturate(210%) brightness(1.06);
+	backdrop-filter: blur(22px) saturate(210%) brightness(1.06);
 }
 
 .zz-nav__menu.zz-lg {
