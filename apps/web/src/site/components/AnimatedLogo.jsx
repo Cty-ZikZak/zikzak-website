@@ -142,7 +142,7 @@ const LAUGH_STYLES = [
 ];
 
 // Nón Giáng sinh đội trên hình tròn xanh đậm phía trên bên phải; đi theo hình tròn khi nó nảy.
-const HAT = { bx: 470, by: 15, band: 22, rot: -16, kind: 0 };
+const HAT = { bx: 478, by: 14.5, band: 22, rot: 10, kind: 11 };
 
 function LogoHat({ bx, by, band, rot, kind }) {
 	const hat = HATS[kind];

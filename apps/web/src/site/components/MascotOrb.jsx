@@ -19,6 +19,7 @@ function MascotHat({ spot }) {
 				'--ax': hat.ax,
 				'--ay': hat.ay,
 				'--hr': `${spot.r}deg`,
+					'--hf': spot.flip ? -1 : 1,
 					'--hd': `${4.2 + (spot.kind % 5) * 0.4}s`,
 			}}
 		>
