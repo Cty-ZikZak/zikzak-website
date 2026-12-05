@@ -10,8 +10,8 @@ const base = {
 export function ZaloIcon(props) {
 	return (
 		<svg {...base} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-			<path d="M12 3c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L5 20l1-3.6C4.2 15 3 12.9 3 10.6 3 6.4 7 3 12 3Z" />
-			<path d="M8.5 8.5h4l-4 5h4M15 8.5v5" />
+			<path d="M12 2.5c5.5 0 10 3.7 10 8.3s-4.5 8.3-10 8.3c-1 0-1.9-.1-2.8-.3L4.5 21.5l1.2-4C3.7 16 2 13.6 2 10.8 2 6.2 6.5 2.5 12 2.5Z" />
+			<path d="M8 8h8l-8 6.5h8" />
 		</svg>
 	);
 }
