@@ -3678,17 +3678,6 @@ a.zz-tile:hover {
 	letter-spacing: -0.03em;
 }
 
-/* nhãn nhóm: mảnh băng keo màu */
-.zz-program .zz-program__group {
-	padding: 5px 16px;
-	color: var(--zz-indigo);
-	background:
-		repeating-linear-gradient(115deg, rgb(255 255 255 / 0%) 0 6px, rgb(255 255 255 / 22%) 6px 8px),
-		color-mix(in srgb, var(--c) 42%, rgb(255 255 255 / 85%));
-	clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 25%, 100% 50%, calc(100% - 5px) 75%, 100% 100%, 0 100%, 5px 75%, 0 50%, 5px 25%);
-	rotate: -2deg;
-}
-
 /* nút xem khoá học: khối tròn kính, chữ hai dòng và mũi tên */
 .zz-program .zz-program__more {
 	position: relative;

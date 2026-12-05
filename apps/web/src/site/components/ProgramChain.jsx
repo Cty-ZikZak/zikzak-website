@@ -13,7 +13,6 @@ export default function ProgramChain({ items }) {
 					<Link to={program.href} className="zz-program" style={{ '--c': program.color }}>
 						<MascotOrb src={program.mascot} color={program.color} size={136} />
 						<div className="zz-program__card zz-glass">
-							<span className="zz-program__group">{program.group}</span>
 							<h3>{program.name}</h3>
 							<p>{program.blurb}</p>
 							<span className="zz-program__more">Xem</span>
