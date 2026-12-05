@@ -126,20 +126,21 @@
 	to { transform: translate3d(4%, 3%, 0) scale(1.08); }
 }
 
-/* gợn nước: vòng sáng lan rộng rồi tan */
+/* gợn nước (giọt mưa nhìn từ trên xuống): vòng sáng lan rộng rồi tan */
 .zz-ripple {
 	position: absolute;
 	width: var(--r);
 	height: var(--r);
 	margin: calc(var(--r) / -2) 0 0 calc(var(--r) / -2);
 	border-radius: 50%;
-	border: 2px solid #fff;
+	border: 4px solid rgb(255 255 255 / 92%);
+	box-shadow: 0 0 8px rgb(0 190 255 / 35%), inset 0 0 8px rgb(0 190 255 / 25%);
 	transform: scale(0);
 	animation: zz-water ease-out forwards;
 }
 
 .zz-ripple--strong {
-	border-width: 3px;
+	border-width: 6px;
 }
 
 @keyframes zz-water {
