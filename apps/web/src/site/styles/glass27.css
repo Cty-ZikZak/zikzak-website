@@ -3577,12 +3577,43 @@ a.zz-tile:hover {
 		radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--c) 34%, rgb(255 255 255 / 60%)) 0%, transparent 100%),
 		radial-gradient(60% 60% at 85% 95%, color-mix(in srgb, var(--c) 30%, transparent) 0%, transparent 100%),
 		color-mix(in srgb, var(--c) 8%, #eef8ff);
-	transition: border-radius 0.9s ease, transform 0.5s ease;
+	animation: zz-liquid 7s ease-in-out infinite;
+	will-change: border-radius, translate;
 }
 
-.zz-programs > :nth-child(even) .zz-program::before { border-radius: 44% 56% 46% 54% / 58% 44% 56% 42%; }
+.zz-programs > :nth-child(2) .zz-program::before { animation-duration: 8.5s; animation-delay: -2s; }
+.zz-programs > :nth-child(3) .zz-program::before { animation-duration: 6.5s; animation-delay: -4s; }
+.zz-programs > :nth-child(4) .zz-program::before { animation-duration: 9s; animation-delay: -1s; }
+.zz-programs > :nth-child(5) .zz-program::before { animation-duration: 7.5s; animation-delay: -5s; }
+.zz-programs > :nth-child(6) .zz-program::before { animation-duration: 8s; animation-delay: -3s; }
 
-.zz-program:hover::before { border-radius: 52% 48% 58% 42% / 44% 58% 42% 56%; transform: scale(1.03); }
+/* chạm / rê chuột: khối chất lỏng uốn éo như thạch rồi trôi nhanh hơn một chút */
+.zz-program:hover::before,
+.zz-program:active::before {
+	animation: zz-liquid 3.2s ease-in-out infinite, zz-jelly 1.2s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+@keyframes zz-liquid {
+	0%, 100% { border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; translate: 0 0; }
+	25% { border-radius: 44% 56% 62% 38% / 58% 40% 60% 42%; translate: 5px -4px; }
+	50% { border-radius: 52% 48% 38% 62% / 40% 62% 38% 60%; translate: -4px 5px; }
+	75% { border-radius: 38% 62% 50% 50% / 56% 44% 56% 44%; translate: 4px 3px; }
+}
+
+@keyframes zz-jelly {
+	0% { transform: scale(1, 1) skewX(0); }
+	16% { transform: scale(1.14, 0.88) skewX(5deg); }
+	34% { transform: scale(0.9, 1.1) skewX(-5deg); }
+	52% { transform: scale(1.07, 0.95) skewX(3deg); }
+	70% { transform: scale(0.97, 1.04) skewX(-2deg); }
+	100% { transform: scale(1, 1) skewX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zz-program::before,
+	.zz-program:hover::before,
+	.zz-program:active::before { animation: none; }
+}
 
 .zz-program .zz-program__card {
 	margin-top: 4px;
