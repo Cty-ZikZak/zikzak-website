@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import Orb from './Orb.jsx';
-import { HATS, HAT_SPOTS, useHatCycle } from '../data/xmas.js';
+import { HATS, HAT_SPOTS } from '../data/xmas.js';
 
 /*
   Nhân vật ZikZak đứng trước một bong bóng kính màu thương hiệu.
   Bong bóng là điểm nối của đường zikzak (data-zz-node).
 */
-// Nón Giáng sinh đội trên đầu nhân vật; cứ vài giây lại nhảy xuống một kiểu nón khác.
+// Nón Giáng sinh đội trên tóc nhân vật: mỗi nhân vật một kiểu cố định, lắc nhẹ theo nhịp riêng.
 function MascotHat({ spot }) {
-	const idx = useHatCycle();
-	const hat = HATS[idx];
+	const hat = HATS[spot.kind];
 	return (
 		<span
 			className="zz-hat"
@@ -20,9 +19,10 @@ function MascotHat({ spot }) {
 				'--ax': hat.ax,
 				'--ay': hat.ay,
 				'--hr': `${spot.r}deg`,
+					'--hd': `${4.2 + (spot.kind % 5) * 0.4}s`,
 			}}
 		>
-			<img key={idx} className="zz-hat__img" src={hat.src} alt="" decoding="async" />
+			<img className="zz-hat__img" src={hat.src} alt="" decoding="async" />
 		</span>
 	);
 }
