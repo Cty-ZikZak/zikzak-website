@@ -60,7 +60,7 @@ function Slide({ item, gi, hidden }) {
 
 				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`} style={{ '--c': item.color, '--ink': DARK_BG.includes(item.color) ? '#fff' : 'var(--zz-indigo)' }}>
 					<span className="zz-news__img">
-						<img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} />
+						<img src={item.image} alt="" loading={hidden ? 'lazy' : 'eager'} decoding="async" draggable={false} />
 					</span>
 					<span className="zz-news__body">
 						<span className="zz-news__tag">{item.tag}</span>
