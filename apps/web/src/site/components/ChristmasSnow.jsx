@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // Tuyết Giáng sinh phủ toàn trang: canvas cố định, không bắt chuột, chỉ chạy khi tab đang hiện.
-// Bông tuyết là hạt trắng mềm có quầng xanh nhạt (vẽ sẵn một lần, rồi chỉ dán lại) để vẫn thấy rõ trên nền sáng.
+// Bông tuyết là hạt trắng nhỏ, hơi trong, không đổ bóng (vẽ sẵn một lần, rồi chỉ dán lại).
 export default function ChristmasSnow() {
 	const ref = useRef(null);
 
@@ -19,16 +19,13 @@ export default function ChristmasSnow() {
 		sprite.width = 64;
 		sprite.height = 64;
 		const sc = sprite.getContext('2d');
-		const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
-		g.addColorStop(0, 'rgba(255, 255, 255, 1)');
-		g.addColorStop(0.42, 'rgba(255, 255, 255, 0.95)');
-		g.addColorStop(0.62, 'rgba(150, 190, 255, 0.45)');
-		g.addColorStop(1, 'rgba(150, 190, 255, 0)');
-		sc.fillStyle = g;
-		sc.fillRect(0, 0, 64, 64);
+		sc.fillStyle = '#fff';
+		sc.beginPath();
+		sc.arc(32, 32, 30, 0, Math.PI * 2);
+		sc.fill();
 
 		const make = (fromTop) => {
-			const r = 2.4 + Math.random() ** 1.6 * 5.6;
+			const r = 1.2 + Math.random() ** 1.6 * 2.6;
 			return {
 				x: Math.random() * w,
 				y: fromTop ? -r * 2 : Math.random() * h,
@@ -37,7 +34,7 @@ export default function ChristmasSnow() {
 				sway: 8 + Math.random() * 18,
 				freq: 0.4 + Math.random() * 0.7,
 				ph: Math.random() * Math.PI * 2,
-				a: 0.75 + Math.random() * 0.25,
+				a: 0.5 + Math.random() * 0.3,
 			};
 		};
 
@@ -63,7 +60,7 @@ export default function ChristmasSnow() {
 				const x = f.x + Math.sin(t / 1000 * f.freq + f.ph) * f.sway;
 				if (f.y - f.r > h) Object.assign(f, make(true));
 				ctx.globalAlpha = f.a;
-				ctx.drawImage(sprite, x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
+				ctx.drawImage(sprite, x - f.r, f.y - f.r, f.r * 2, f.r * 2);
 			}
 			ctx.globalAlpha = 1;
 		};
