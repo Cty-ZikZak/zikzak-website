@@ -3906,6 +3906,7 @@ a.zz-tile:hover {
 	width: calc(var(--hw) * 100%);
 	translate: calc(var(--ax) * -100%) calc(var(--ay) * -100%);
 	rotate: var(--hr);
+	scale: var(--hf, 1) 1;
 	transform-origin: calc(var(--ax) * 100%) calc(var(--ay) * 100%);
 	pointer-events: none;
 }
