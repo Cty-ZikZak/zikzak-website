@@ -3736,12 +3736,38 @@ a.zz-tile:hover {
 	.zz-program h3 { font-size: 22px; }
 }
 
-/* Nút Zalo / Gọi: khối nước long lanh như các khối chương trình học (tint theo màu thương hiệu, đổi hình chậm, nảy thạch khi chạm) */
+/* Nút Zalo / Gọi: khối nước trong như các khối chương trình học (tint theo màu thương hiệu, đổi hình chậm, nảy thạch khi rê chuột).
+   Chỉ lớp kính chuyển động; biểu tượng bên trong đứng yên. */
 .zz-quick__btn,
 .zz-lens .zz-quick__btn {
 	--c: #0a5cf5;
 	width: 72px;
 	height: 72px;
+	border-radius: 0;
+	background: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	box-shadow: none;
+	transition: none;
+}
+
+.zz-quick__btn + .zz-quick__btn,
+.zz-lens .zz-quick__btn + .zz-quick__btn {
+	--c: #00d46a;
+	--ld: 8.5s;
+	--ll: -3s;
+}
+
+.zz-quick__btn:hover,
+.zz-quick__btn:active { transform: none; }
+
+.zz-quick__btn::before { display: none; }
+
+.zz-quick__btn::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
 	border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
 	background:
 		radial-gradient(36% 15% at 30% 8%, rgb(255 255 255 / 95%) 0%, rgb(255 255 255 / 0%) 100%),
@@ -3757,47 +3783,18 @@ a.zz-tile:hover {
 		inset 8px 0 12px rgb(255 255 255 / 18%),
 		inset 0 0 0 1.5px color-mix(in srgb, var(--c) 35%, rgb(255 255 255 / 70%)),
 		0 16px 24px -14px color-mix(in srgb, var(--c) 80%, rgb(25 20 110));
-	transition: none;
-	animation: zz-liquid 7s ease-in-out infinite;
+	animation: zz-liquid var(--ld, 7s) var(--ll, 0s) ease-in-out infinite;
 }
 
-.zz-quick__btn + .zz-quick__btn,
-.zz-lens .zz-quick__btn + .zz-quick__btn {
-	--c: #00d46a;
-	animation-duration: 8.5s;
-	animation-delay: -3s;
+.zz-quick__btn:hover::after,
+.zz-quick__btn:active::after {
+	animation: zz-liquid var(--ld, 7s) var(--ll, 0s) ease-in-out infinite, zz-jelly 1.2s 0s cubic-bezier(0.3, 0, 0.3, 1);
 }
 
-.zz-quick__btn:hover,
-.zz-quick__btn:active {
-	transform: none;
-	animation: zz-liquid 7s ease-in-out infinite, zz-jelly 1.2s cubic-bezier(0.3, 0, 0.3, 1);
-}
-
-.zz-quick__btn + .zz-quick__btn:hover,
-.zz-quick__btn + .zz-quick__btn:active {
-	animation: zz-liquid 8.5s -3s ease-in-out infinite, zz-jelly 1.2s 0s cubic-bezier(0.3, 0, 0.3, 1);
-}
-
-/* điểm sáng nhấp nháy bên trong */
-.zz-quick__btn::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	background:
-		radial-gradient(circle at 20% 24%, #fff 0 1.5px, rgb(255 255 255 / 0%) 3px),
-		radial-gradient(circle at 82% 30%, #fff 0 1.5px, rgb(255 255 255 / 0%) 3px),
-		radial-gradient(circle at 78% 82%, #fff 0 2px, rgb(255 255 255 / 0%) 4px),
-		radial-gradient(circle at 16% 72%, rgb(255 255 255 / 90%) 0 1.5px, rgb(255 255 255 / 0%) 3px);
-	animation: zz-twinkle 3.4s ease-in-out infinite;
-}
-
-.zz-quick__btn + .zz-quick__btn::after { animation-delay: -1.7s; }
+.zz-quick__btn:hover .zz-quick__icon { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-	.zz-quick__btn,
 	.zz-quick__btn::after,
-	.zz-quick__btn:hover,
-	.zz-quick__btn:active { animation: none; }
+	.zz-quick__btn:hover::after,
+	.zz-quick__btn:active::after { animation: none; }
 }
