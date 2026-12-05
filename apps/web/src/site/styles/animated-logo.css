@@ -17,11 +17,11 @@
 	outline: none;
 }
 
-/* Nón Giáng sinh trên logo: nhảy xuống khi đổi kiểu, rồi lắc nhẹ */
+/* Nón Giáng sinh trên logo: rơi xuống một lần, rồi đung đưa nhẹ */
 .zzl-hat {
 	transform-box: fill-box;
 	transform-origin: calc(var(--ax) * 100%) calc(var(--ay) * 100%);
-	animation: zz-hat-pop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both, zz-hat-wiggle 3.6s ease-in-out 0.9s infinite;
+	animation: zz-hat-pop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both, zz-hat-sway 4.8s ease-in-out 0.9s infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {

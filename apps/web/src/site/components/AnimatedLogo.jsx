@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { LOGO } from './zikzakLogoPaths.js';
-import { HATS, useHatCycle } from '../data/xmas.js';
+import { HATS } from '../data/xmas.js';
 import '../styles/animated-logo.css';
 
 /*
@@ -141,21 +141,16 @@ const LAUGH_STYLES = [
 	{ name: 'phá', dur: 1.7, hz: 2.8, base: 1.55, amp: 0.75, sx: 1.14, sxAmp: 0.06, tilt: 0, wobble: 1.5, kick: 30, hop: 1, impulse: 3.4, circles: 0.4, shakeHz: 1.4, shakeDeg: 3.4, jiggle: 0.2, peek: 0 },
 ];
 
-// Nón Giáng sinh đội trên chữ Z đầu và nhân vật "a"; đi theo chữ khi chữ nghiêng, cứ vài giây đổi một kiểu nón.
-const HAT_ON = {
-	z1: { bx: 354, by: 43, band: 24, rot: -14, period: 4600 },
-	eye2: { bx: 444.5, by: 42.5, band: 19, rot: 11, period: 5600 },
-};
+// Nón Giáng sinh đội trên hình tròn xanh đậm phía trên bên phải; đi theo hình tròn khi nó nảy.
+const HAT = { bx: 470, by: 15, band: 22, rot: -16, kind: 0 };
 
-function LogoHat({ bx, by, band, rot, period }) {
-	const idx = useHatCycle(period);
-	const hat = HATS[idx];
+function LogoHat({ bx, by, band, rot, kind }) {
+	const hat = HATS[kind];
 	const w = band / hat.band;
 	const hgt = w * hat.ratio;
 	return (
 		<g transform={`translate(${bx} ${by}) rotate(${rot})`}>
 			<image
-				key={idx}
 				className="zzl-hat"
 				href={hat.src}
 				x={-hat.ax * w}
@@ -585,7 +580,6 @@ export default function AnimatedLogo({ className = '', label = 'ZikZak — Shine
 			<g key={`${id}-c`} ref={reg(id)}>
 				{p.rim.map((d, n) => <path key={`r${n}`} d={d} fill={C.rim} />)}
 				{p.fill.map((d, n) => <path key={`f${n}`} d={d} fill={FILL[id]} />)}
-				{HAT_ON[id] ? <LogoHat {...HAT_ON[id]} /> : null}
 				{EYES.includes(id) ? (
 					// mí mắt: khối xanh tím cắt đúng theo hình phần trắng của mắt, trượt từ trên xuống
 					<g clipPath={`url(#${uid}-${id})`}>
@@ -617,6 +611,7 @@ export default function AnimatedLogo({ className = '', label = 'ZikZak — Shine
 			{CIRCLES.map((c, i) => (
 				<g key={c.id} ref={reg(`c${i}`)}>
 					<path d={c.d} fill={c.fill} />
+					{c.id === 'blue' ? <LogoHat {...HAT} /> : null}
 				</g>
 			))}
 
