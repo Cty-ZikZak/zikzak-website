@@ -3099,6 +3099,7 @@ a.zz-tile:hover {
 
 .zz-news {
 	grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+	grid-template-rows: minmax(0, 1fr);
 	gap: clamp(26px, 4vw, 56px);
 	padding: 18px clamp(10px, 2vw, 28px) 18px clamp(14px, 2.4vw, 34px);
 	overflow: visible;
@@ -3113,6 +3114,11 @@ a.zz-tile:hover {
 }
 
 .zz-news__img img {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
 	border: 7px solid #fff;
 	border-radius: 14px;
 	box-shadow: 0 24px 34px -18px rgb(25 20 110 / 50%), 0 3px 6px rgb(25 20 110 / 14%);
