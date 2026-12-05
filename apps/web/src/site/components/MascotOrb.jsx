@@ -28,15 +28,19 @@ function MascotHat({ spot }) {
 	);
 }
 
+// Nhân vật nào trông lớn hơn các bạn khác thì thu nhỏ bằng hệ số này (nón đội theo luôn).
+const FIG_SCALE = { 'kid-brush.webp': 0.84 };
+
 export default function MascotOrb({ src, color, size = 140, className = '', float = false, delay = 0 }) {
 	const [hasImage, setHasImage] = useState(Boolean(src));
 	const sizeValue = typeof size === 'number' ? `${size}px` : size;
+	const k = src ? FIG_SCALE[src.split('/').pop()] : null;
 	const spot = src && !(typeof size === 'number' && size < 80) ? HAT_SPOTS[src.split('/').pop()] : null;
 
 	return (
 		<span
 			className={['zz-mascot', float ? 'zz-mascot--float' : '', className].filter(Boolean).join(' ')}
-			style={{ '--size': sizeValue, '--delay': `${delay}s` }}
+			style={{ '--size': sizeValue, '--delay': `${delay}s`, ...(k ? { '--k': k } : null) }}
 		>
 			<Orb color={color} data-zz-node="" />
 			{hasImage ? (
