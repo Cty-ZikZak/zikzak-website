@@ -15,7 +15,7 @@ function lensMap(aspect) {
 	const ctx = canvas.getContext('2d');
 	const img = ctx.createImageData(w, h);
 	const r = h / 2;
-	const bezel = r * 0.7;
+	const bezel = r * 1.0;
 
 	for (let y = 0; y < h; y += 1) {
 		for (let x = 0; x < w; x += 1) {
@@ -32,8 +32,8 @@ function lensMap(aspect) {
 				dy = (vy / d) * s;
 			}
 			const i = (y * w + x) * 4;
-			img.data[i] = 128 + dx * 127;
-			img.data[i + 1] = 128 + dy * 127;
+			img.data[i] = 128 - dx * 127;
+			img.data[i + 1] = 128 - dy * 127;
 			img.data[i + 2] = 128;
 			img.data[i + 3] = 255;
 		}
@@ -62,8 +62,8 @@ export default function LiquidLens() {
 		<svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
 			{Object.entries(maps).map(([key, href]) => (
 				<filter key={key} id={`zz-lens-${key}`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-					<feImage href={href} x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
-					<feDisplacementMap in="SourceGraphic" in2="map" scale={key === 'round' ? 34 : 40} xChannelSelector="R" yChannelSelector="G" />
+					<feImage href={href} preserveAspectRatio="none" result="map" />
+					<feDisplacementMap in="SourceGraphic" in2="map" scale={key === 'round' ? 50 : 70} xChannelSelector="R" yChannelSelector="G" />
 				</filter>
 			))}
 		</svg>
