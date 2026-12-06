@@ -2707,17 +2707,17 @@ a.zz-tile:hover {
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 10px;
-	height: 10px;
-	margin: -5px 0 0 -5px;
-	border-radius: 10px;
-	box-shadow: 0 0 0 1.5px rgb(255 255 255 / 90%), 0 2px 5px rgb(26 0 200 / 40%);
+	width: 7px;
+	height: 7px;
+	margin: -3.5px 0 0 -3.5px;
+	border-radius: 7px;
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 90%), 0 1px 3px rgb(26 0 200 / 35%);
 	transition: transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1), width 0.4s cubic-bezier(0.2, 1.6, 0.4, 1), height 0.4s ease, margin 0.4s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.2s ease;
 }
 
-.zz-burger__bars i:nth-child(1) { background: #ffdd00; transform: translateX(-13px); }
+.zz-burger__bars i:nth-child(1) { background: #ffdd00; transform: translateX(-10px); }
 .zz-burger__bars i:nth-child(2) { background: #00cfff; transform: translateX(0); }
-.zz-burger__bars i:nth-child(3) { background: #2f7bff; transform: translateX(13px); }
+.zz-burger__bars i:nth-child(3) { background: #2f7bff; transform: translateX(10px); }
 
 /* mở: hai chấm ngoài kéo dài thành dấu X, chấm giữa thu lại */
 .zz-burger[aria-expanded="true"] .zz-burger__bars i:nth-child(1) { width: 24px; height: 6px; margin: -3px 0 0 -12px; transform: rotate(45deg); box-shadow: 0 1px 3px rgb(26 0 200 / 35%); }

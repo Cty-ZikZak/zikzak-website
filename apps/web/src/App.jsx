@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-d
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import ScrollToTop from '@/components/ScrollToTop';
+import LiquidLens from '@/site/components/LiquidLens.jsx';
 import CustomSiteCode from '@/components/builder/CustomSiteCode';
 import CookieConsent from '@/components/builder/CookieConsent';
 import WhatsAppBubble from '@/components/builder/WhatsAppBubble';
@@ -61,6 +62,7 @@ function App() {
 		<TooltipProvider>
 				<Router basename={(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}>
 					<ScrollToTop />
+					<LiquidLens />
 					<CustomSiteCode />
 					<CookieConsent />
 					<WhatsAppBubble />
