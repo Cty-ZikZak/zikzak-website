@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-const VOLUME = 0.3;
+const VOLUME = 0.2;
 const KEY = 'zz-music-off';
 
 const readOff = () => {
@@ -12,7 +12,7 @@ const readOff = () => {
 	}
 };
 
-// Nhạc nền Giáng sinh ở trang chủ, âm lượng 30%. Chrome/Safari chặn tự phát tiếng khi khách chưa tương tác với trang:
+// Nhạc nền Giáng sinh ở trang chủ, âm lượng 20%. Chrome/Safari chặn tự phát tiếng khi khách chưa tương tác với trang:
 // khi bị chặn, nút loa hiện trạng thái "đang tắt" kèm lời mời bấm, và nhạc tự vang lên ở lần bấm/chạm/gõ phím đầu tiên.
 export default function ChristmasMusic() {
 	const audioRef = useRef(null);
