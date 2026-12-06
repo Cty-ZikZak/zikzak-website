@@ -364,7 +364,7 @@ a.zz-tile:hover {
 		order: -1;
 		max-width: min(430px, 100%);
 		/* logo nằm đầu trang, ngay dưới thanh menu */
-		margin: 14px auto 18px;
+		margin: 34px auto 18px;
 		/* nhích sang trái một chút để logo (cùng các hình tròn) nhìn cân giữa màn hình */
 		translate: -14px 0;
 	}
