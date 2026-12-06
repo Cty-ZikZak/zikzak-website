@@ -4105,3 +4105,30 @@ span.zz-cap {
 .zz-lens .zz-header__bar .zz-burger {
 	backdrop-filter: url(#zz-lens-round) blur(1.5px) saturate(1.7) brightness(1.06);
 }
+
+/* ---- Giả khúc xạ cho trình duyệt không bẻ được nền (Safari, mọi trình duyệt trên iPhone) ----
+   Giữa nút trong gần như nguyên, chỉ vành mép dày ~9px làm mờ và tán sáng nền phía sau (như mép kính dày bẻ ảnh). */
+html:not(.zz-lens) .zz-btn:not(.zz-btn--primary),
+html:not(.zz-lens) .zz-mobilebar__toggle {
+	-webkit-backdrop-filter: blur(0.6px) saturate(125%);
+	backdrop-filter: blur(0.6px) saturate(125%);
+	isolation: isolate;
+}
+
+html:not(.zz-lens) .zz-btn::before,
+html:not(.zz-lens) .zz-mobilebar__toggle::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	padding: 9px;
+	background:
+		linear-gradient(180deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 4%) 45%, rgb(255 255 255 / 4%) 55%, rgb(255 255 255 / 34%));
+	-webkit-backdrop-filter: blur(7px) saturate(150%);
+	backdrop-filter: blur(7px) saturate(150%);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	pointer-events: none;
+}
