@@ -1,173 +1,218 @@
-/* Trang chương trình (menu ZikZak Art, Đồ hoạ…) — cùng ngôn ngữ kính lỏng + zikzak của trang chủ */
-.zz-ph-hero { padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 4vw, 48px); }
+/* Trang chương trình — mỗi phần một "trạng thái" riêng: mảng màu hữu cơ, dải xanh đậm, dải vàng, bậc thang, số khổng lồ */
 
-.zz-ph-hero__inner {
-	--c: var(--zz-indigo);
+/* 1. Mở đầu */
+.zz-ph-hero { padding: clamp(28px, 5vw, 70px) 0 clamp(36px, 6vw, 80px); }
+
+.zz-ph-hero__grid {
 	display: grid;
-	grid-template-columns: 1.25fr 1fr;
+	grid-template-columns: 1.2fr 1fr;
 	gap: 24px;
 	align-items: center;
-	padding: clamp(28px, 4.5vw, 56px);
-	overflow: visible;
 }
 
-.zz-ph-hero__title { font-size: clamp(40px, 6vw, 72px); line-height: 1.05; }
-.zz-ph-hero__accent { white-space: nowrap; }
+.zz-ph-hero__title { display: grid; gap: 4px; font-size: clamp(46px, 7.4vw, 96px); line-height: 1; letter-spacing: -0.03em; }
+.zz-ph-hero__accent { justify-self: start; padding: 0 0.12em; }
 
-.zz-ph-hero__art {
-	position: relative;
-	display: grid;
-	place-items: center;
-	min-height: 260px;
+.zz-ph-hero__art { position: relative; display: grid; place-items: center; min-height: 340px; }
+
+.zz-ph-blob {
+	position: absolute;
+	inset: 4% 2% 2%;
+	background:
+		radial-gradient(circle at 30% 22%, rgb(255 255 255 / 55%), transparent 38%),
+		linear-gradient(150deg, color-mix(in srgb, var(--c) 85%, #fff), color-mix(in srgb, var(--c) 70%, var(--zz-cyan)));
+	opacity: 0.85;
+	border-radius: 58% 42% 55% 45% / 52% 46% 54% 48%;
+	animation: zz-liquid 12s ease-in-out infinite alternate;
 }
 
-.zz-ph-hero__dot { position: absolute; }
-.zz-ph-hero__dot--a { top: 4%; right: 8%; }
-.zz-ph-hero__dot--b { bottom: 10%; left: 6%; }
-.zz-ph-hero__dot--c { bottom: 2%; right: 14%; }
+.zz-ph-hero__art > .zz-mascot { position: relative; }
+.zz-ph-dot { position: absolute; }
+.zz-ph-dot--a { top: 2%; right: 6%; }
+.zz-ph-dot--b { bottom: 12%; left: 2%; }
+.zz-ph-dot--c { bottom: 0; right: 10%; }
 
-/* "Nếu bạn đang…": ba bong bóng thoại so le */
+/* 2. Nỗi băn khoăn: bong bóng thoại trắng nghiêng, có đuôi */
 .zz-ph-pains {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 28px 34px;
+	justify-content: center;
+	align-items: flex-start;
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 12px 0 8px;
+}
+
+.zz-ph-say {
+	position: relative;
+	max-width: 290px;
+	padding: 24px 26px;
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--zz-indigo);
+	background: #fff;
+	border-radius: 34px 34px 34px 8px;
+	box-shadow: 0 16px 30px -14px rgb(0 0 0 / 45%);
+}
+
+.zz-ph-say::after {
+	content: "";
+	position: absolute;
+	left: 26px;
+	bottom: -16px;
+	border: 10px solid transparent;
+	border-top: 16px solid #fff;
+	border-right: 0;
+	transform: skewX(-14deg);
+}
+
+.zz-ph-pains > :nth-child(1) { rotate: -3deg; background: #fff; }
+.zz-ph-pains > :nth-child(2) { rotate: 2deg; translate: 0 26px; background: var(--zz-cyan); border-radius: 34px 34px 8px 34px; }
+.zz-ph-pains > :nth-child(2)::after { left: auto; right: 26px; border-top-color: var(--zz-cyan); transform: skewX(14deg); }
+.zz-ph-pains > :nth-child(3) { rotate: -1.5deg; translate: 0 -6px; background: var(--zz-yellow); }
+.zz-ph-pains > :nth-child(3)::after { border-top-color: var(--zz-yellow); }
+
+.zz-ph-q { position: absolute; font: 900 78px/1 var(--zz-font); color: rgb(255 255 255 / 20%); pointer-events: none; }
+.zz-ph-q--a { left: 2%; top: -22px; rotate: -14deg; }
+.zz-ph-q--b { right: 3%; bottom: -10px; rotate: 12deg; font-size: 110px; }
+
+.zz-ph-answer { margin-top: 58px; font-size: clamp(22px, 3.2vw, 38px); font-weight: 800; text-align: center; line-height: 1.25; color: #fff; }
+
+/* 3. Dành cho ai: đường uốn, bong bóng và chữ tự do */
+.zz-ph-who { display: grid; gap: 18px; max-width: 780px; margin: 0 auto; }
+
+.zz-ph-who__item { display: flex; gap: 22px; align-items: center; width: 72%; }
+.zz-ph-who__item:nth-child(even) { margin-left: auto; flex-direction: row-reverse; text-align: right; }
+.zz-ph-who__item .zz-orb { flex: none; z-index: 2; }
+.zz-ph-who__item p { margin: 0; font-size: clamp(17px, 2vw, 21px); font-weight: 600; line-height: 1.4; color: var(--zz-indigo); }
+
+/* 4. Điểm khác biệt: số viền khổng lồ trên nền vàng */
+.zz-ph-why {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 20px;
-	max-width: 980px;
+	grid-template-columns: 1fr 1fr;
+	gap: 34px 64px;
+	max-width: 1000px;
 	margin: 0 auto;
 }
 
-.zz-ph-bubble {
-	position: relative;
-	padding: 26px 24px;
-	font-size: 18px;
-	font-weight: 600;
-	line-height: 1.4;
-	color: var(--zz-indigo);
+.zz-ph-why__item { position: relative; padding: 8px 0 0 122px; }
+.zz-ph-why__item:nth-child(even) { translate: 0 28px; }
+
+.zz-ph-why__num {
+	position: absolute;
+	left: 0;
+	top: -4px;
+	font: 900 76px/1 var(--zz-font);
+	letter-spacing: -0.04em;
+	color: transparent;
+	-webkit-text-stroke: 2.5px var(--zz-indigo);
+	text-stroke: 2.5px var(--zz-indigo);
 }
 
-.zz-ph-bubble > span {
-	display: block;
-	font: 900 54px/0.7 var(--zz-font);
-	color: var(--zz-cyan);
-}
+.zz-ph-why__item h3 { margin: 0 0 8px; font-size: 23px; color: var(--zz-indigo); }
+.zz-ph-why__item p { margin: 0 0 6px; font-weight: 500; color: var(--zz-ink); }
 
-.zz-ph-pains > :nth-child(1) { rotate: -1.5deg; }
-.zz-ph-pains > :nth-child(2) { translate: 0 22px; rotate: 1deg; }
-.zz-ph-pains > :nth-child(3) { rotate: -0.8deg; }
-
-.zz-ph-answer {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	align-items: center;
-	justify-content: center;
-	margin-top: 52px;
-	font-size: clamp(19px, 2.4vw, 26px);
-	font-weight: 800;
-	text-align: center;
-	color: var(--zz-indigo);
-}
-
-/* khoá học phù hợp với: bong bóng số nối nhau bằng đường zikzak */
-.zz-ph-who {
+/* 5. Lộ trình: ba mảng màu như bậc thang đi lên */
+.zz-ph-steps {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 20px;
-	padding-bottom: 24px;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 22px;
+	align-items: end;
+	padding-top: 40px;
 }
 
-.zz-ph-who__item { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.zz-ph-who__item:nth-child(even) { translate: 0 36px; }
-.zz-ph-who__item .zz-orb { z-index: 2; }
-
-.zz-ph-who__item p {
-	margin: -18px 0 0;
-	padding: 30px 18px 18px;
-	font-weight: 600;
-	color: var(--zz-ink-2);
-}
-
-/* 3 cấp độ: thẻ dài hơn nên không dịch xuống như trang khoá học */
-.zz-ph-levels { align-items: start; }
-.zz-ph-levels .zz-level:nth-child(2) { transform: translateY(36px); }
-.zz-ph-levels .zz-level__card { text-align: left; }
-.zz-ph-levels .zz-level__card h3 { text-align: center; color: var(--zz-blue); }
-.zz-ph-levels .zz-level__card h4 { margin: 16px 0 6px; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
-.zz-ph-levels .zz-checklist li { font-size: 15px; font-weight: 500; }
-
-.zz-ph-plain { margin: 0; padding-left: 20px; list-style: disc; font-size: 15px; color: var(--zz-ink-2); }
-
-.zz-ph-result {
+.zz-ph-step {
+	position: relative;
 	display: flex;
-	gap: 8px;
-	align-items: flex-start;
-	margin-top: 14px;
-	padding: 12px 14px;
-	font-size: 15px;
-	border-radius: 16px;
-	background: rgb(0 225 112 / 14%);
+	flex-direction: column;
+	gap: 10px;
+	padding: 34px 28px 30px;
 	color: var(--zz-indigo);
+	box-shadow: 0 24px 40px -22px rgb(26 0 200 / 45%), inset 0 2px 0 rgb(255 255 255 / 55%);
 }
 
-.zz-ph-result svg { flex: none; margin-top: 3px; }
+.zz-ph-step--1 { border-radius: 46px 46px 30px 30px / 40px 40px 30px 30px; background: linear-gradient(160deg, #fff27a, var(--zz-yellow)); }
+.zz-ph-step--2 { border-radius: 46px 46px 30px 30px / 40px 40px 30px 30px; padding-top: 52px; background: linear-gradient(160deg, #8cf2ff, var(--zz-cyan)); }
+.zz-ph-step--3 { border-radius: 46px 46px 30px 30px / 40px 40px 30px 30px; padding-top: 70px; color: #fff; background: linear-gradient(160deg, #5b3cf0, var(--zz-indigo)); }
 
-/* kết quả đầu ra: số trong bong bóng méo */
+.zz-ph-step__name {
+	position: absolute;
+	left: 24px;
+	top: -22px;
+	padding: 6px 18px;
+	font: 800 15px/1 var(--zz-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--zz-indigo);
+	background: #fff;
+	border-radius: 999px;
+	box-shadow: 0 8px 18px -8px rgb(26 0 200 / 50%);
+	rotate: -3deg;
+}
+
+.zz-ph-step h3 { margin: 0; font-size: 24px; color: inherit; }
+.zz-ph-step ul { display: grid; gap: 8px; margin: 0; padding-left: 20px; font-weight: 500; font-size: 15.5px; list-style: disc; }
+.zz-ph-step__meta { margin: 4px 0 0; padding-top: 10px; font-size: 14px; border-top: 2px dashed currentColor; opacity: 0.8; }
+.zz-ph-step__result { margin: 0; font-weight: 800; font-size: 15.5px; }
+
+/* 6. Kết quả: số khổng lồ so le trên dải xanh đậm */
 .zz-ph-outcomes {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 22px 40px;
-	max-width: 980px;
+	gap: 36px 56px;
+	max-width: 1040px;
 	margin: 0 auto;
 }
 
-.zz-ph-outcome { display: flex; gap: 18px; align-items: flex-start; }
+.zz-ph-outcome { display: flex; gap: 20px; align-items: flex-start; color: #fff; }
+.zz-ph-outcome:nth-child(even) { translate: 0 30px; }
 
 .zz-ph-outcome__num {
 	flex: none;
-	display: grid;
-	place-items: center;
-	width: 64px;
-	height: 64px;
-	font: 800 26px/1 var(--zz-font);
-	color: var(--zz-indigo);
-	border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
-	background:
-		radial-gradient(circle at 30% 25%, rgb(255 255 255 / 70%), transparent 45%),
-		var(--c);
-	box-shadow: 0 10px 22px -10px var(--c);
+	font: 900 92px/0.85 var(--zz-font);
+	color: var(--c);
+	text-shadow: 0 8px 22px rgb(0 0 0 / 25%);
 }
 
-.zz-ph-outcome p { margin: 4px 0 0; font-size: 16px; color: var(--zz-ink-2); }
+.zz-ph-outcome p { margin: 6px 0 0; font-size: 17px; font-weight: 500; line-height: 1.5; color: rgb(255 255 255 / 90%); }
 
-@media (max-width: 960px) {
-	.zz-ph-who { grid-template-columns: 1fr 1fr; }
-	.zz-ph-levels .zz-level:nth-child(2) { transform: none; }
+.zz-ph-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.zz-ph-chips span { padding: 8px 16px; font-weight: 800; color: var(--zz-indigo); background: var(--c); border-radius: 999px; box-shadow: 0 8px 16px -8px rgb(0 0 0 / 45%); }
+.zz-ph-chips span:nth-child(odd) { rotate: -2deg; }
+.zz-ph-chips span:nth-child(even) { rotate: 2deg; }
+
+/* màn hình hẹp */
+@media (max-width: 900px) {
+	.zz-ph-steps { grid-template-columns: 1fr; gap: 36px; }
+	.zz-ph-step--2 { margin-left: 8%; padding-top: 34px; }
+	.zz-ph-step--3 { margin-left: 16%; padding-top: 34px; }
 }
 
 @media (max-width: 760px) {
-	.zz-ph-hero__inner { grid-template-columns: 1fr; text-align: center; }
-	.zz-ph-hero__art { order: -1; min-height: 220px; }
-	.zz-ph-pains { grid-template-columns: 1fr; }
-	.zz-ph-pains > * { rotate: none !important; translate: none !important; }
-	.zz-ph-who__item:nth-child(even) { translate: none; }
+	.zz-ph-hero__grid { grid-template-columns: 1fr; text-align: center; }
+	.zz-ph-hero__title { justify-items: center; }
+	.zz-ph-hero__accent { justify-self: center; }
+	.zz-ph-hero__art { order: -1; min-height: 280px; }
+	.zz-ph-say { max-width: 100%; }
+	.zz-ph-pains > * { translate: none !important; }
+	.zz-ph-who__item { width: 92%; }
+	.zz-ph-why { grid-template-columns: 1fr; }
+	.zz-ph-why__item:nth-child(even) { translate: none; }
+	.zz-ph-why__num { font-size: 58px; }
+	.zz-ph-why__item { padding-left: 98px; }
 	.zz-ph-outcomes { grid-template-columns: 1fr; }
+	.zz-ph-outcome:nth-child(even) { translate: none; }
+	.zz-ph-outcome__num { font-size: 72px; }
 }
 
-@media (max-width: 520px) {
-	.zz-ph-who { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+	.zz-ph-step--2, .zz-ph-step--3 { margin-left: 0; }
+	.zz-ph-who__item .zz-orb { --size: 68px !important; }
 }
-
-.zz-ph-answer { padding: 0 6px; }
-.zz-ph-answer .zz-scribble, .zz-ph-answer [class*="zz-pen"] { white-space: normal; }
 
 @media (max-width: 760px) {
-	/* thẻ có nhiều dòng chữ: bong bóng nằm trên, chữ xếp dọc đủ rộng */
-	.zz-features.zz-ph-features .zz-feature { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
-	.zz-features.zz-ph-features .zz-feature .zz-orb { --size: 48px; }
-
-	/* 3 cấp độ: bong bóng nằm giữa phía trên thẻ, thẻ rộng hết cỡ */
-	.zz-ph-levels .zz-level,
-	.zz-ph-levels .zz-level:nth-child(2) { flex-direction: column; align-items: center; transform: none; }
-	.zz-ph-levels .zz-level .zz-orb { --size: 96px !important; }
-	.zz-ph-levels .zz-level__card,
-	.zz-ph-levels .zz-level:nth-child(2) .zz-level__card { width: 100%; margin: -30px 0 0; padding: 44px 20px 22px; }
+	.zz-ph-answer .zz-pen { display: inline; white-space: normal; padding-bottom: 6px; }
 }

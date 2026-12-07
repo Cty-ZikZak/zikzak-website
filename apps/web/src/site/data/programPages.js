@@ -65,10 +65,10 @@ export const programPages = [
 		outcomes: {
 			title: 'Kết quả đầu ra sau khoá học',
 			items: [
-				'Biết cách sử dụng các chất liệu phổ biến như chì, màu nước, gouache, acrylic… đúng và hiệu quả, không còn dùng màu bị sai, không kiểm soát được.',
-				'Rèn được cách quan sát và tưởng tượng để vẽ, không còn phụ thuộc hoàn toàn vào mẫu – có thể tự nghĩ ý tưởng và triển khai thành bài.',
-				'Làm quen với nhiều dạng bài (phong cảnh, chân dung, tĩnh vật…) và hiểu các nguyên lý cơ bản như màu sắc, bố cục, ánh sáng để áp dụng vào bài vẽ thực tế.',
-				'Sở hữu các bài vẽ có thể dùng cho: Portfolio · Thi cử / học tập · Công việc sáng tạo.',
+				{ text: 'Biết cách sử dụng các chất liệu phổ biến như chì, màu nước, gouache, acrylic… đúng và hiệu quả, không còn dùng màu bị sai, không kiểm soát được.' },
+				{ text: 'Rèn được cách quan sát và tưởng tượng để vẽ, không còn phụ thuộc hoàn toàn vào mẫu – có thể tự nghĩ ý tưởng và triển khai thành bài.' },
+				{ text: 'Làm quen với nhiều dạng bài (phong cảnh, chân dung, tĩnh vật…) và hiểu các nguyên lý cơ bản như màu sắc, bố cục, ánh sáng để áp dụng vào bài vẽ thực tế.' },
+				{ text: 'Sở hữu các bài vẽ có thể dùng cho:', chips: ['Portfolio', 'Thi cử / học tập', 'Công việc sáng tạo'] },
 			],
 		},
 	},
