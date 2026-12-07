@@ -49,7 +49,7 @@ export default function SiteHeader() {
 				<Logo />
 
 				<nav className="zz-nav" aria-label="Điều hướng chính">
-					{nav.map((item) => (item.children ? (
+					{nav.filter((item) => !item.mobileOnly).map((item) => (item.children ? (
 						<div className="zz-nav__item" key={item.label}>
 							<button type="button" className="zz-nav__link" aria-haspopup="true">
 								{item.label}
@@ -63,6 +63,10 @@ export default function SiteHeader() {
 									</Link>
 								))}
 							</div>
+						</div>
+					) : item.soon ? (
+						<div className="zz-nav__item" key={item.label}>
+							<span className="zz-nav__link zz-nav__link--soon">{item.label}<small>Sắp ra mắt</small></span>
 						</div>
 					) : (
 						<div className="zz-nav__item" key={item.href}>
@@ -100,6 +104,8 @@ export default function SiteHeader() {
 							</NavLink>
 						))}
 					</React.Fragment>
+				) : item.soon ? (
+					<span key={item.label} className="zz-mobile-nav__soon" style={{ '--i': k += 1 }}>{item.label}<small>Sắp ra mắt</small></span>
 				) : (
 					<NavLink key={item.href} to={item.href} end style={{ '--i': k += 1 }}>
 						{item.label}
