@@ -33,8 +33,8 @@ import ZikzakArtLuyenThiDaiHocPage_system_ai_KVQ7G from "@/pages/builder/zikzak-
 import DigitalPaintingOrVeKyThuatSoPage_system_ai_OYBPk from "@/pages/builder/digital-painting-or-ve-ky-thuat-so/DigitalPaintingOrVeKyThuatSoPage";
 import ZikzakArtWorkshopPage_system_ai__WN_9 from "@/pages/builder/zikzak-art-workshop/ZikzakArtWorkshopPage";
 import ZikzakArtKidOrMyThuatThieuNhiPage_system_ai_v8L99 from "@/pages/builder/zikzak-art-kid-or-my-thuat-thieu-nhi/ZikzakArtKidOrMyThuatThieuNhiPage";
-import ZikzakArtProOrMyThuatChuyenSauPage_system_ai_zA3F7 from "@/pages/builder/zikzak-art-pro-or-my-thuat-chuyen-sau/ZikzakArtProOrMyThuatChuyenSauPage";
 import HomePage from '@/site/pages/HomePage';
+import ProgramPage from '@/site/pages/ProgramPage';
 import CoursePage from '@/site/pages/CoursePage';
 import GalleryPage from '@/site/pages/GalleryPage';
 import RegisterPage from '@/site/pages/RegisterPage';
@@ -103,7 +103,7 @@ function App() {
 					<Route path={"/digital-painting-or-ve-ky-thuat-so"} element={<DigitalPaintingOrVeKyThuatSoPage_system_ai_OYBPk />} />
 					<Route path={"/zikzak-art-workshop"} element={<ZikzakArtWorkshopPage_system_ai__WN_9 />} />
 					<Route path={"/zikzak-art-kid-or-my-thuat-thieu-nhi"} element={<ZikzakArtKidOrMyThuatThieuNhiPage_system_ai_v8L99 />} />
-					<Route path={"/zikzak-art-pro-or-my-thuat-chuyen-sau"} element={<ZikzakArtProOrMyThuatChuyenSauPage_system_ai_zA3F7 />} />
+					<Route path="/zikzak-art-pro-or-my-thuat-chuyen-sau" element={<ProgramPage path="/zikzak-art-pro-or-my-thuat-chuyen-sau" />} />
 					<Route path="*" element={<NotFoundPage />} />
 					</Routes>
 				</Router>
