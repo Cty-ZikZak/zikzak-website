@@ -3722,9 +3722,11 @@ a.zz-tile:hover {
 	.zz-program { padding: 0 6px; }
 	.zz-program::before { inset: 4px -2px; }
 	.zz-program .zz-mascot { --size: 100px !important; }
-	.zz-program .zz-program__card { margin: 0 0 0 -22px; padding: 26px 26px 26px 40px; }
-	.zz-programs > :nth-child(2n) .zz-program .zz-program__card { margin: 0 -22px 0 0; padding: 26px 40px 26px 26px; }
+	.zz-program .zz-program__card { margin: 0 0 0 -22px; padding: 22px 26px 22px 40px; }
+	.zz-programs > :nth-child(2n) .zz-program .zz-program__card { margin: 0 -22px 0 0; padding: 22px 40px 22px 26px; }
 	.zz-program h3 { font-size: 22px; }
+	.zz-program .zz-program__card { gap: 6px; }
+	.zz-program .zz-program__more { width: 50px; height: 50px; margin-top: 4px; font-size: 14px; }
 
 	/* điện thoại: khối nước bo vuông hơn (không còn hình elip nhọn hai đầu) để nhân vật và chữ nằm gọn bên trong */
 	.zz-program::before,
