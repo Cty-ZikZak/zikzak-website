@@ -1,21 +1,10 @@
-/* Đàn cừu nhảy hàng rào */
-.zz-sheep { --zz-sheep-cycle: 12.8s; display: block; width: 100%; height: auto; overflow: hidden; }
-.zz-sheep__run { animation: zz-sheep-run var(--zz-sheep-cycle) linear infinite; }
-.zz-sheep__hop { animation: zz-sheep-hop var(--zz-sheep-cycle) linear infinite; }
-.zz-sheep__open { animation: zz-sheep-open var(--zz-sheep-cycle) step-end infinite; }
-.zz-sheep__happy { animation: zz-sheep-happy var(--zz-sheep-cycle) step-end infinite; }
-/* đi bộ tới hàng rào (0–37,5%), bật nhảy qua (37,5–62,5%), tiếp đất rồi đi tiếp */
-@keyframes zz-sheep-run { 0% { translate: -6000px 0; } 37.5% { translate: -1830px 0; } 62.5% { translate: 2980px 0; } 100% { translate: 6900px 0; } }
-@keyframes zz-sheep-hop {
-	0%, 37.5% { translate: 0 0; animation-timing-function: ease-out; }
-	50% { translate: 0 -1100px; animation-timing-function: ease-in; }
-	62.5%, 100% { translate: 0 0; }
+/* Đàn cừu nhảy hàng rào (chuyển động do SheepJump.jsx tính) */
+.zz-sheep {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
-@keyframes zz-sheep-open { 0% { opacity: 1; } 37.5% { opacity: 0; } 62.5% { opacity: 1; } }
-@keyframes zz-sheep-happy { 0% { opacity: 0; } 37.5% { opacity: 1; } 62.5% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-	.zz-sheep__run, .zz-sheep__hop, .zz-sheep__open, .zz-sheep__happy { animation: none; }
-	.zz-sheep__run { translate: 0 0; }
-	.zz-sheep__run:not(:first-of-type) { display: none; }
-}
-.zz-sheep { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.zz-sheep__shadow { fill: rgb(20 90 110 / 16%); }
