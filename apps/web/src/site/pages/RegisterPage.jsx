@@ -6,6 +6,8 @@ import SectionHead from '../components/SectionHead.jsx';
 import LeadForm from '../components/LeadForm.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { ZaloIcon } from '../components/icons.jsx';
+import ProgramBlock from '../components/ProgramBlocks.jsx';
+import '../styles/program.css';
 import { contact, interestOptions } from '../data/site.js';
 
 export function ContactBlock({ defaultInterest = '' }) {
@@ -65,6 +67,18 @@ export function ContactBlock({ defaultInterest = '' }) {
 	);
 }
 
+const steps = {
+	type: 'process',
+	eyebrow: 'Dễ thôi',
+	title: 'Từ lúc để lại thông tin đến lớp học',
+	items: [
+		{ title: 'Để lại thông tin', text: 'Điền form hoặc nhắn Zalo cho ZikZak.' },
+		{ title: 'ZikZak tư vấn', text: 'Gọi lại tư vấn lộ trình phù hợp độ tuổi và mục tiêu.' },
+		{ title: 'Học thử miễn phí', text: 'Học thử 1 buổi trước khi quyết định.' },
+		{ title: 'Chọn lớp', text: 'Xếp lớp và bắt đầu hành trình sáng tạo.' },
+	],
+};
+
 export default function RegisterPage() {
 	const [params] = useSearchParams();
 	const requested = params.get('khoa') || '';
@@ -77,6 +91,7 @@ export default function RegisterPage() {
 					<ContactBlock defaultInterest={defaultInterest} />
 				</div>
 			</section>
+			<ProgramBlock block={steps} />
 		</SiteLayout>
 	);
 }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SiteLayout from '../components/SiteLayout.jsx';
 import SectionHead from '../components/SectionHead.jsx';
+import Pen from '../components/Pen.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { formatDate, useNews } from '../lib/news.js';
 import '../styles/news.css';
@@ -37,7 +38,7 @@ export default function NewsListPage() {
 					<SectionHead
 						as="h1"
 						eyebrow="Tin tức"
-						title={<>Có gì mới ở <span className="zz-highlight">ZikZak</span></>}
+						title={<>Có gì mới ở <Pen kind="circle" color="var(--zz-yellow)">ZikZak</Pen></>}
 						lead="Thành tích học viên, hoạt động lớp học và thông báo mới nhất từ ZikZak Art."
 					/>
 
