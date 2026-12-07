@@ -3725,6 +3725,21 @@ a.zz-tile:hover {
 	.zz-program .zz-program__card { margin: 0 0 0 -22px; padding: 26px 26px 26px 40px; }
 	.zz-programs > :nth-child(2n) .zz-program .zz-program__card { margin: 0 -22px 0 0; padding: 26px 40px 26px 26px; }
 	.zz-program h3 { font-size: 22px; }
+
+	/* điện thoại: khối nước bo vuông hơn (không còn hình elip nhọn hai đầu) để nhân vật và chữ nằm gọn bên trong */
+	.zz-program::before,
+	.zz-program:hover::before,
+	.zz-program:active::before { animation-name: zz-liquid-m; }
+
+	.zz-program:hover::before,
+	.zz-program:active::before { animation-name: zz-liquid-m, zz-jelly; }
+}
+
+@keyframes zz-liquid-m {
+	0%, 100% { border-radius: 30% 26% 30% 26% / 24% 28% 24% 28%; translate: 0 0; }
+	25% { border-radius: 26% 31% 27% 30% / 28% 24% 29% 25%; translate: 2px -2px; }
+	50% { border-radius: 29% 27% 25% 31% / 25% 29% 25% 28%; translate: -2px 2px; }
+	75% { border-radius: 25% 30% 29% 27% / 28% 25% 28% 25%; translate: 2px 1px; }
 }
 
 /* Điện thoại: khối nước đổi hình mạnh hơn (méo, dẹt, phình lệch) nhưng chỉ trôi nhẹ tại chỗ; chữ và hình bên trong đứng yên.
