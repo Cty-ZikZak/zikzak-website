@@ -36,8 +36,8 @@ with tempfile.TemporaryDirectory() as tmp:
 walker = {'farHind': c[11:21], 'farFore': c[21:30], 'body': c[30:38], 'nearHind': c[38:48], 'nearFore': c[48:58], 'head': c[58:103]}
 assert all(p for part in walker.values() for p in part)
 # Cừu nhảy: path 0–99 là cừu (kèm vạch chuyển động), 100– là hàng rào và cỏ.
-# Cừu đứng sau rào: 94–124 là hàng rào và cỏ (chỉ lấy hàng rào).
-data = {'air': a[0:100], 'walk': walker, 'fence': b[94:125]}
+# Cừu đứng sau rào: 93–123 là hàng rào và cỏ (124– là chân cừu thò qua thanh ngang, bỏ).
+data = {'air': a[0:100], 'walk': walker, 'fence': b[93:124]}
 js = '// Tạo bằng tools/sheep/extract-sheep.py từ file gốc; không sửa tay.\nexport const SHEEP = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/site/components/sheepArt.js'), 'w').write(js)
 print(len(js))
