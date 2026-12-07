@@ -1,17 +1,26 @@
 /* Trang sắp ra mắt */
 .zz-soon { display: grid; justify-items: center; gap: 12px; min-height: 78vh; padding: 130px 20px 70px; text-align: center; align-content: center; }
-.zz-soon__logo { position: relative; width: min(100%, 560px); margin-bottom: 12px; }
+.zz-soon__scene { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; width: min(100%, 1180px); margin-bottom: 12px; }
+.zz-soon__logo { position: relative; width: 100%; }
 .zz-soon__logo .zzl { width: 100%; height: auto; }
-.zz-soon__title { margin: 0; font: 900 clamp(28px, 5vw, 48px)/1.15 var(--zz-font); letter-spacing: -0.02em; color: var(--zz-indigo); }
+.zz-soon__title { margin: 0; font: 800 clamp(28px, 5vw, 48px)/1.15 var(--zz-head); letter-spacing: -0.02em; color: var(--zz-indigo); }
 .zz-soon__text { margin: 0; font-weight: 700; font-size: clamp(18px, 2.6vw, 24px); color: var(--zz-blue); }
 
 /* chữ z nổi lên từ góc logo như tiếng ngáy */
-.zz-soon__z { position: absolute; top: -6%; right: 0; font: 900 40px/1 var(--zz-font); color: var(--zz-blue); opacity: 0; animation: zz-soon-z 4s ease-in-out infinite; }
-.zz-soon__z--2 { right: 6%; font-size: 56px; animation-delay: 1.3s; }
-.zz-soon__z--3 { right: 12%; font-size: 76px; animation-delay: 2.6s; }
+.zz-soon__z { position: absolute; top: -6%; left: 4%; font: 800 40px/1 var(--zz-head); color: var(--zz-cyan); opacity: 0; animation: zz-soon-z 4s ease-in-out infinite; }
+.zz-soon__z--2 { left: 10%; color: var(--zz-green); font-size: 56px; animation-delay: 1.3s; }
+.zz-soon__z--3 { left: 17%; color: var(--zz-blue); font-size: 76px; animation-delay: 2.6s; }
 @keyframes zz-soon-z {
 	0% { opacity: 0; translate: 0 22px; rotate: -8deg; }
 	25% { opacity: 0.9; }
-	100% { opacity: 0; translate: -24px -60px; rotate: 10deg; }
+	100% { opacity: 0; translate: -20px -60px; rotate: 10deg; }
 }
 @media (prefers-reduced-motion: reduce) { .zz-soon__z { animation: none; opacity: 0.6; } }
+
+@media (max-width: 760px) { .zz-soon__scene { grid-template-columns: 1fr; gap: 64px; } .zz-soon__logo { width: min(100%, 460px); justify-self: center; } }
+
+/* nền một màu đồng nhất, không lộ đốm tròn chuyển màu tím vàng của nền toàn trang */
+body:has(.zz-soon)::before, body:has(.zz-soon)::after { display: none; }
+body:has(.zz-soon) { background: #d9f4f8 !important; }
+.zz:has(.zz-soon) .zz-backdrop { background: #d9f4f8; }
+.zz:has(.zz-soon) .zz-backdrop::before { display: none; }
