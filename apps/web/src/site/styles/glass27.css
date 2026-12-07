@@ -3722,8 +3722,8 @@ a.zz-tile:hover {
 	.zz-program { padding: 0 6px; }
 	.zz-program::before { inset: 4px -2px; }
 	.zz-program .zz-mascot { --size: 100px !important; }
-	.zz-program .zz-program__card { margin: 0 0 0 -22px; padding: 18px 8px 18px 40px; }
-	.zz-programs > :nth-child(2n) .zz-program .zz-program__card { margin: 0 -22px 0 0; padding: 18px 40px 18px 8px; }
+	.zz-program .zz-program__card { margin: 0 0 0 -22px; padding: 26px 26px 26px 40px; }
+	.zz-programs > :nth-child(2n) .zz-program .zz-program__card { margin: 0 -22px 0 0; padding: 26px 40px 26px 26px; }
 	.zz-program h3 { font-size: 22px; }
 }
 
