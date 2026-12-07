@@ -4132,3 +4132,16 @@ html:not(.zz-lens) .zz-mobilebar__toggle::before {
 	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 	pointer-events: none;
 }
+
+/* ---- Kính lỏng trong suốt như mẫu của Apple: thân gần như không phủ trắng, mép mảnh sáng có tán sắc cầu vồng ---- */
+.zz-btn:not(.zz-btn--primary) {
+	--b-a1: 10%;
+	--b-a2: 2%;
+}
+
+.zz-btn:not(.zz-btn--primary)::after { opacity: 0.35; }
+
+.zz-lens .zz-btn::before {
+	padding: 1.6px;
+	background: conic-gradient(from 200deg, rgb(255 255 255 / 98%), rgb(90 210 255 / 70%) 11%, rgb(255 255 255 / 8%) 25%, rgb(255 110 220 / 65%) 44%, rgb(255 255 255 / 6%) 60%, rgb(255 225 110 / 70%) 80%, rgb(255 255 255 / 95%));
+}
