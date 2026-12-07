@@ -3722,8 +3722,8 @@ a.zz-tile:hover {
 	.zz-program { padding: 0 6px; }
 	.zz-program::before { inset: 4px -2px; }
 	.zz-program .zz-mascot { --size: 100px !important; }
-	.zz-program .zz-program__card { margin: 0 0 0 -22px; padding: 18px 8px 18px 40px; }
-	.zz-programs > :nth-child(2n) .zz-program .zz-program__card { margin: 0 -22px 0 0; padding: 18px 40px 18px 8px; }
+	.zz-program .zz-program__card { margin: 0 0 0 -22px; padding: 26px 26px 26px 40px; }
+	.zz-programs > :nth-child(2n) .zz-program .zz-program__card { margin: 0 -22px 0 0; padding: 26px 40px 26px 26px; }
 	.zz-program h3 { font-size: 22px; }
 }
 
@@ -4131,4 +4131,31 @@ html:not(.zz-lens) .zz-mobilebar__toggle::before {
 	-webkit-mask-composite: xor;
 	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 	pointer-events: none;
+}
+
+/* ---- Kính lỏng trong suốt như mẫu của Apple: thân gần như không phủ trắng, mép mảnh sáng có tán sắc cầu vồng ---- */
+.zz-btn:not(.zz-btn--primary) {
+	--b-a1: 10%;
+	--b-a2: 2%;
+}
+
+.zz-lens .zz-btn::before {
+	padding: 1.6px;
+	background: conic-gradient(from 200deg, rgb(255 255 255 / 98%), rgb(90 210 255 / 70%) 11%, rgb(255 255 255 / 8%) 25%, rgb(255 110 220 / 65%) 44%, rgb(255 255 255 / 6%) 60%, rgb(255 225 110 / 70%) 80%, rgb(255 255 255 / 95%));
+}
+
+/* ---- Liquid Glass giống mẫu Apple: viên kính trong, mép dày mảnh sáng ở góc trên-trái và dưới-phải, đường viền ngoài rất mảnh, bóng đổ xanh xám mềm ---- */
+.zz-btn,
+.zz-btn:hover,
+.zz-mobilebar__toggle,
+.zz-header__bar .zz-burger {
+	box-shadow:
+		inset 2.5px 2.5px 3px -1px rgb(255 255 255 / 95%),
+		inset -2.5px -2.5px 3px -1px rgb(255 255 255 / 80%),
+		inset 0 2px 4px -1px rgb(30 40 100 / 22%),
+		inset 0 0 0 1px rgb(255 255 255 / 45%),
+		inset 0 0 16px rgb(255 255 255 / 10%),
+		0 0 0 0.6px rgb(40 55 110 / 22%),
+		0 16px 30px -14px rgb(40 50 120 / 40%),
+		0 3px 7px -2px rgb(40 50 120 / 14%);
 }
