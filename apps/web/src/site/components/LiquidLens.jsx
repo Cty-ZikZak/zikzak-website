@@ -63,7 +63,7 @@ export default function LiquidLens() {
 			{Object.entries(maps).map(([key, href]) => (
 				<filter key={key} id={`zz-lens-${key}`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
 					<feImage href={href} preserveAspectRatio="none" result="map" />
-					<feDisplacementMap in="SourceGraphic" in2="map" scale={key === 'round' ? 50 : 70} xChannelSelector="R" yChannelSelector="G" />
+					<feDisplacementMap in="SourceGraphic" in2="map" scale={key === 'round' ? 90 : 130} xChannelSelector="R" yChannelSelector="G" />
 				</filter>
 			))}
 		</svg>
