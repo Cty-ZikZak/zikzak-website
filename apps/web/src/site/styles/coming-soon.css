@@ -18,3 +18,9 @@
 @media (prefers-reduced-motion: reduce) { .zz-soon__z { animation: none; opacity: 0.6; } }
 
 @media (max-width: 760px) { .zz-soon__scene { grid-template-columns: 1fr; gap: 64px; } .zz-soon__logo { width: min(100%, 460px); justify-self: center; } }
+
+/* nền một màu đồng nhất, không lộ đốm tròn chuyển màu tím vàng của nền toàn trang */
+body:has(.zz-soon)::before, body:has(.zz-soon)::after { display: none; }
+body:has(.zz-soon) { background: #d9f4f8 !important; }
+.zz:has(.zz-soon) .zz-backdrop { background: #d9f4f8; }
+.zz:has(.zz-soon) .zz-backdrop::before { display: none; }
