@@ -2080,6 +2080,19 @@ a.zz-tile:hover {
 	.zz-voice__text {
 		text-align: left;
 	}
+
+	/* điện thoại: dãy ảnh chọn học viên tự xuống dòng, căn giữa để không bị cắt hai bên */
+	.zz-voices__pick {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 16px 12px;
+		padding: 14px 8px 6px;
+	}
+
+	.zz-voices__pick button {
+		width: 50px;
+		height: 50px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
