@@ -1,6 +1,6 @@
 /* Trang sắp ra mắt */
 .zz-soon { display: grid; justify-items: center; gap: 12px; min-height: 78vh; padding: 130px 20px 70px; text-align: center; align-content: center; }
-.zz-soon__scene { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; width: min(100%, 1180px); margin-bottom: 12px; }
+.zz-soon__scene { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 24px; width: min(100%, 1240px); margin-bottom: 12px; }
 .zz-soon__logo { position: relative; width: 100%; }
 .zz-soon__logo .zzl { width: 100%; height: auto; }
 .zz-soon__title { margin: 0; font: 800 clamp(28px, 5vw, 48px)/1.15 var(--zz-head); letter-spacing: -0.02em; color: var(--zz-indigo); }
