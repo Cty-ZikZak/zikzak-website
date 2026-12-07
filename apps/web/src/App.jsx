@@ -7,7 +7,6 @@ import LiquidLens from '@/site/components/LiquidLens.jsx';
 import CustomSiteCode from '@/components/builder/CustomSiteCode';
 import CookieConsent from '@/components/builder/CookieConsent';
 import WhatsAppBubble from '@/components/builder/WhatsAppBubble';
-import LuyenThiOnlinePage_system_z1Bwg from "@/pages/builder/luyen-thi-online/LuyenThiOnlinePage";
 import HinhHoaChiPage_system_z2CYaF from "@/pages/builder/hinh-hoa-chi/HinhHoaChiPage";
 import KhoaAfterEffectsPage_system_z3BfB7 from "@/pages/builder/khoa-after-effects/KhoaAfterEffectsPage";
 import TrangTriMauPage_system_z6lode from "@/pages/builder/trang-tri-mau/TrangTriMauPage";
@@ -21,20 +20,13 @@ import KhoaIllustrationPage_system_zQyil6 from "@/pages/builder/khoa-illustratio
 import KhoaVeDigitalToanDienPage_system_zXKUGJ from "@/pages/builder/khoa-ve-digital-toan-dien/KhoaVeDigitalToanDienPage";
 import KhoaVePhotoshopPage_system_zemG_W from "@/pages/builder/khoa-ve-photoshop/KhoaVePhotoshopPage";
 import GdKhoaUxUiToanDienPage_system_zgCrnZ from "@/pages/builder/gd-khoa-ux-ui-toan-dien/GdKhoaUxUiToanDienPage";
-import LuyenThiOfflinePage_system_zltu4T from "@/pages/builder/luyen-thi-offline/LuyenThiOfflinePage";
 import KhoaPhotoshopPage_system_zncVMJ from "@/pages/builder/khoa-photoshop/KhoaPhotoshopPage";
 import KhoaCapcutPage_system_zoqgck from "@/pages/builder/khoa-capcut/KhoaCapcutPage";
 import KhoaThietKeUiPage_system_zr6Jni from "@/pages/builder/khoa-thiet-ke-ui/KhoaThietKeUiPage";
 import KhmPhThGiiNghThutCngZikzakPage_system_zytf_T from "@/pages/builder/khm-ph-th-gii-ngh-thut-cng-zikzak/KhmPhThGiiNghThutCngZikzakPage";
-import HopDongLienKetGiangDayPage_system_ai_5se3X from "@/pages/builder/hop-dong-lien-ket-giang-day/HopDongLienKetGiangDayPage";
-import InAnPage_system_ai_6gArF from "@/pages/builder/in-an/InAnPage";
-import GraphicDesignOrThietKeDjoHoaPage_system_ai_GvQeQ from "@/pages/builder/graphic-design-or-thiet-ke-djo-hoa/GraphicDesignOrThietKeDjoHoaPage";
-import ZikzakArtLuyenThiDaiHocPage_system_ai_KVQ7G from "@/pages/builder/zikzak-art-luyen-thi-dai-hoc/ZikzakArtLuyenThiDaiHocPage";
-import DigitalPaintingOrVeKyThuatSoPage_system_ai_OYBPk from "@/pages/builder/digital-painting-or-ve-ky-thuat-so/DigitalPaintingOrVeKyThuatSoPage";
-import ZikzakArtWorkshopPage_system_ai__WN_9 from "@/pages/builder/zikzak-art-workshop/ZikzakArtWorkshopPage";
-import ZikzakArtKidOrMyThuatThieuNhiPage_system_ai_v8L99 from "@/pages/builder/zikzak-art-kid-or-my-thuat-thieu-nhi/ZikzakArtKidOrMyThuatThieuNhiPage";
 import HomePage from '@/site/pages/HomePage';
 import ProgramPage from '@/site/pages/ProgramPage';
+import { programPages } from '@/site/data/programPages';
 import CoursePage from '@/site/pages/CoursePage';
 import GalleryPage from '@/site/pages/GalleryPage';
 import RegisterPage from '@/site/pages/RegisterPage';
@@ -68,6 +60,9 @@ function App() {
 					<WhatsAppBubble />
 					<Routes>
 					<Route path="/" element={<HomePage />} />
+					{programPages.map((page) => (
+						<Route key={page.path} path={page.path} element={<ProgramPage path={page.path} />} />
+					))}
 					<Route path="/khoa-hoc/:slug" element={<CoursePage />} />
 					<Route path="/trien-lam" element={<GalleryPage />} />
 					<Route path="/dang-ky" element={<RegisterPage />} />
@@ -77,7 +72,6 @@ function App() {
 					{Object.entries(redirects).map(([from, to]) => (
 						<Route key={from} path={from} element={<Navigate to={to} replace />} />
 					))}
-					<Route path={"/luyen-thi-online"} element={<LuyenThiOnlinePage_system_z1Bwg />} />
 					<Route path={"/hinh-hoa-chi"} element={<HinhHoaChiPage_system_z2CYaF />} />
 					<Route path={"/khoa-after-effects"} element={<KhoaAfterEffectsPage_system_z3BfB7 />} />
 					<Route path={"/trang-tri-mau"} element={<TrangTriMauPage_system_z6lode />} />
@@ -91,19 +85,10 @@ function App() {
 					<Route path={"/khoa-ve-digital-toan-dien"} element={<KhoaVeDigitalToanDienPage_system_zXKUGJ />} />
 					<Route path={"/khoa-ve-photoshop"} element={<KhoaVePhotoshopPage_system_zemG_W />} />
 					<Route path={"/gd-khoa-ux-ui-toan-dien"} element={<GdKhoaUxUiToanDienPage_system_zgCrnZ />} />
-					<Route path={"/luyen-thi-offline"} element={<LuyenThiOfflinePage_system_zltu4T />} />
 					<Route path={"/khoa-photoshop"} element={<KhoaPhotoshopPage_system_zncVMJ />} />
 					<Route path={"/khoa-capcut"} element={<KhoaCapcutPage_system_zoqgck />} />
 					<Route path={"/khoa-thiet-ke-ui"} element={<KhoaThietKeUiPage_system_zr6Jni />} />
 					<Route path={"/khm-ph-th-gii-ngh-thut-cng-zikzak"} element={<KhmPhThGiiNghThutCngZikzakPage_system_zytf_T />} />
-					<Route path={"/hop-dong-lien-ket-giang-day"} element={<HopDongLienKetGiangDayPage_system_ai_5se3X />} />
-					<Route path={"/in-an"} element={<InAnPage_system_ai_6gArF />} />
-					<Route path={"/graphic-design-or-thiet-ke-djo-hoa"} element={<GraphicDesignOrThietKeDjoHoaPage_system_ai_GvQeQ />} />
-					<Route path={"/zikzak-art-luyen-thi-dai-hoc"} element={<ZikzakArtLuyenThiDaiHocPage_system_ai_KVQ7G />} />
-					<Route path={"/digital-painting-or-ve-ky-thuat-so"} element={<DigitalPaintingOrVeKyThuatSoPage_system_ai_OYBPk />} />
-					<Route path={"/zikzak-art-workshop"} element={<ZikzakArtWorkshopPage_system_ai__WN_9 />} />
-					<Route path={"/zikzak-art-kid-or-my-thuat-thieu-nhi"} element={<ZikzakArtKidOrMyThuatThieuNhiPage_system_ai_v8L99 />} />
-					<Route path="/zikzak-art-pro-or-my-thuat-chuyen-sau" element={<ProgramPage path="/zikzak-art-pro-or-my-thuat-chuyen-sau" />} />
 					<Route path="*" element={<NotFoundPage />} />
 					</Routes>
 				</Router>
