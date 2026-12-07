@@ -3738,7 +3738,8 @@ a.zz-tile:hover {
 	.zz-program .zz-program__card { margin: 0 0 0 -22px; padding: 28px 26px 28px 40px; }
 	.zz-programs > :nth-child(2n) .zz-program .zz-program__card { margin: 0 -22px 0 0; padding: 28px 40px 28px 26px; }
 	.zz-program h3 { font-size: 22px; }
-	.zz-program .zz-program__card { gap: 6px; }
+	.zz-program .zz-program__card { gap: 6px; align-items: center; text-align: center; }
+	.zz-program h3, .zz-program p { text-align: center; }
 	.zz-program .zz-program__more { width: 50px; height: 50px; margin-top: 4px; font-size: 14px; }
 }
 
@@ -4085,18 +4086,19 @@ span.zz-cap {
 	}
 }
 
-/* tuyết đọng cả trên các nút tròn: menu, "Xem", nhạc nền */
+/* tuyết đọng trên nút tròn: mũ tuyết ôm theo mặt cong phía trên (menu, "Xem", nhạc nền) */
 .zz-header__bar .zz-burger::after,
 .zz-program .zz-program__more::after,
 .zz-music::after {
 	content: "";
 	display: block;
 	position: absolute;
-	left: 12%;
-	right: 12%;
-	top: -8px;
-	height: 14px;
+	left: 14%;
+	right: 14%;
+	top: 3px;
+	aspect-ratio: 100 / 40;
+	translate: 0 -62%;
 	z-index: 3;
 	pointer-events: none;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='0.6' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23d6e8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 22 C8 22 10 12 24 12 C34 12 36 4 52 4 C66 4 70 10 82 9 C96 8 100 2 118 2 C134 2 138 9 150 9 C164 9 170 5 184 6 C198 7 204 14 216 14 C228 14 232 20 240 22 L240 24 C228 26 222 22 212 25 C200 28 196 23 184 25 C170 27 164 24 150 26 C136 28 130 24 116 26 C100 28 94 24 80 26 C66 28 60 24 48 26 C34 28 28 24 14 26 C8 27 4 25 0 24 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+	background: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%2040%27%20preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27g%27%20x1=%270%27%20y1=%270%27%20x2=%270%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23fff%27/%3E%3Cstop%20offset=%270.65%27%20stop-color=%27%23fff%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%23d6e8ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill=%27url%28%23g%29%27%20d=%27M0%2038%20C2%2030%208%2027%2014%2024%20C18%2014%2028%2013%2032%2018%20C38%206%2052%205%2058%2014%20C64%208%2074%2010%2078%2018%20C86%2020%2094%2028%20100%2038%20Q50%206%200%2038Z%27/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
