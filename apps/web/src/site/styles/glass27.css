@@ -4139,9 +4139,23 @@ html:not(.zz-lens) .zz-mobilebar__toggle::before {
 	--b-a2: 2%;
 }
 
-.zz-btn:not(.zz-btn--primary)::after { opacity: 0.35; }
-
 .zz-lens .zz-btn::before {
 	padding: 1.6px;
 	background: conic-gradient(from 200deg, rgb(255 255 255 / 98%), rgb(90 210 255 / 70%) 11%, rgb(255 255 255 / 8%) 25%, rgb(255 110 220 / 65%) 44%, rgb(255 255 255 / 6%) 60%, rgb(255 225 110 / 70%) 80%, rgb(255 255 255 / 95%));
+}
+
+/* ---- Liquid Glass giống mẫu Apple: viên kính trong, mép dày mảnh sáng ở góc trên-trái và dưới-phải, đường viền ngoài rất mảnh, bóng đổ xanh xám mềm ---- */
+.zz-btn,
+.zz-btn:hover,
+.zz-mobilebar__toggle,
+.zz-header__bar .zz-burger {
+	box-shadow:
+		inset 2.5px 2.5px 3px -1px rgb(255 255 255 / 95%),
+		inset -2.5px -2.5px 3px -1px rgb(255 255 255 / 80%),
+		inset 0 2px 4px -1px rgb(30 40 100 / 22%),
+		inset 0 0 0 1px rgb(255 255 255 / 45%),
+		inset 0 0 16px rgb(255 255 255 / 10%),
+		0 0 0 0.6px rgb(40 55 110 / 22%),
+		0 16px 30px -14px rgb(40 50 120 / 40%),
+		0 3px 7px -2px rgb(40 50 120 / 14%);
 }
