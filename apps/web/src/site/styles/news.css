@@ -549,3 +549,23 @@
 }
 
 .zz--plain .zz-backdrop::before { display: none; }
+
+/* Bài viết: ảnh bìa như ảnh dán, khối mời học thử là mảng màu hữu cơ */
+.zz-article__cover { position: relative; padding: 10px; background: #fff; border-radius: 10px 26px 12px 28px; rotate: -1deg; box-shadow: 0 24px 40px -22px rgb(26 0 200 / 45%); }
+.zz-article__cover::before { content: ''; position: absolute; top: -13px; left: 50%; width: 110px; height: 26px; translate: -50% 0; rotate: 3deg; background: rgb(0 225 255 / 55%); }
+.zz-article__cover img { border-radius: 4px 18px 8px 20px; }
+.zz-article__cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin-top: 36px;
+	padding: 34px 40px;
+	color: var(--zz-indigo);
+	border-radius: 58px 40px 62px 38px / 46px 56px 42px 54px;
+	background: linear-gradient(160deg, #fff27a, var(--zz-yellow));
+	box-shadow: 0 24px 36px -22px rgb(26 0 200 / 45%);
+}
+.zz-article__cta strong { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.25; }
+@media (max-width: 560px) { .zz-article__cta { padding: 28px 26px; justify-content: center; text-align: center; } }

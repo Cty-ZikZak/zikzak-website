@@ -598,3 +598,28 @@
 	.zz-ph-fee:nth-child(2) { translate: none; }
 	.zz-ph-session p { padding: 14px 22px; }
 }
+
+/* Gói học phí */
+.zz-ph-plans { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 26px; padding: 14px 0; }
+.zz-ph-plan {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 2px;
+	width: min(100%, 280px);
+	padding: 38px 26px 30px;
+	text-align: center;
+	color: var(--zz-indigo);
+	border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
+	background: var(--c);
+	box-shadow: 0 22px 34px -20px rgb(26 0 200 / 50%);
+}
+.zz-ph-plan:nth-child(2) { rotate: -2deg; }
+.zz-ph-plan:nth-child(3) { rotate: 2deg; }
+.zz-ph-plan--hot { width: min(100%, 320px); padding-block: 52px 44px; scale: 1.06; }
+.zz-ph-plan em { position: absolute; top: 18px; padding: 5px 14px; font: 800 12px/1 var(--zz-font); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; border-radius: 14px; background: var(--zz-indigo); rotate: -3deg; }
+.zz-ph-plan small { font-weight: 800; font-size: 16px; }
+.zz-ph-plan strong { font: 900 32px/1.1 var(--zz-font); }
+.zz-ph-plan span { font-weight: 700; }
+.zz-ph-plan p { margin: 6px 0 0; font-size: 14px; font-weight: 600; }
+@media (max-width: 760px) { .zz-ph-plan--hot { scale: 1; } }

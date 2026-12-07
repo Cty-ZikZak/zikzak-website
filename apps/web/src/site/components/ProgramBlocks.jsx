@@ -391,7 +391,26 @@ function Fees({ block }) {
 	);
 }
 
-const RENDERERS = { bubbles: Bubbles, path: Path, numbers: Numbers, steps: Steps, results: Results, choice: Choice, sheets: Sheets, stickers: Stickers, tags: Tags, duo: Duo, story: Story, services: Services, process: Process, courses: Courses, schools: Schools, roadmap: Roadmap, fees: Fees };
+/* Gói học phí: bong bóng giá hữu cơ, gói nổi bật to hơn */
+function Plans({ block }) {
+	return (
+		<Wrap band={block.band || 'cyan'} head={head(block)}>
+			<div className="zz-ph-plans">
+				{block.items.map((plan, i) => (
+					<Reveal key={plan.name} className={`zz-ph-plan${plan.highlight ? ' zz-ph-plan--hot' : ''}`} delay={i * 100} style={{ '--c': COLORS[i % COLORS.length] }}>
+						{plan.highlight ? <em>Phổ biến nhất</em> : null}
+						<small>{plan.name}</small>
+						<strong>{plan.price}</strong>
+						<span>{plan.unit}</span>
+						<p>{plan.note}</p>
+					</Reveal>
+				))}
+			</div>
+		</Wrap>
+	);
+}
+
+const RENDERERS = { bubbles: Bubbles, path: Path, numbers: Numbers, steps: Steps, results: Results, choice: Choice, sheets: Sheets, stickers: Stickers, tags: Tags, duo: Duo, story: Story, services: Services, process: Process, courses: Courses, schools: Schools, roadmap: Roadmap, fees: Fees, plans: Plans };
 
 export default function ProgramBlock({ block, ...context }) {
 	const Component = RENDERERS[block.type];
