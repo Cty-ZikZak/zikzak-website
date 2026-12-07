@@ -509,3 +509,92 @@
 @media (max-width: 760px) {
 	.zz-ph-hero { padding-top: 96px; }
 }
+
+/* Lộ trình: mảng trắng hữu cơ đánh số, so le trái phải */
+.zz-ph-road { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 30px; padding-bottom: 20px; }
+.zz-ph-road__item {
+	position: relative;
+	padding: 34px 40px 32px 34px;
+	color: var(--zz-ink);
+	background: #fff;
+	border-radius: 54px 40px 58px 36px / 44px 54px 40px 52px;
+	box-shadow: 0 6px 0 var(--zz-yellow), 0 26px 34px -22px rgb(26 0 200 / 50%);
+}
+.zz-ph-road__item:nth-child(even) { translate: 0 34px; border-radius: 40px 56px 36px 58px / 52px 42px 54px 44px; }
+.zz-ph-road__item:last-child:nth-child(odd) { grid-column: 1 / -1; width: min(100%, 520px); justify-self: center; }
+
+.zz-ph-road__num {
+	position: absolute;
+	top: -18px;
+	right: -10px;
+	display: grid;
+	place-items: center;
+	width: 58px;
+	height: 58px;
+	font: 900 28px/1 var(--zz-font);
+	color: var(--zz-indigo);
+	border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
+	background: var(--c);
+	box-shadow: 0 8px 14px -8px rgb(0 0 0 / 40%);
+}
+
+.zz-ph-road__tag { display: block; margin-bottom: 2px; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--zz-blue); }
+.zz-ph-road__item h3 { margin: 0 0 10px; padding-right: 36px; font-size: 22px; line-height: 1.2; color: var(--zz-indigo); }
+.zz-ph-road__item ul { display: grid; gap: 4px; margin: 0; padding-left: 18px; list-style: disc; font-weight: 500; font-size: 15px; line-height: 1.45; }
+.zz-ph-road__item li::marker { color: var(--zz-blue); }
+.zz-ph-road__note { margin: 12px 0 0; font-size: 14px; color: var(--zz-ink-2); }
+.zz-ph-road__note b { color: var(--zz-blue); }
+
+/* Học phí */
+.zz-ph-fees { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px; align-items: start; padding: 14px 0 10px; }
+.zz-ph-fee {
+	position: relative;
+	padding: 46px 28px 26px;
+	background: #fff;
+	border-radius: 10px 26px 14px 30px;
+	box-shadow: 0 22px 36px -20px rgb(26 0 200 / 45%);
+}
+.zz-ph-fee:nth-child(1) { rotate: -1.5deg; }
+.zz-ph-fee:nth-child(2) { rotate: 1.2deg; translate: 0 18px; }
+.zz-ph-fee__label {
+	position: absolute;
+	top: -16px;
+	left: 24px;
+	padding: 8px 22px;
+	font: 900 17px/1 var(--zz-font);
+	color: var(--zz-indigo);
+	border-radius: 18px 26px 16px 28px;
+	background: var(--zz-yellow);
+	box-shadow: 0 8px 14px -8px rgb(0 0 0 / 35%);
+}
+.zz-ph-fee__group + .zz-ph-fee__group { margin-top: 18px; padding-top: 16px; border-top: 3px dashed rgb(26 0 200 / 20%); }
+.zz-ph-fee__group h3 { margin: 0 0 8px; font-size: 18px; color: var(--zz-blue); }
+.zz-ph-fee__group ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.zz-ph-fee__group li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.zz-ph-fee__group li strong { color: var(--zz-indigo); }
+.zz-ph-fee__group li span { color: var(--zz-ink-2); font-weight: 500; }
+.zz-ph-fee__save { margin: 10px 0 0; font-size: 14px; font-style: italic; font-weight: 600; color: var(--zz-blue); }
+
+.zz-ph-session { margin-top: 56px; text-align: center; }
+.zz-ph-session h3 { margin: 0 0 16px; font-size: 22px; color: var(--zz-indigo); }
+.zz-ph-session div { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 26px; }
+.zz-ph-session p { display: grid; gap: 2px; margin: 0; padding: 16px 26px; border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; background: var(--c); color: var(--zz-indigo); box-shadow: 0 14px 22px -14px rgb(26 0 200 / 50%); }
+.zz-ph-session small { font-weight: 700; }
+.zz-ph-session strong { font-size: 24px; font-weight: 900; }
+.zz-ph-session p:nth-child(2) { rotate: -3deg; }
+.zz-ph-session p:nth-child(3) { rotate: 2deg; }
+
+.zz-ph-perks { display: grid; gap: 8px; max-width: 760px; margin: 34px auto 0; padding: 0; list-style: none; text-align: center; font-weight: 700; color: var(--zz-indigo); }
+
+@media (max-width: 900px) {
+	.zz-ph-fees { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+	.zz-ph-road { grid-template-columns: 1fr; gap: 28px; }
+	.zz-ph-road__item:nth-child(even) { translate: none; }
+	.zz-ph-road__item { padding: 30px 28px 26px 26px; }
+	.zz-ph-road__num { right: 6px; }
+	.zz-ph-fee:nth-child(2) { translate: none; }
+	.zz-ph-session p { padding: 14px 22px; }
+}

@@ -4,7 +4,10 @@ import SiteLayout from '../components/SiteLayout.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import ArtworkGrid from '../components/ArtworkGrid.jsx';
 import { useArtworks } from '../lib/artworks.js';
-import { programs } from '../data/site.js';
+import Pen from '../components/Pen.jsx';
+import Band from '../components/Band.jsx';
+import MascotOrb from '../components/MascotOrb.jsx';
+import { brandColors, mascots, programs } from '../data/site.js';
 
 export default function GalleryPage() {
 	const { items, source } = useArtworks();
@@ -26,7 +29,7 @@ export default function GalleryPage() {
 					<SectionHead
 						as="h1"
 						eyebrow="Triển lãm"
-						title={<>Mỗi bức tranh là một <span className="zz-highlight">câu chuyện</span></>}
+						title={<>Mỗi bức tranh là một <Pen kind="swoosh" color="var(--zz-yellow)">câu chuyện</Pen></>}
 						lead="Tác phẩm của học viên ZikZak qua từng buổi học — được cập nhật thường xuyên sau mỗi lớp."
 					/>
 
@@ -56,11 +59,15 @@ export default function GalleryPage() {
 						<ArtworkGrid key={filter} items={visible} />
 					)}
 
-					<div className="zz-center zz-mt">
-						<Link to="/dang-ky" className="zz-btn zz-btn--sun">Cho con học thử miễn phí 1 buổi</Link>
-					</div>
 				</div>
 			</section>
+			<Band dark>
+				<div className="zz-container zz-center">
+					<MascotOrb src={mascots.kidBrush} color={brandColors.yellow} size={150} float />
+					<h2 className="zz-title" style={{ color: '#fff', marginTop: 18 }}>Muốn thấy tranh của bé ở đây?</h2>
+					<Link to="/dang-ky" className="zz-btn zz-btn--sun zz-mt">Cho con học thử miễn phí 1 buổi</Link>
+				</div>
+			</Band>
 		</SiteLayout>
 	);
 }

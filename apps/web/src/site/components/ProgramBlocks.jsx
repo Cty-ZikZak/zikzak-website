@@ -288,7 +288,7 @@ function Courses({ block, interest }) {
 						<Reveal key={item.name} delay={i * 50} className="zz-ph-mini__wrap">
 							<Link to={item.to} className="zz-ph-mini__item" style={{ '--c': COLORS[i % COLORS.length] }}>
 								<strong>{item.name}</strong>
-								<small>{item.sessions} · {item.price}</small>
+								<small>{[item.sessions, item.price].filter(Boolean).join(' · ')}</small>
 							</Link>
 						</Reveal>
 					))}
@@ -341,7 +341,57 @@ function Schools({ block }) {
 	);
 }
 
-const RENDERERS = { bubbles: Bubbles, path: Path, numbers: Numbers, steps: Steps, results: Results, choice: Choice, sheets: Sheets, stickers: Stickers, tags: Tags, duo: Duo, story: Story, services: Services, process: Process, courses: Courses, schools: Schools };
+/* Lộ trình: các mảng trắng hữu cơ đánh số, so le trái phải trên dải màu */
+function Roadmap({ block }) {
+	return (
+		<Wrap band={block.band || 'dark'} head={head(block)}>
+			<div className="zz-ph-road">
+				{block.items.map((step, i) => (
+					<Reveal key={step.title} className="zz-ph-road__item" delay={(i % 2) * 90}>
+						<span className="zz-ph-road__num" style={{ '--c': COLORS[i % COLORS.length] }} aria-hidden="true">{i + 1}</span>
+						{step.tag ? <small className="zz-ph-road__tag">{step.tag}</small> : null}
+						<h3>{step.title}</h3>
+						<ul>{step.points.map((line) => <li key={line}>{line}</li>)}</ul>
+						{step.notes ? step.notes.map(([label, text]) => <p key={label} className="zz-ph-road__note"><b>{label}:</b> {text}</p>) : null}
+					</Reveal>
+				))}
+			</div>
+		</Wrap>
+	);
+}
+
+/* Học phí: tờ giấy cho từng hình thức học, giá theo buổi dạng số lớn, ưu đãi viết tay */
+function Fees({ block }) {
+	return (
+		<Wrap band="lime" head={head(block)}>
+			<div className="zz-ph-fees">
+				{block.columns.map((col, i) => (
+					<Reveal key={col.name} className="zz-ph-fee" delay={i * 110}>
+						<span className="zz-ph-fee__label">{col.name}</span>
+						{col.groups.map((group) => (
+							<div key={group.name} className="zz-ph-fee__group">
+								<h3>{group.name}</h3>
+								<ul>{group.rows.map(([price, note]) => <li key={price}><strong>{price}</strong><span>{note}</span></li>)}</ul>
+								{group.save ? <p className="zz-ph-fee__save">{group.save}</p> : null}
+							</div>
+						))}
+					</Reveal>
+				))}
+			</div>
+			<Reveal className="zz-ph-session">
+				<h3>{block.perSession.name}</h3>
+				<div>
+					{block.perSession.rows.map(([range, price], i) => (
+						<p key={range} style={{ '--c': COLORS[i % COLORS.length] }}><small>{range}</small><strong>{price}</strong></p>
+					))}
+				</div>
+			</Reveal>
+			<ul className="zz-ph-perks">{block.perks.map((line) => <li key={line}>{line}</li>)}</ul>
+		</Wrap>
+	);
+}
+
+const RENDERERS = { bubbles: Bubbles, path: Path, numbers: Numbers, steps: Steps, results: Results, choice: Choice, sheets: Sheets, stickers: Stickers, tags: Tags, duo: Duo, story: Story, services: Services, process: Process, courses: Courses, schools: Schools, roadmap: Roadmap, fees: Fees };
 
 export default function ProgramBlock({ block, ...context }) {
 	const Component = RENDERERS[block.type];
