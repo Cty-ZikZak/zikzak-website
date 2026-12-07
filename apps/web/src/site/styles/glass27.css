@@ -4092,3 +4092,8 @@ span.zz-cap {
 
 /* các bảng/nút dạng viên có tuyết đọng cần làm mốc định vị cho lớp tuyết */
 .zz-contact__row, .zz-map__card, .zz-filter { position: relative; }
+
+/* Mục menu "sắp ra mắt": không bấm được, kèm nhãn nhỏ */
+.zz-header .zz-nav__link--soon { display: inline-flex; align-items: center; gap: 6px; }
+.zz-nav__link--soon small, .zz-mobile-nav__soon small { padding: 2px 7px; font: 800 10px/1.3 var(--zz-font); letter-spacing: 0.04em; text-transform: uppercase; color: var(--zz-indigo); border-radius: 8px; background: var(--zz-yellow); white-space: nowrap; }
+.zz-mobile-nav__soon { display: flex; align-items: center; gap: 10px; }

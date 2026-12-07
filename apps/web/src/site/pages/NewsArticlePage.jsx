@@ -119,7 +119,7 @@ export default function NewsArticlePage() {
 
 					<ShareBar title={article.title} />
 
-					<aside className="zz-article__cta zz-glass zz-glass--tint">
+					<aside className="zz-article__cta">
 						<strong>Cho bé học thử miễn phí 1 buổi tại ZikZak</strong>
 						<Link to="/dang-ky" className="zz-btn zz-btn--primary">Đăng ký ngay <ArrowRight /></Link>
 					</aside>

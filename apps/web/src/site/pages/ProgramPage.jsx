@@ -22,8 +22,8 @@ const INTEREST_BY_PROGRAM = {
 	workshop: 'Workshop',
 };
 
-export default function ProgramPage({ path }) {
-	const page = programPageByPath[path];
+export default function ProgramPage({ path, page: given }) {
+	const page = given || programPageByPath[path];
 	const program = programById[page.program];
 	const color = program?.color || brandColors.blue;
 	const interest = page.interest ?? (INTEREST_BY_PROGRAM[page.program] || '');

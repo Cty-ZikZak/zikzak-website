@@ -277,9 +277,9 @@ export const faqs = [
 export const announcements = [];
 
 export const nav = [
-	{ label: 'Trang chủ', href: '/' },
+	{ label: 'Trang chủ', href: '/', mobileOnly: true },
 	{
-		label: 'ZikZak Art',
+		label: 'Lớp Vẽ',
 		children: [
 			{ label: 'Mỹ thuật thiếu nhi', href: '/zikzak-art-kid-or-my-thuat-thieu-nhi', note: '3 – 15 tuổi' },
 			{ label: 'Mỹ thuật chuyên sâu', href: '/zikzak-art-pro-or-my-thuat-chuyen-sau', note: 'Mọi trình độ' },
@@ -288,16 +288,17 @@ export const nav = [
 		],
 	},
 	{
-		label: 'Đồ hoạ & Kỹ thuật số',
+		label: 'Thiết Kế Đồ Hoạ',
 		children: [
 			{ label: 'Thiết kế đồ hoạ', href: '/graphic-design-or-thiet-ke-djo-hoa', note: 'Từ 15 tuổi' },
 			{ label: 'Vẽ kỹ thuật số', href: '/digital-painting-or-ve-ky-thuat-so', note: 'iPad & máy tính' },
 		],
 	},
-	{ label: 'Tranh học viên', href: '/trien-lam' },
-	{ label: 'Tin tức', href: '/tin-tuc' },
-	{ label: 'Liên kết trường học', href: '/hop-dong-lien-ket-giang-day' },
-	{ label: 'In ấn', href: '/in-an' },
+	{ label: 'Liên Kết Trường Học', href: '/hop-dong-lien-ket-giang-day' },
+	{ label: 'Triển Lãm', href: '/trien-lam' },
+	{ label: 'Tin Tức', href: '/tin-tuc' },
+	{ label: 'In Ấn', href: '/in-an', soon: true },
+	{ label: 'ZikZak Shop', href: '/zikzak-shop', soon: true },
 ];
 
 export const achievements = [
