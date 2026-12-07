@@ -6,6 +6,7 @@
 */
 import { courseBySlug } from './courses.js';
 import { cdn, contact } from './site.js';
+import { coursePages } from './coursePages.js';
 
 const thieuNhi = courseBySlug['my-thuat-thieu-nhi-offline'];
 
@@ -551,6 +552,7 @@ export const programPages = [
 			},
 		],
 	},
+	...coursePages,
 ];
 
 export const programPageByPath = Object.fromEntries(programPages.map((page) => [page.path, page]));
