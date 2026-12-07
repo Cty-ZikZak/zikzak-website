@@ -3970,7 +3970,6 @@ a.zz-tile:hover {
 .zz-course-hero__inner::after,
 .zz-article__cta::after,
 .zz-video::after,
-.zz-voice::after,
 .zz-contact__row::after,
 .zz-map__card::after,
 .zz-mobilebar__menu::after,
@@ -4092,4 +4091,4 @@ span.zz-cap {
 }
 
 /* các bảng/nút dạng viên có tuyết đọng cần làm mốc định vị cho lớp tuyết */
-.zz-voice, .zz-contact__row, .zz-map__card, .zz-filter { position: relative; }
+.zz-contact__row, .zz-map__card, .zz-filter { position: relative; }
