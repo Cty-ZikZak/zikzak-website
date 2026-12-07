@@ -297,8 +297,8 @@ export const nav = [
 	{ label: 'Liên Kết Trường Học', href: '/hop-dong-lien-ket-giang-day' },
 	{ label: 'Triển Lãm', href: '/trien-lam' },
 	{ label: 'Tin Tức', href: '/tin-tuc' },
-	{ label: 'In Ấn', soon: true },
-	{ label: 'ZikZak Shop', soon: true },
+	{ label: 'In Ấn', href: '/in-an', soon: true },
+	{ label: 'ZikZak Shop', href: '/zikzak-shop', soon: true },
 ];
 
 export const achievements = [

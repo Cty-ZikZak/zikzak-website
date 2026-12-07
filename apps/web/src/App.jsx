@@ -9,6 +9,7 @@ import CookieConsent from '@/components/builder/CookieConsent';
 import WhatsAppBubble from '@/components/builder/WhatsAppBubble';
 import HomePage from '@/site/pages/HomePage';
 import ProgramPage from '@/site/pages/ProgramPage';
+import ComingSoonPage from '@/site/pages/ComingSoonPage';
 import { programPages } from '@/site/data/programPages';
 import CoursePage from '@/site/pages/CoursePage';
 import GalleryPage from '@/site/pages/GalleryPage';
@@ -43,9 +44,11 @@ function App() {
 					<WhatsAppBubble />
 					<Routes>
 					<Route path="/" element={<HomePage />} />
-					{programPages.map((page) => (
+					{programPages.filter((page) => page.path !== '/in-an').map((page) => ( // trang In ấn đang ẩn: dữ liệu giữ trong programPages.js
 						<Route key={page.path} path={page.path} element={<ProgramPage path={page.path} />} />
 					))}
+					<Route path="/in-an" element={<ComingSoonPage title="In ấn" />} />
+					<Route path="/zikzak-shop" element={<ComingSoonPage title="ZikZak Shop" />} />
 					<Route path="/khoa-hoc/:slug" element={<CoursePage />} />
 					<Route path="/trien-lam" element={<GalleryPage />} />
 					<Route path="/dang-ky" element={<RegisterPage />} />

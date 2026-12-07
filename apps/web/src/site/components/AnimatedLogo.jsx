@@ -163,7 +163,7 @@ function LogoHat({ bx, by, band, rot, kind }) {
 	);
 }
 
-export default function AnimatedLogo({ className = '', label = 'ZikZak — Shine Your Way, Slay Your Mind', interactive = true }) {
+export default function AnimatedLogo({ className = '', label = 'ZikZak — Shine Your Way, Slay Your Mind', interactive = true, sleeping = false }) {
 	const svgRef = useRef(null);
 	const els = useRef({});
 	const pokeRef = useRef(null);
@@ -189,6 +189,7 @@ export default function AnimatedLogo({ className = '', label = 'ZikZak — Shine
 			lid: { x: 0, t: 0 }, blinkUntil: 0,
 			ex: spring(0, 160, 16), ey: spring(0, 160, 16), er: spring(0, 130, 13),
 		}));
+		if (sleeping) eyes.forEach((e) => { e.lid.x = 1; e.lid.t = 1; }); // ngủ: mắt nhắm suốt
 		const mouth = {
 			sx: spring(1, 300, 16), sy: spring(1, 300, 15), r: spring(0, 220, 16),
 			mx: spring(0, 120, 14), my: spring(0, 120, 14),
@@ -459,7 +460,8 @@ export default function AnimatedLogo({ className = '', label = 'ZikZak — Shine
 			const bsx = 1 - stretch * 0.5 + bounce.sq.x * 0.6;
 			// khi cười: ngả người ra sau lắc lư
 			const shake = Math.sin(clock * Math.PI * 2 * laugh.style.shakeHz) * laugh.style.shakeDeg * laugh.amp.x;
-			setT('word', tf(PIVOT.word, 0, bounce.y.x, shake, bsx, bsy));
+			const breathe = sleeping ? 0.5 - 0.5 * Math.cos((clock * Math.PI * 2) / 4) : 0; // thở: cả khối phồng lên xẹp xuống
+			setT('word', tf(PIVOT.word, 0, bounce.y.x + breathe * 0.8, shake, bsx * (1 - breathe * 0.012), bsy * (1 + breathe * 0.03)));
 
 			const own = {};
 			LETTERS.forEach((id) => {
@@ -513,8 +515,15 @@ export default function AnimatedLogo({ className = '', label = 'ZikZak — Shine
 				const hStep = Math.min(remaining, 1 / 60);
 				const prev = clock;
 				clock += hStep;
-				fire(TIMELINE, LOOP, prev, clock, run);
-				fire(HOPS, HOP_LOOP, prev, clock, ([, id, power, dir]) => hop(id, power, dir));
+				if (sleeping) {
+					// ngáy nhè nhẹ: miệng hé ra khép lại theo nhịp thở ~4 giây
+					const breath = 0.5 - 0.5 * Math.cos((clock * Math.PI * 2) / 4);
+					mouth.sy.t = 0.85 + 0.35 * breath;
+					mouth.sx.t = 0.9 + 0.08 * breath;
+				} else {
+					fire(TIMELINE, LOOP, prev, clock, run);
+					fire(HOPS, HOP_LOOP, prev, clock, ([, id, power, dir]) => hop(id, power, dir));
+				}
 				fire(PULSES, PULSE_LOOP, prev, clock, ([, i, scale]) => { circles[i].t = scale; });
 				simulate(hStep);
 				remaining -= hStep;
@@ -559,7 +568,7 @@ export default function AnimatedLogo({ className = '', label = 'ZikZak — Shine
 			timers.forEach(clearTimeout);
 			pokeRef.current = null;
 		};
-	}, [interactive]);
+	}, [interactive, sleeping]);
 
 	const poke = () => pokeRef.current?.();
 

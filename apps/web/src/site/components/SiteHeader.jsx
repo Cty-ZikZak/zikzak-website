@@ -66,7 +66,7 @@ export default function SiteHeader() {
 						</div>
 					) : item.soon ? (
 						<div className="zz-nav__item" key={item.label}>
-							<span className="zz-nav__link zz-nav__link--soon">{item.label}<small>Sắp ra mắt</small></span>
+							<NavLink to={item.href} end className="zz-nav__link zz-nav__link--soon">{item.label}<small>Sắp ra mắt</small></NavLink>
 						</div>
 					) : (
 						<div className="zz-nav__item" key={item.href}>
@@ -105,7 +105,7 @@ export default function SiteHeader() {
 						))}
 					</React.Fragment>
 				) : item.soon ? (
-					<span key={item.label} className="zz-mobile-nav__soon" style={{ '--i': k += 1 }}>{item.label}<small>Sắp ra mắt</small></span>
+					<NavLink key={item.label} to={item.href} end className="zz-mobile-nav__soon" style={{ '--i': k += 1 }}>{item.label}<small>Sắp ra mắt</small></NavLink>
 				) : (
 					<NavLink key={item.href} to={item.href} end style={{ '--i': k += 1 }}>
 						{item.label}
