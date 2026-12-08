@@ -4109,3 +4109,8 @@ span.zz-cap {
 @media (min-width: 1241px) and (max-width: 1360px) {
 	.zz-header .zz-nav__link { padding: 10px 7px; font-size: 13.5px; }
 }
+/* khung menu có bề rộng tối đa cố định nên màn rộng hơn vẫn dùng cỡ chữ gọn, tránh nút "Học thử" tràn khung */
+@media (min-width: 1481px) {
+	.zz-header .zz-nav { gap: 0; }
+	.zz-header .zz-nav__link { padding: 10px 10px; font-size: 14px; }
+}
