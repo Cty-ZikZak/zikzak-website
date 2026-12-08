@@ -297,6 +297,7 @@ export const nav = [
 	{ label: 'Liên Kết Trường Học', href: '/hop-dong-lien-ket-giang-day' },
 	{ label: 'Triển Lãm', href: '/trien-lam' },
 	{ label: 'Tin Tức', href: '/tin-tuc' },
+	{ label: 'Cọ Nhỏ Mơ To', href: '/co-nho-mo-to', soon: true },
 	{ label: 'In Ấn', href: '/in-an', soon: true },
 	{ label: 'ZikZak Shop', href: '/zikzak-shop', soon: true },
 ];
