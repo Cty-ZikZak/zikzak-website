@@ -4098,6 +4098,7 @@ span.zz-cap {
 /* nhãn "sắp ra mắt": bong bóng nhỏ nổi ở góc trên của mục menu */
 .zz-nav__link--soon small, .zz-mobile-nav__soon small { padding: 0 4px; font: 800 6.5px/1.5 var(--zz-font); letter-spacing: 0.02em; text-transform: uppercase; color: var(--zz-indigo); border-radius: 6px; background: var(--zz-yellow); white-space: nowrap; box-shadow: 0 2px 6px rgb(26 0 200 / 18%); pointer-events: none; }
 .zz-header .zz-nav__link--soon small { position: absolute; top: -3px; right: -16px; rotate: 4deg; }
+.zz-header .zz-nav__link--soon[href="/in-an"] small { right: -28px; }
 .zz-header .zz-nav__link--soon small::after { content: ""; position: absolute; left: 6px; bottom: -3px; border: 3px solid transparent; border-top-color: var(--zz-yellow); border-bottom: 0; }
 .zz-mobile-nav__soon { display: flex; align-items: flex-start; gap: 4px; }
 .zz-mobile-nav__soon small { position: relative; top: -6px; rotate: 4deg; }
