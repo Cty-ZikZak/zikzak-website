@@ -8,6 +8,7 @@ import AutoPlayVideo from '../components/AutoPlayVideo.jsx';
 import { NewsCard } from './NewsListPage.jsx';
 import { formatDate, useNews } from '../lib/news.js';
 import { sanitizeHtml } from '../lib/sanitize.js';
+import { srcSetOf } from '../lib/srcset.js';
 import '../styles/news.css';
 
 function ShareBar({ title }) {
@@ -111,7 +112,7 @@ export default function NewsArticlePage() {
 						<section className="zz-article__gallery" aria-label="Hình ảnh">
 							{article.gallery.map((g, i) => (
 								<button key={g.src} type="button" onClick={() => setZoom(g.src)} aria-label={`Xem ảnh ${i + 1}`}>
-									<img src={g.thumb} alt="" loading="lazy" decoding="async" />
+									<img sizes="(max-width: 760px) 100vw, 380px" srcSet={srcSetOf(g.thumb)} src={g.thumb} alt="" loading="lazy" decoding="async" />
 								</button>
 							))}
 						</section>

@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import Band from './Band.jsx';
 import Reveal from './Reveal.jsx';
 import { useArtworks } from '../lib/artworks.js';
+import { srcSetOf } from '../lib/srcset.js';
 import '../styles/art-wall.css';
 
 // "Tường tranh xưởng vẽ": tranh học viên ghim lệch nhau như trên tường xưởng.
@@ -14,6 +15,9 @@ const PRELOAD_TIMEOUT_MS = 2500;
 // thứ tự đổi các vị trí: xen kẽ trái - phải, trên - dưới để không dồn vào một góc
 const SWAP_ORDER = [2, 5, 0, 3, 1, 4];
 
+// cỡ hiển thị của tranh (để trình duyệt chọn bản ảnh vừa đủ nét); tải trước cũng theo đúng cỡ này để dùng lại được
+const SIZES = '(max-width: 760px) 50vw, (max-width: 1100px) 40vw, 600px';
+
 const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function preload(src) {
@@ -23,6 +27,8 @@ function preload(src) {
 
 		img.onload = done;
 		img.onerror = done;
+		img.sizes = SIZES;
+		img.srcset = srcSetOf(src) || '';
 		img.src = src;
 		setTimeout(done, PRELOAD_TIMEOUT_MS);
 	});
@@ -114,7 +120,7 @@ export default function ArtWall() {
 										if (e.animationName === 'zz-pin-peel') setSlots((current) => removeLayer(current, slotIndex, layer.key));
 									} : undefined}
 								>
-									<img src={layer.art.thumb || layer.art.src} alt="Tranh của học viên ZikZak" loading="lazy" decoding="async" />
+									<img sizes={SIZES} srcSet={srcSetOf(layer.art.thumb || layer.art.src)} src={layer.art.thumb || layer.art.src} alt="Tranh của học viên ZikZak" loading="lazy" decoding="async" />
 								</Link>
 							))}
 						</Reveal>

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { programById } from '../data/site.js';
+import { ratioOf, srcSetOf } from '../lib/srcset.js';
 
 const describe = (art) => {
 	const parts = [];
@@ -74,7 +75,7 @@ export default function ArtworkGrid({ items }) {
 	}, [items.length]);
 	const gridRef = useRef(null);
 	const [cols, setCols] = useState(4);
-	const [ratios, setRatios] = useState({});
+	const [ratios, setRatios] = useState(() => Object.fromEntries(items.map((art) => [art.id, ratioOf(art.thumb)]).filter(([, r]) => r)));
 
 	// số cột theo bề ngang khung (2 cột trên điện thoại, tối đa 4 cột, mỗi cột tối thiểu 220px)
 	useEffect(() => {
@@ -96,6 +97,7 @@ export default function ArtworkGrid({ items }) {
 		let alive = true;
 
 		items.forEach((art) => {
+			if (ratioOf(art.thumb)) return; // ảnh trong website: tỉ lệ đã biết sẵn
 			const img = new Image();
 
 			img.onload = () => alive && setRatios((r) => (r[art.id] ? r : { ...r, [art.id]: img.naturalHeight / img.naturalWidth }));
@@ -135,6 +137,8 @@ export default function ArtworkGrid({ items }) {
 								>
 									<img
 										className="zz-art__img"
+										sizes="(max-width: 760px) 50vw, 280px"
+										srcSet={srcSetOf(art.thumb)}
 										src={art.thumb}
 										alt={text || 'Tranh của học viên ZikZak'}
 										loading="lazy"

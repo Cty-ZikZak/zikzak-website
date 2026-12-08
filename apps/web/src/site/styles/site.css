@@ -108,6 +108,10 @@
 	pointer-events: none;
 }
 
+/* lớp nền chuyển màu cũ (components/builder/styles/liquid-glass.css) luôn bị .zz-backdrop che kín:
+   dừng chuyển động của nó để trình duyệt không phải vẽ lại mỗi khung hình */
+body:has(.zz)::before { animation: none; }
+
 /* nền trắng, màu xanh aqua loang nhẹ và chuyển động rất chậm (không dùng hình tròn rõ nét) */
 .zz-backdrop::before {
 	content: "";

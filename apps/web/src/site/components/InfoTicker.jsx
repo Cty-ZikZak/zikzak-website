@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { announcements, brandColors } from '../data/site.js';
+import { srcSetOf } from '../lib/srcset.js';
 
 // nền tối → chữ sáng; nền sáng → chữ tối (giữ độ tương phản)
 const DARK_BG = [brandColors.blue, brandColors.indigo];
@@ -47,7 +48,7 @@ function Slide({ item, gi, hidden }) {
 					<span className="zz-tile__stack" aria-hidden="true">
 						{images.map((src, n) => (
 							<span key={n} className={`zz-card zz-card--${['l', 'm', 'r'][n]}`}>
-								<img src={src} alt="" loading="lazy" decoding="async" draggable={false} />
+								<img sizes="220px" srcSet={srcSetOf(src)} src={src} alt="" loading="lazy" decoding="async" draggable={false} />
 							</span>
 						))}
 					</span>
@@ -60,7 +61,7 @@ function Slide({ item, gi, hidden }) {
 
 				<span className={`zz-news${item.title.length > 48 ? ' zz-news--long' : ''}`} style={{ '--c': item.color, '--ink': DARK_BG.includes(item.color) ? '#fff' : 'var(--zz-indigo)' }}>
 					<span className="zz-news__img">
-						<img src={item.image} alt="" loading={hidden ? 'lazy' : 'eager'} decoding="async" draggable={false} />
+						<img sizes="(max-width: 760px) 106vw, (max-width: 900px) 430px, 500px" srcSet={srcSetOf(item.image)} src={item.image} alt="" loading={hidden ? 'lazy' : 'eager'} decoding="async" draggable={false} />
 					</span>
 					<span className="zz-news__body">
 						<span className="zz-news__tag">{item.tag}</span>
