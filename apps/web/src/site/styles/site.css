@@ -628,20 +628,6 @@ body:has(.zz)::before { animation: none; }
 		color: var(--zz-blue);
 	}
 
-	.zz-mobile-nav__group {
-		padding: 10px 14px 2px;
-		font-size: 12px;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--zz-ink-3);
-	}
-
-	.zz-mobile-nav__group + a,
-	.zz-mobile-nav__group ~ .zz-mobile-nav__child {
-		padding-left: 22px;
-	}
-
 	.zz-mobile-nav .zz-btn {
 		width: 100%;
 		margin-top: 10px;

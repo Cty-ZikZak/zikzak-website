@@ -2566,7 +2566,7 @@ a.zz-tile:hover {
 	}
 
 	.zz-mobile-nav a,
-	.zz-mobile-nav__group {
+	.zz-mobile-nav__toggle {
 		text-shadow: 0 0 8px rgb(255 255 255 / 85%), 0 1px 0 rgb(255 255 255 / 70%);
 	}
 
@@ -2577,15 +2577,57 @@ a.zz-tile:hover {
 		border-radius: 999px;
 	}
 
-	.zz-mobile-nav__group {
-		padding: 8px 12px 2px;
-		font-size: 11px;
+	/* mục có danh sách con: bấm để xổ ra / thu lại */
+	.zz-mobile-nav__toggle {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		padding: 9px 12px;
+		border: 0;
+		border-radius: 999px;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: 15px;
+		font-weight: 600;
+		text-align: left;
+		cursor: pointer;
 	}
 
-	/* mọi mục và tiêu đề nhóm thẳng một lề trái (không thụt vào) */
-	.zz-mobile-nav__group + a,
-	.zz-mobile-nav__group ~ .zz-mobile-nav__child {
-		padding-left: 12px;
+	.zz-mobile-nav__toggle svg {
+		width: 18px;
+		height: 18px;
+		transition: rotate 0.3s ease;
+	}
+
+	.zz-mobile-nav__toggle[aria-expanded="true"] {
+		color: var(--zz-blue);
+	}
+
+	.zz-mobile-nav__toggle[aria-expanded="true"] svg {
+		rotate: 180deg;
+	}
+
+	.zz-mobile-nav__sub {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition: grid-template-rows 0.35s ease, opacity 0.25s ease;
+	}
+
+	.zz-mobile-nav__sub.is-open {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+
+	.zz-mobile-nav__sub > div {
+		overflow: hidden;
+	}
+
+	.zz-mobile-nav .zz-mobile-nav__child {
+		padding-left: 26px;
+		font-size: 14px;
 	}
 
 	.zz-mobile-nav .zz-btn {
@@ -2597,7 +2639,7 @@ a.zz-tile:hover {
 
 	/* mỗi mục là một bong bóng nảy ra từ phía nút ba gạch (góc phải trên), lần lượt */
 	.zz-mobile-nav > a,
-	.zz-mobile-nav > .zz-mobile-nav__group {
+	.zz-mobile-nav > .zz-mobile-nav__toggle {
 		opacity: 0;
 		transform: translateY(-16px) scale(0.55);
 		transform-origin: 50% 0; /* giữ trong khung menu để chữ không bị cắt khi nảy */
@@ -2605,7 +2647,7 @@ a.zz-tile:hover {
 	}
 
 	.zz-mobile-nav.is-open > a,
-	.zz-mobile-nav.is-open > .zz-mobile-nav__group {
+	.zz-mobile-nav.is-open > .zz-mobile-nav__toggle {
 		opacity: 1;
 		transform: none;
 		transition:
@@ -2643,7 +2685,8 @@ a.zz-tile:hover {
 	.zz-mobile-nav.zz-lg,
 	.zz-mobile-nav.zz-lg.is-open,
 	.zz-mobile-nav > a,
-	.zz-mobile-nav > .zz-mobile-nav__group {
+	.zz-mobile-nav > .zz-mobile-nav__toggle,
+	.zz-mobile-nav__sub {
 		transition-duration: 0.01s !important;
 		transition-delay: 0s !important;
 		animation: none !important;
@@ -3481,21 +3524,6 @@ a.zz-tile:hover {
 	border-radius: 50% 50% 45% 45% / 85% 85% 40% 40%;
 	background: linear-gradient(180deg, rgb(255 255 255 / 90%) 0%, rgb(255 255 255 / 38%) 45%, rgb(255 255 255 / 0%) 100%);
 	opacity: 1;
-}
-
-/* Menu điện thoại: tiêu đề nhóm (ZikZak Art, Đồ hoạ & Kỹ thuật số) thay bằng dấu gạch ngăn */
-@media (max-width: 1240px) {
-	.zz-mobile-nav .zz-mobile-nav__group {
-		height: 2px;
-		margin: 8px 14px;
-		padding: 0;
-		border-radius: 2px;
-		background: linear-gradient(90deg, rgb(26 0 200 / 22%), rgb(26 0 200 / 6%));
-		font-size: 0;
-		text-shadow: none;
-	}
-
-	.zz-mobile-nav .zz-mobile-nav__group:first-child { display: none; }
 }
 
 /* vệt sáng phủ sát tới mép trên của nút tròn (cắt theo hình tròn), không để lộ dải màu sẫm giữa viền và vệt sáng */
