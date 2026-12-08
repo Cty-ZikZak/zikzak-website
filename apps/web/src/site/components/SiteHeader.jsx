@@ -6,12 +6,18 @@ import { nav } from '../data/site.js';
 
 export default function SiteHeader() {
 	const [isOpen, setIsOpen] = useState(false);
+	const [openGroup, setOpenGroup] = useState(null); // nhóm đang xổ trong menu điện thoại
 	const location = useLocation();
 	const navRef = useRef(null);
 
 	useEffect(() => {
 		setIsOpen(false);
 	}, [location.pathname]);
+
+	// mỗi lần mở menu chỉ thấy các mục chính
+	useEffect(() => {
+		if (!isOpen) setOpenGroup(null);
+	}, [isOpen]);
 
 	// chạm ra ngoài menu thì rút menu lại
 	useEffect(() => {
@@ -97,12 +103,25 @@ export default function SiteHeader() {
 			<nav id="zz-mobile-nav" ref={navRef} className={`zz-mobile-nav zz-lg${isOpen ? ' is-open' : ''}`} aria-hidden={!isOpen} aria-label="Điều hướng">
 				{nav.map((item) => (item.children ? (
 					<React.Fragment key={item.label}>
-						<div className="zz-mobile-nav__group" aria-hidden="true" style={{ '--i': k += 1 }} />
-						{item.children.map((child) => (
-							<NavLink key={child.href} to={child.href} className="zz-mobile-nav__child" style={{ '--i': k += 1 }}>
-								{child.label}
-							</NavLink>
-						))}
+						<button
+							type="button"
+							className="zz-mobile-nav__toggle"
+							aria-expanded={openGroup === item.label}
+							style={{ '--i': k += 1 }}
+							onClick={() => setOpenGroup((g) => (g === item.label ? null : item.label))}
+						>
+							{item.label}
+							<ChevronDown />
+						</button>
+						<div className={`zz-mobile-nav__sub${openGroup === item.label ? ' is-open' : ''}`} inert={openGroup === item.label ? undefined : ''}>
+							<div>
+								{item.children.map((child) => (
+									<NavLink key={child.href} to={child.href} className="zz-mobile-nav__child">
+										{child.label}
+									</NavLink>
+								))}
+							</div>
+						</div>
 					</React.Fragment>
 				) : item.soon ? (
 					<NavLink key={item.label} to={item.href} end className="zz-mobile-nav__soon" style={{ '--i': k += 1 }}>{item.label}<small>Sắp ra mắt</small></NavLink>
