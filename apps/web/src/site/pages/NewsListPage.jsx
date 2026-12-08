@@ -6,13 +6,14 @@ import SectionHead from '../components/SectionHead.jsx';
 import Pen from '../components/Pen.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { formatDate, useNews } from '../lib/news.js';
+import { srcSetOf } from '../lib/srcset.js';
 import '../styles/news.css';
 
 export function NewsCard({ article, featured = false }) {
 	return (
 		<Link to={`/tin-tuc/${article.slug}`} className={`zz-ncard zz-glass${featured ? ' zz-ncard--featured' : ''}`} style={{ '--c': article.color }}>
 			<span className="zz-ncard__img">
-				<img src={featured ? article.cover : article.coverThumb} alt="" loading="lazy" decoding="async" />
+				<img sizes={featured ? '(max-width: 760px) 100vw, 640px' : '(max-width: 760px) 110vw, (max-width: 1100px) 54vw, 460px'} srcSet={srcSetOf(featured ? article.cover : article.coverThumb)} src={featured ? article.cover : article.coverThumb} alt="" loading="lazy" decoding="async" />
 			</span>
 			<span className="zz-ncard__body">
 				<span className="zz-ncard__meta">
