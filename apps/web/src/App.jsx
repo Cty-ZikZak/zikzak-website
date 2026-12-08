@@ -47,6 +47,7 @@ function App() {
 					{programPages.filter((page) => page.path !== '/in-an').map((page) => ( // trang In ấn đang ẩn: dữ liệu giữ trong programPages.js
 						<Route key={page.path} path={page.path} element={<ProgramPage path={page.path} />} />
 					))}
+					<Route path="/co-nho-mo-to" element={<ComingSoonPage title="Cọ Nhỏ Mơ To" />} />
 					<Route path="/in-an" element={<ComingSoonPage title="In ấn" />} />
 					<Route path="/zikzak-shop" element={<ComingSoonPage title="ZikZak Shop" />} />
 					<Route path="/khoa-hoc/:slug" element={<CoursePage />} />
