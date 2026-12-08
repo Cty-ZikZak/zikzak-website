@@ -4101,3 +4101,8 @@ span.zz-cap {
 .zz-header .zz-nav__link--soon small::after { content: ""; position: absolute; left: 6px; bottom: -3px; border: 3px solid transparent; border-top-color: var(--zz-yellow); border-bottom: 0; }
 .zz-mobile-nav__soon { display: flex; align-items: flex-start; gap: 4px; }
 .zz-mobile-nav__soon small { position: relative; top: -6px; rotate: 4deg; }
+
+/* menu chính dàn đều khoảng giữa logo và nút "Học thử" */
+@media (min-width: 1241px) {
+	.zz-header .zz-nav { flex: 1; justify-content: space-evenly; margin-left: 0; }
+}
