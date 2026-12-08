@@ -277,7 +277,7 @@ export const faqs = [
 export const announcements = [];
 
 export const nav = [
-	{ label: 'Trang chủ', href: '/', mobileOnly: true },
+	{ label: 'Trang Chủ', href: '/' },
 	{
 		label: 'Lớp Vẽ',
 		children: [
@@ -295,7 +295,6 @@ export const nav = [
 		],
 	},
 	{ label: 'Liên Kết Trường Học', href: '/hop-dong-lien-ket-giang-day' },
-	{ label: 'Triển Lãm', href: '/trien-lam' },
 	{ label: 'Tin Tức', href: '/tin-tuc' },
 	{ label: 'In Ấn', href: '/in-an', soon: true },
 	{ label: 'ZikZak Shop', href: '/zikzak-shop', soon: true },
