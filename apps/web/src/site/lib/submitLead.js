@@ -1,10 +1,10 @@
-import pocketbaseClient from '@/lib/pocketbaseClient';
-
 /*
   Gửi form đăng ký tư vấn.
+  - Mặc định: gửi về hệ thống zikzakedu.net (mục "Đăng ký học thử"); đổi địa chỉ bằng VITE_LEADS_URL.
   - Có biến môi trường VITE_FORM_WEBHOOK_URL (Google Sheets, Make, Zapier…): gửi về webhook đó.
-  - Không có: lưu vào bảng "leads" trên PocketBase.
 */
+const LEADS_URL = import.meta.env.VITE_LEADS_URL || 'https://edutime-backend-h3tv.onrender.com/student-portal/leads';
+
 export async function submitLead(data) {
 	const webhookUrl = import.meta.env.VITE_FORM_WEBHOOK_URL;
 
@@ -28,8 +28,13 @@ export async function submitLead(data) {
 		return;
 	}
 
-	await pocketbaseClient.collection('leads').create({
-		...data,
-		page: typeof window !== 'undefined' ? window.location.pathname : '',
+	const response = await fetch(LEADS_URL, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ ...data, page: typeof window !== 'undefined' ? window.location.pathname : '' }),
 	});
+
+	if (!response.ok) {
+		throw new Error(`Leads HTTP ${response.status}`);
+	}
 }
